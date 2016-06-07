@@ -1,4 +1,4 @@
-### How to configure Waves node
+### [How to configure Waves node](How-to-configure-Waves-node)
 
 1. Set _walletSeed_ and _apiKeyHash_ in waves-testnet.json to the empty string
 2. Run node `waves waves-testnet.json`
