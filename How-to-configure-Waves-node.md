@@ -7,4 +7,4 @@
 6. Decide what api_key you want and call `/utils/hash/secure` http method to calculate _apiKeyHash_
 7. Write down your _apiKeyHash_
 8. Call `/scorex/stop` http get method to stop node
-9. Put your walletSeed and apiKeyHash values into waves-testnet.json
+9. Put your _walletSeed_ and _apiKeyHash_ values into waves-testnet.json
