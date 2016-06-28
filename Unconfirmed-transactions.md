@@ -1,1 +1,1 @@
-If difference between Payment transaction's timestamp and last block's timestamp more than 90 minutes transaction consider outdated and will be removed from UTX pool on full node.
+If difference between Payment transaction's timestamp and last block's timestamp more than _90 minutes_ transaction consider outdated and will be removed from UTX pool on full node.
