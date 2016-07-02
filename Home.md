@@ -2,6 +2,6 @@
 
 [Unconfirmed Transactions](Unconfirmed-transactions)
 
-[Wire Protocol]
+[Wire Protocol](Wire-Protocol)
 
-[Http API]
+[Http API](Http-Api)
