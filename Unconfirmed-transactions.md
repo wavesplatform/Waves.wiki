@@ -2,5 +2,5 @@ If difference between Payment transaction's timestamp and last block's timestamp
 
 ### Propagation to network
 
-1. If new unconfirmed tx appear in pool it will be broadcast to connected peers
+1. If new unconfirmed tx appears in pool it will be broadcast to connected peers
 2. Periodically one random unconfirmed tx from pool broadcast to connected peers
