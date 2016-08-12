@@ -24,7 +24,7 @@ Download deb package from [releases](https://github.com/wavesplatform/Waves/rele
 Install downloaded package using `sudo dpkg -i` command
 
 
-#####Configuration
+# Configuration
 
 Set `walletSeed` and `apiKeyHash` in `waves-testnet.json` to empty string.
 
