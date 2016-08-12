@@ -1,54 +1,51 @@
-**Installation**
+# Installation
 
-Ubuntu
+## Ubuntu Server
 
-Ubuntu Server
+#####Install Oracle Java8 JDK:
 
-Install Oracle Java8 JDK:
+`echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list`
 
-echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list
+`echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list`
 
-echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list
+`apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys EEA14886`
 
-apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys EEA14886
+`apt-get update`
 
-apt-get update
-
-apt-get install oracle-java8-installer
+`apt-get install oracle-java8-installer`
 
 and agree with license terms
 
-Install SBT(Scala Build Tool):
 
-echo "deb http://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+#####Install Waves
 
-apt-get update
+Download deb package from [releases](https://github.com/wavesplatform/Waves/releases)
 
-apt-get install sbt
+Install downloaded package using `sudo dpkg -i` command
 
-Install Waves
 
-sudo dpkg -i <waves .deb package>
+#####Configuration
 
-**Configuration**
+Set `walletSeed` and `apiKeyHash` in `waves-testnet.json` to empty string.
 
-Set walletSeed and apiKeyHash in waves-testnet.json to empty string.
+Run node with `waves waves-testnet.json`.
 
-Run node with waves waves-testnet.json.
-
-When prompted 'Please type your wallet seed or type Enter to generate random one', press Enter. [NB: should be 'press Enter in dialogue']
+When prompted 'Please type your wallet seed or type Enter to generate random one', press Enter. 
+[NB: should be 'press Enter in dialogue']
 
 After node initialises go to http://127.0.0.1:6869 and call /wallet/seed using http get method.
 
-Write down seed value. This is your walletSeed - make sure you store it securely.
+Write down seed value. This is your `walletSeed` - make sure you store it securely.
 
-Decide what api_key you require and call /utils/hash/secure using http method to calculate apiKeyHash.
+Decide what api_key you require and call /utils/hash/secure using http method to calculate `apiKeyHash`.
 
 Write down your apiKeyHash.
 
-Call /scorex/stop using http get method to stop node.
+Call /scorex/stop using http post method to stop node.
 
-Put your walletSeed and apiKeyHash values into waves-testnet.json.
+Put your `walletSeed` and `apiKeyHash` values into waves-testnet.json.
+
+Run `waves waves-testnet.json`.
 
 **Create new Address**
 
