@@ -31,7 +31,7 @@ To run your Waves node you should create json file with application settings. Mo
 | `p2p`:`myAddress` | `None` | Optional setting to configure declared address |
 | `p2p`:`knownPeers` | `[]` | List of known peers |
 | `testnet`|`true`|Run node on Testnet|
-| `loggingLevel`|`"info"`|Logging verbosity. Possible values `info`,`debug`,`error`|
+| `loggingLevel`|`"info"`|Logging verbosity. Possible values `"info"`,`"debug"`,`"error"`,`"warn"`,`"trace"`|
 
 ## Scorex-transaciton settings
 
