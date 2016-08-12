@@ -5,3 +5,5 @@
 [Wire Protocol](Wire-Protocol)
 
 [Http API](Http-Api)
+
+[Settings](Settings)
