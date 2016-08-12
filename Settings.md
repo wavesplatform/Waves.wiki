@@ -20,7 +20,7 @@ To run your Waves node you should create json file with application settings. Mo
 | `apiKeyHash` | undefined | Hash for API key. When undefined, RPC requests are allowed without any authentication |
 | `genesisTimestamp` | `1460952000000` | Timestamp for genesis block. |
 | `cors` | `false` | Allow API to called from another domain outside the domain from which the resource originated. |
-| `p2p`:`nodeName` | Random string |  Name of the node|
+| `p2p`:`nodeName` | `Random string` |  Name of the node|
 | `p2p`:`bindAddress` | `127.0.0.1` | The socket address to bind to |
 | `p2p`:`port` | `9084` | Port of the socket address to bind to |
 | `p2p`:`maxConnections` | `20` | Maximum number of outgoing connections |
