@@ -23,3 +23,7 @@ and agree with license terms
 Exit sudo session
 
 `exit`
+
+#####Create user
+
+`sudo useradd -c waves-daemon-user -s /bin/false -d /home/waves -u 999 -U -g 999 waves`
