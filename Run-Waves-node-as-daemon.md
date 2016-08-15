@@ -24,7 +24,10 @@ Exit sudo session
 
 `exit`
 
-#####Create user
+######Install Waves node
+...todo
+
+######Create user
 
 `sudo groupadd -g 999 waves`
 
