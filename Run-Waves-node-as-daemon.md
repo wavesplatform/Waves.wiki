@@ -6,6 +6,7 @@
 `sudo apt-get upgrade`
 
 #####Install Oracle Java8 JDK:
+`sudo su`
 
 `echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list`
 
