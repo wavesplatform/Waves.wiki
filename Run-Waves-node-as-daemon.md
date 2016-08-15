@@ -28,4 +28,4 @@ Exit sudo session
 
 `sudo groupadd -g 999 waves`
 
-`sudo useradd -c waves-daemon-user -s /bin/false -d /home/waves -u 999 -U waves`
+`sudo useradd -c waves-daemon-user -m -s /bin/false -d /home/waves -u 999 -g 999 waves`
