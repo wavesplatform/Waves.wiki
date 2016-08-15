@@ -62,5 +62,5 @@ exec /usr/bin/waves /etc/waves/waves-testnet.json | logger -t waves
 
 #####Run node
 
-You can use `start waves` and `stop waves` now
+You can use `sudo start waves` and `sudo stop waves` now
 
