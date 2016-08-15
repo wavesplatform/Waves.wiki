@@ -26,4 +26,6 @@ Exit sudo session
 
 #####Create user
 
+`sudo groupadd -g 999 waves`
+
 `sudo useradd -c waves-daemon-user -s /bin/false -d /home/waves -u 999 -U waves`
