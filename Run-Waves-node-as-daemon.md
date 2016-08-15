@@ -2,6 +2,7 @@
 
 #####Update OS
 `sudo apt-get update`
+
 `sudo apt-get upgrade`
 
 #####Install Oracle Java8 JDK:
