@@ -25,7 +25,10 @@ Exit sudo session
 `exit`
 
 #####Install Waves node
-...todo
+
+Download deb package from [releases](https://github.com/wavesplatform/Waves/releases)
+
+Install downloaded package using `sudo dpkg -i` command
 
 Put Waves settings file to `/etc/waves/waves-testnet.json`
 
