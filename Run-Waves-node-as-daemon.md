@@ -32,3 +32,35 @@ Exit sudo session
 `sudo groupadd -g 999 waves`
 
 `sudo useradd -c waves-daemon-user -m -s /bin/false -d /home/waves -u 999 -g 999 waves`
+
+
+#####Configure upstart
+
+Put Waves settings file to `/etc/waves/waves-testnet.json`
+
+Configure necessary directories:
+```json
+...
+  "walletDir": "/home/waves/.waves/wallet",
+  "dataDir": "/home/waves/.waves/data"
+...
+```
+
+
+Create file `/etc/init/waves.conf`:
+
+```bash
+start on runlevel [345]
+stop on runlevel [S016]
+respawn
+setuid waves
+setgid waves
+chdir /home/waves
+exec 2>&1
+exec /usr/bin/waves /etc/waves/waves-testnet.json | logger -t waves
+```
+
+#####Run node
+
+You can use `start waves` and `stop waves` now
+
