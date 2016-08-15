@@ -1,4 +1,4 @@
-## Ubuntu Server 14
+## Ubuntu Server 14.04
 
 #####Update OS
 `sudo apt-get update`
