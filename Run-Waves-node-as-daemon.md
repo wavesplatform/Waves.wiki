@@ -64,3 +64,19 @@ exec /usr/bin/waves /etc/waves/waves-testnet.json | logger -t waves
 
 You can use `sudo start waves` and `sudo stop waves` now
 
+
+#####Syslog configuration
+
+`sudo mkdir /var/log/waves`
+
+Create file `/etc/rsyslog.d/waves.conf `:
+
+```bash
+0644
+:syslogtag, startswith, "waves" -/var/log/waves/waves.log
+& ~
+0644
+```
+
+`sudo service rsyslog restart`
+
