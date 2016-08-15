@@ -94,3 +94,23 @@ Create file `/etc/rsyslog.d/waves.conf `:
 
 `sudo service rsyslog restart`
 
+#####Log rotation
+
+Create file `/etc/logrotate.d/waves`:
+
+```bash
+
+/var/log/waves/waves.log {
+        daily
+        missingok
+        rotate 52
+        compress
+        delaycompress
+        notifempty
+        sharedscripts
+        postrotate
+        invoke-rc.d rsyslog rotate > /dev/null
+        endscript
+}
+
+```
