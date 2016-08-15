@@ -27,15 +27,6 @@ Exit sudo session
 #####Install Waves node
 ...todo
 
-#####Create user
-
-`sudo groupadd -g 999 waves`
-
-`sudo useradd -c waves-daemon-user -m -s /bin/false -d /home/waves -u 999 -g 999 waves`
-
-
-#####Configure upstart
-
 Put Waves settings file to `/etc/waves/waves-testnet.json`
 
 Configure necessary directories:
@@ -45,6 +36,25 @@ Configure necessary directories:
   "dataDir": "/home/waves/.waves/data"
 ...
 ```
+
+Don't forget put **your** `walletSeed` base58 into config file.
+
+```json
+...
+"walletSeed": "FQgbSAm6swGbtqA3NE8PttijPhT4N3Ufh4bHFAkyVnQz",
+...
+```
+
+#####Create user
+
+`sudo groupadd -g 999 waves`
+
+`sudo useradd -c waves-daemon-user -m -s /bin/false -d /home/waves -u 999 -g 999 waves`
+
+
+#####Configure upstart
+
+
 
 
 Create file `/etc/init/waves.conf`:
