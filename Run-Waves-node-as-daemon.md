@@ -19,3 +19,7 @@
 `apt-get install oracle-java8-installer`
 
 and agree with license terms
+
+Exit sudo session
+
+`exit`
