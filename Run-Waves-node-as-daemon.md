@@ -37,7 +37,7 @@ Configure necessary directories:
 ...
 ```
 
-Don't forget put **your** `walletSeed` base58 into config file.
+Don't forget put **your** `walletSeed` base58 into settings file.
 
 ```json
 ...
