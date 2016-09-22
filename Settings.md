@@ -7,7 +7,7 @@ To run your Waves node you should create json file with application settings. Mo
 | ----------------- | ---------- |  ---------- | 
 | `dataDir` | undefined | Optional folder to keep your data. When undefined, all the data is kept in memory |
 | `localOnly` | `false` | Node is only available locally |
-| `rpcAddress` | `0.0.0.0` | Bind address for remote procedure call |
+| `rpcAddress` | `127.0.0.1` | Bind address for HTTP API endpoint |
 | `rpcPort` | `9085` | Port for remote procedure call |
 | `rpcAllowed` | `127.0.0.1` | Space separated list of addresses, that can use rpc |
 | `offlineGeneration` | `false` | Allow node to generate new blocks when it's offline |
