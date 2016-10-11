@@ -37,9 +37,9 @@ After node initialises go to http://127.0.0.1:6869 and call /wallet/seed using h
 
 Write down seed value. This is your `walletSeed` - make sure you store it securely.
 
-Decide what api_key you require and call /utils/hash/secure using http method to calculate `apiKeyHash`.
+Decide what `api_key` you require and call **/utils/hash/secure** using http method to calculate `apiKeyHash`.
 
-Write down your apiKeyHash.
+Write down your `apiKeyHash`.
 
 Call /scorex/stop using http post method to stop node.
 
