@@ -49,6 +49,7 @@ Put your `walletSeed` and `apiKeyHash` values into waves-testnet.json.
 
 Run `waves waves-testnet.json`.
 
+**Swagger UI**
 Prior to using the swagger UI, type your plain text API key that you created a few steps above in the field provided on the top right of the swagger UI.
 
 **Create new Address**
