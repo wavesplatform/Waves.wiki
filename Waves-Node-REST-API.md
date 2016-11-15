@@ -270,3 +270,60 @@ Others the same as in /assets/issue
   "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
 }
 ```
+
+### POST /assets/transfer
+Create transaction to transfer asset from one address to another
+
+**Request params:**
+```
+"assetIdOpt" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
+"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
+"recipient" - Recipient account's address, Base58-encoded
+"feeAmount" - Transaction fee for Asset transfer, min = 100000
+"amount" - amount of asset'lets (or wavelets) to transfer
+"attachment" - Arbitrary additional data included in transaction, max length is 140 bytes, Base58-encoded
+```
+**Request JSON example:**
+```json
+{
+  "assetIdOpt": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "feeAmount": 100000,
+  "amount": 5500000000,
+  "attachment": "BJa6cfyGUmzBFTj3vvvaew"
+}
+```
+**Response params:**
+```
+"type" - Transaction type (4 for TransferTransaction)
+"id" - Id(hash) of transaction, Base58-encoded
+"assetId" - Asset ID in Base58 format, effectively equals tx id 
+"fee" - Transaction fee
+"timestamp" - Transaction timestamp
+"sender" - Sender account's address
+"senderPublicKey" - Sender account's public key
+"recipient" - Recipient account's address
+"feeAsset" - Asset ID of tx fee, currently is null, i.e. WAVES
+"fee" - Amount of tx fee
+"attachment" - Attachment, Base58-encoded
+"signature" - Signature of all transaction data
+```
+
+**Response JSON example:**
+```json
+{
+  "type": 4,
+  "id": "3xPyT73TGV7c5PKEJpicwSsX7PXyi3Lm1JFNQivFRLuy",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "amount": 5500000000,
+  "feeAsset": null,
+  "fee": 100000,
+  "timestamp": 1479222433704,
+  "attachment": "BJa6cfyGUmzBFTj3vvvaew",
+  "signature": "2TyN8pNS7mS9gfCbX2ktpkWVYckoAmRmDZzKH3K35DKs6sUoXHArzukV5hvveK9t79uzT3cA8CYZ9z3Utj6CnCEo"
+}
+```
