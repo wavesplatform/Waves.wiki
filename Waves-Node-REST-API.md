@@ -99,13 +99,14 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 **Response params:**
 ```
 "type" - Transaction type (2 for PaymentTransaction)
-"id" - Id(hash) of transaction
+"id" - Id of transaction = signature
 "fee" - Transaction fee
 "timestamp" - Transaction timestamp
 "seder" - Sender account's address
 "senderPublicKey" - Sender account's public key
 "recipient" - Recipient account's address
 "amount" - Transaction amount in WAVES
+"signature" - Signature of all transaction data
 ```
 **Response JSON params:**
 ```
@@ -124,7 +125,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 
 ## Assets
 ### GET /assets/balance/{address}
-Account's balances for all assets (besides WAVES)
+Balances for all assets that the given account ever has. (besides WAVES)
 ```
   "address" - account's address in Base58 format
 ```
@@ -136,7 +137,7 @@ Account's balances for all assets (besides WAVES)
 "balance" - Balance of that Asset on account
 "issued" - Boolean flag whether this asset was issued by that account
 ```
-**Response JSON params:**
+**Response JSON example:**
 ```
 {
   "address": "3Mv61qe6egMSjRDZiiuvJDnf3Q1qW9tTZDB",
@@ -152,5 +153,78 @@ Account's balances for all assets (besides WAVES)
       "issued": false
     }
   ]
+}
+```
+### GET /assets/balance/{address}/{assetId}
+Account's balance for the given asset
+```
+  "address" - account's address in Base58 format
+  "assetId" - Asset ID in Base58 format
+```
+**Response JSON example:**
+```json
+{
+  "address": "3Mv61qe6egMSjRDZiiuvJDnf3Q1qW9tTZDB",
+  "assetId": "Ax9T4grFxx5m3KPUEKjMdnQkCKtBktf694wU2wJYvQUD",
+  "balance": 4879179221
+}
+```
+
+### POST /assets/issue
+Issue new Asset for address that exists in the node's wallet.
+**Request params:**
+```
+"name" - Asset name, can be not unique, length from 4 to 16 bytes, in plain text.
+"description" - Asset description, max length is 1000 bytes, in plain text.
+"sender" - Sender account's address that exists in the node's wallet.
+"fee" - Transaction fee for Asset issue, min = 100000000 (1WAVES).
+"decimals" - Number of decimals to represent a piece of asset, max = 8.
+"quantity" - Quantity of asset'lets to issue (number of indivisible pieces of assets).
+"reissuable" - Boolean flag whether it is possible to issue additional assets.
+```
+**Request JSON example:**
+```json
+{
+  "name": "Test Asset 1",
+  "quantity": 100000000000,
+  "description": "Some description",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "decimals": 8,
+  "reissuable": true,
+  "fee": 100000000
+}
+```
+**Response params:**
+```
+"type" - Transaction type (3 for IssueTransaction)
+"id" - Id(hash) of transaction in Base58 format
+"assetId" - Asset ID in Base58 format, effectively equals tx id 
+"fee" - Transaction fee
+"timestamp" - Transaction timestamp
+"sender" - Sender account's address
+"senderPublicKey" - Sender account's public key
+"name" - Asset name
+"description" - Asset description
+"quantity" - Quantity of asset'lets
+"decimals" - Number of decimals to represent a piece of asset
+"reissuable" - Boolean flag whether it is possible to issue additional assets.
+"signature" - Signature of all transaction data
+```
+**Response JSON example:**
+```json
+{
+  "type": 3,
+  "id": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "name": "2bNcNL6HTQeVaJe9v",
+  "description": "BJa6cfyHD5f9r6B4A9kEmB",
+  "quantity": 100000000000,
+  "decimals": 8,
+  "reissuable": true,
+  "fee": 100000000,
+  "timestamp": 1479210401734,
+  "signature": "4AKyeVcMMx9hUNpqQpeF5QPf5oWquyWk8avy524ZCXM6KdbYWpQZYf72NidzqSF3Prc6HA3DKEgdrCEhCcqw6Xbq"
 }
 ```
