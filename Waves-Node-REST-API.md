@@ -172,6 +172,7 @@ Account's balance for the given asset
 
 ### POST /assets/issue
 Issue new Asset for address that exists in the node's wallet.
+
 **Request params:**
 ```
 "name" - Asset name, can be not unique, length from 4 to 16 bytes, in plain text.
@@ -226,5 +227,46 @@ Issue new Asset for address that exists in the node's wallet.
   "fee": 100000000,
   "timestamp": 1479210401734,
   "signature": "4AKyeVcMMx9hUNpqQpeF5QPf5oWquyWk8avy524ZCXM6KdbYWpQZYf72NidzqSF3Prc6HA3DKEgdrCEhCcqw6Xbq"
+}
+
+### POST /assets/reissue
+Reissue additional quantity of the Asset
+
+**Request params:**
+```
+"assetId" - Asset ID previously issued, Base58-encoded
+"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
+"fee" - Transaction fee for Asset issue, min = 100000
+"quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets).
+"reissuable" - Boolean flag whether it is possible to issue additional assets.
+```
+**Request JSON example:**
+```json
+{
+  "quantity": 22300000000,
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "reissuable": true,
+  "fee": 100000
+}
+```
+
+**Response params:**
+```
+"type" - Transaction type (5 for IssueTransaction)
+Others the same as in /assets/issue
+``` 
+```json
+{
+  "type": 5,
+  "id": "2fA4nzfCXrPmpAscwGrLoL6JHTa1u4eRLv5vbohzVxBn",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "quantity": 22300000000,
+  "reissuable": true,
+  "fee": 100000,
+  "timestamp": 1479221697312,
+  "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
 }
 ```
