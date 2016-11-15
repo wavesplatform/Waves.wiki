@@ -102,9 +102,9 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 "id" - Id(hash) of transaction
 "fee" - Transaction fee
 "timestamp" - Transaction timestamp
-"seder" - Sender acccount's address
-"senderPublicKey" - Sender acccount's public key
-"recipient" - Recipient acccount's address
+"seder" - Sender account's address
+"senderPublicKey" - Sender account's public key
+"recipient" - Recipient account's address
 "amount" - Transaction amount in WAVES
 ```
 **Response JSON params:**
@@ -122,5 +122,35 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 }
 ```
 
-
-Send payment from wallet to another wallet. Each call sends new payment
+## Assets
+### GET /assets/balance/{address}
+Account's balances for all assets (besides WAVES)
+```
+  "address" - account's address in Base58 format
+```
+**Response params:**
+```
+"address" -  Account's address in Base58 format
+"balances" - List of balance objects for assets that the given account has ever
+"assetId" - Asset ID in Base58 format
+"balance" - Balance of that Asset on account
+"issued" - Boolean flag whether this asset was issued by that account
+```
+**Response JSON params:**
+```
+{
+  "address": "3Mv61qe6egMSjRDZiiuvJDnf3Q1qW9tTZDB",
+  "balances": [
+    {
+      "assetId": "Ax9T4grFxx5m3KPUEKjMdnQkCKtBktf694wU2wJYvQUD",
+      "balance": 4879179221,
+      "issued": true
+    },
+    {
+      "assetId": "49KfHPJcKvSAvNKwM7CTofjKHzL87SaSx8eyADBjv5Wi",
+      "balance": 0,
+      "issued": false
+    }
+  ]
+}
+```
