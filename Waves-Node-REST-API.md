@@ -55,8 +55,8 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 ```
 
 ## Payment Transactions
-Sign payment by provided wallet seed
 ### POST /waves/create-signed-payment
+Sign payment by provided wallet seed.
 **Request:**
 ```
 {
@@ -82,8 +82,8 @@ Sign payment by provided wallet seed
 }
 ```
 
-POST /waves/broadcast-signed-payment
-Publish signed payment (created via `/waves/create-signed-payment`) to the network
+### POST /waves/broadcast-signed-payment
+Publish signed payment (created via `/waves/create-signed-payment`) to the network.
 **Request:**
 ```
 {
@@ -96,10 +96,21 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
   "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
 }
 ```
-**Response:**
+**Response params:**
+```
+"type" - Transaction type (2 for PaymentTransaction)
+"id" - Id(hash) of transaction
+"fee" - Transaction fee
+"timestamp" - Transaction timestamp
+"seder" - Sender acccount's address
+"senderPublicKey" - Sender acccount's public key
+"recipient" - Recipient acccount's address
+"amount" - Transaction amount in WAVES
+```
+**Response JSON params:**
 ```
 {
-  "type": 2,
+  "type": 2, -- Transaction Type
   "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
   "fee": 100000,
   "timestamp": 1479217631000,
