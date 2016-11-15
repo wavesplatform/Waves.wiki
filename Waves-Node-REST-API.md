@@ -228,6 +228,7 @@ Issue new Asset for address that exists in the node's wallet.
   "timestamp": 1479210401734,
   "signature": "4AKyeVcMMx9hUNpqQpeF5QPf5oWquyWk8avy524ZCXM6KdbYWpQZYf72NidzqSF3Prc6HA3DKEgdrCEhCcqw6Xbq"
 }
+```
 
 ### POST /assets/reissue
 Reissue additional quantity of the Asset
