@@ -1,19 +1,115 @@
 ## Address 
+### GET /addresses
+Get list of all accounts addresses in the node's wallet.
+
+**Response:**
+```
+[
+  "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
+]
+```
+
+### POST /addresses
+Generate a new account address in the wallet. _Requires API_KEY to be provided_
+
+**Request:**
+```
+```
+
+**Response:**
+```
+{
+  "address": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
+}
+```
+
 ### GET /addresses/balance/{address}
 Get account balance in WAVES by {address}:
 ```
   "address" - account's address in Base58 format
 ```
-**Example:**
-`{
+**Response:**
+```
+{
   "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
   "confirmations": 0,
   "balance": 100945889661986
-}`
+}
+```
 
 ### GET /addresses/balance/{address}/{confirmations}
-Get account balance in WAVES by {address} after {confirmations}:
+Get account balance in WAVES by {address} after {confirmations} from now:
 ```
   "address" - account's address in Base58 format
   "confirmations" - N of confirmations
 ```
+
+**Response:**
+```
+{
+  "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "confirmations": 500,
+  "balance": 100945388397565
+}
+```
+
+## Payment Transactions
+Sign payment by provided wallet seed
+### POST /waves/create-signed-payment
+**Request:**
+```
+{
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderWalletSeed": "FQgbSAm6swGbtqA3NE8PttijPhT4N3Ufh4bHFAkyVnQz",
+  "timestamp": 1479217631000,
+  "senderAddressNonce": 0,
+  "amount": 100000000,
+  "fee": 100000
+}
+```
+
+**Response:**
+```
+{
+  "timestamp": 1479217631000,
+  "amount": 100000000,
+  "fee": 100000,
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
+}
+```
+
+POST /waves/broadcast-signed-payment
+Publish signed payment (created via `/waves/create-signed-payment`) to the network
+**Request:**
+```
+{
+  "timestamp": 1479217631000,
+  "amount": 100000000,
+  "fee": 100000,
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
+}
+```
+**Response:**
+```
+{
+  "type": 2,
+  "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
+  "fee": 100000,
+  "timestamp": 1479217631000,
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "amount": 100000000
+}
+```
+
+
+Send payment from wallet to another wallet. Each call sends new payment
