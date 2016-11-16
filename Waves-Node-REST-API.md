@@ -304,7 +304,7 @@ Publish signed Asset transfer from one address to another transaction to the net
 
 **Request params:**
 ```
-"assetIdOpt" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
+"assetId" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
 "senderPublicKey" - Sender account's public key
 "recipient" - Recipient account's address, Base58-encoded
 "feeAmount" - Transaction fee for Asset transfer, min = 100000
@@ -316,10 +316,10 @@ Publish signed Asset transfer from one address to another transaction to the net
 **Request JSON example:**
 ```json
 {
-  "assetIdOpt": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
   "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
   "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "feeAmount": 100000,
+  "fee": 100000,
   "amount": 5500000000,
   "attachment": "BJa6cfyGUmzBFTj3vvvaew",
   "timestamp": 1479222433704, 
@@ -331,7 +331,6 @@ Publish signed Asset transfer from one address to another transaction to the net
 "type" - Transaction type (4 for TransferTransaction)
 "id" - Id(hash) of transaction, Base58-encoded
 "assetId" - Asset ID in Base58 format, effectively equals transaction id 
-"fee" - Transaction fee
 "timestamp" - Transaction timestamp
 "sender" - Sender account's address
 "senderPublicKey" - Sender account's public key
@@ -431,10 +430,10 @@ The same as in [Broadcast Transfer Assets] besides `senderPublicKey`, `timestamp
 **Request JSON example:**
 ```json
 {
-  "assetIdOpt": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
   "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
   "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "feeAmount": 100000,
+  "fee": 100000,
   "amount": 5500000000,
   "attachment": "BJa6cfyGUmzBFTj3vvvaew"
 }
