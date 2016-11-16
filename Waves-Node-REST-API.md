@@ -139,7 +139,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 **Response JSON params:**
 ```json
 {
-  "type": 2, -- Transaction Type
+  "type": 2,
   "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
   "fee": 100000,
   "timestamp": 1479217631000,
