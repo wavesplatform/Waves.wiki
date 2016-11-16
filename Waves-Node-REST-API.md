@@ -499,8 +499,8 @@ Returns list of all currently blacklisted peers to the node
 ## All known peers
 Returns list of all ever known not blacklisted peers with publicly available declared address.
 
-#Transactions
-## GET /transactions/info/{signature}
+##Transactions
+### GET /transactions/info/{signature}
 Return transaction data by transaction id (signature or hash).
 
 **Response JSON example:**
@@ -526,7 +526,7 @@ Return transaction data by transaction id (signature or hash).
 "signature" - Transaction ID
 ```
 
-## GET /transactions/address/{address}/limit/{limit}
+### GET /transactions/address/{address}/limit/{limit}
 Return the specified number of the latest transactions by the given account address.
 
 **Request params:**
@@ -553,7 +553,7 @@ Return the specified number of the latest transactions by the given account addr
 ]
 ```
 
-## GET /transactions/unconfirmed
+### GET /transactions/unconfirmed
 Return list of unconfirmed transactions in the node pool.
 
 **Response JSON example:**
