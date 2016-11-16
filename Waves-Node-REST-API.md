@@ -19,9 +19,9 @@ Contents
   * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
   * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
 * [Transactions](#transactions)
-  * [Transaction ](#connected-peers)
-  * [Blacklisted peers](#blacklisted-peers)
-  * [All known peers](#all-known-peers)
+  * [Transaction Info](#get-transactionsinfosignature)
+  * [Account transactions](#get-transactionsaddressaddresslimitlimit)
+  * [Unconfirmed transactions](#get-transactionsunconfirmed)
 * [Peers](##peers)
   * [Connected peers](#connected-peers)
   * [Blacklisted peers](#blacklisted-peers)
@@ -469,36 +469,6 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 }
 ```
 
-# Peers
-## Connected peers
-Returns list of all currently connected peers to the node
-
-**Response JSON example:**
-```json
-{
-  "peers": [
-    {
-      "address": "52.51.92.182/52.51.92.182:6863",
-      "declaredAddress": "N/A",
-      "peerName": "zx 182",
-      "peerNonce": 183759
-    },
-    {
-      "address": "ec2-52-28-66-217.eu-central-1.compute.amazonaws.com/52.28.66.217:6863",
-      "declaredAddress": "N/A",
-      "peerName": "zx 217",
-      "peerNonce": 1021800
-    }
-  ]
-}
-```
-
-## Blacklisted peers
-Returns list of all currently blacklisted peers to the node
-
-## All known peers
-Returns list of all ever known not blacklisted peers with publicly available declared address.
-
 ##Transactions
 ### GET /transactions/info/{signature}
 Return transaction data by transaction id (signature or hash).
@@ -575,3 +545,34 @@ Return list of unconfirmed transactions in the node pool.
   }
 ]
 ```
+
+## Peers
+### Connected peers
+Returns list of all currently connected peers to the node
+
+**Response JSON example:**
+```json
+{
+  "peers": [
+    {
+      "address": "52.51.92.182/52.51.92.182:6863",
+      "declaredAddress": "N/A",
+      "peerName": "zx 182",
+      "peerNonce": 183759
+    },
+    {
+      "address": "ec2-52-28-66-217.eu-central-1.compute.amazonaws.com/52.28.66.217:6863",
+      "declaredAddress": "N/A",
+      "peerName": "zx 217",
+      "peerNonce": 1021800
+    }
+  ]
+}
+```
+
+### Blacklisted peers
+Returns list of all currently blacklisted peers to the node
+
+### All known peers
+Returns list of all ever known not blacklisted peers with publicly available declared address.
+
