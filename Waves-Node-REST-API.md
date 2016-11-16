@@ -18,6 +18,11 @@ Contents
 * [Payment Transaction](#payment-transactions)
   * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
   * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
+* [Peers]
+  * [Connected peers]
+  * [Blacklisted peers]
+  * [All known peers]
+
 
 ## Address 
 ### GET /addresses
@@ -445,7 +450,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 "amount" - Transaction amount in WAVES
 "signature" - Signature of all transaction data
 ```
-**Response JSON params:**
+**Response JSON example:**
 ```json
 {
   "type": 2,
@@ -459,3 +464,33 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
   "amount": 100000000
 }
 ```
+
+# Peers
+## Connected peers
+Returns list of all currently connected peers to the node
+
+**Response JSON example:**
+```json
+{
+  "peers": [
+    {
+      "address": "52.51.92.182/52.51.92.182:6863",
+      "declaredAddress": "N/A",
+      "peerName": "zx 182",
+      "peerNonce": 183759
+    },
+    {
+      "address": "ec2-52-28-66-217.eu-central-1.compute.amazonaws.com/52.28.66.217:6863",
+      "declaredAddress": "N/A",
+      "peerName": "zx 217",
+      "peerNonce": 1021800
+    }
+  ]
+}
+```
+
+## Blacklisted peers
+Returns list of all currently blacklisted peers to the node
+
+## All known peers
+Returns list of all ever known not blacklisted peers with publicly available declared address.
