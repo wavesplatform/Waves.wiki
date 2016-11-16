@@ -35,4 +35,4 @@ Also, you may want to limit the use of these folders to designated users only. Y
 
 If you decide to use RPC, you should protect it with Windows embedded or any other firewall. You can read about it [here](http://www.howtogeek.com/112564/how-to-create-advanced-firewall-rules-in-the-windows-firewall/).
 
-Also, do not forget to install an anti-virus with an up-to-date database.
+Also, do not forget to install an anti-virus with an up-to-date database and to install the OS and other software security updates.
