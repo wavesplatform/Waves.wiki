@@ -1,0 +1,35 @@
+# Install the JRE 1.8
+
+Mac OS X users can install the Oracle JRE 8 from the [Homebrew](http://brew.sh/) throw [Cask](https://caskroom.github.io/). It is enough to run `brew cask install Caskroom/cask/java`.
+
+Now you can check your JRE installation. Run start Windows Command line app `cmd.exe` and execute command `java -version`. If you see
+
+```
+java version "1.8.0_74"
+Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
+Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+```
+
+then all is ok, you can move on to the next step!
+
+But if you get a error, then check your installation and try find some better tutorials in google.
+
+# Download Waves package and configure the application
+
+Download the latest version of waves.jar and the required configuration file (for mainnet or testnet) to any folder, for example `~/waves`.
+
+Check the configuration json file, **it is very important**! **the safety of your wallet and money** depends on this!
+
+Just open it with your favorite text editor, pour a cup of tea and read the documentation of the configuration file **(TODO LINK)**.
+
+Then start Windows Command line app `cmd.exe`, navigate to the folder with the jar file with the command `cd ~/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
+
+# Additional security
+
+For added security, it is recommended to store your wallet and configuration applications on an encrypted partition. You can read about it [here](https://support.apple.com/en-us/HT201599).
+
+Also, you may want to limit the use of these folders to designated users only. You can read about it [here](http://ss64.com/osx/chown.html).
+
+If you decide to use RPC, you should protect it with Mac OS X embedded or any other firewall. You can read about it [here](https://support.apple.com/en-us/HT201642).
+
+Also, do not forget to install the OS and other software security updates.
