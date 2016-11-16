@@ -50,13 +50,13 @@ Systemd users can find waves app logs in journald storage like that `journalctl 
 
 # Installation for advanced users
 
-Download latest version of waves.jar and required configuration file (for mainnet or testnet) to any folder, for example `~/waves`.
+Download latest version of waves.jar and required configuration file (for mainnet or testnet) to any folder, for example `/opt/waves`.
 
 Check out the configuration json file, **it is very important**! On this depends **the safety of your wallet and money**.
 
 Just open it via your favorite text editor, pour a cup of tea and read the documentation of the configuration file **(TODO LINK)**.
 
-Then start console, navigate to the folder with the jar file with the command `cd ~/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
+Then start console, navigate to the folder with the jar file with the command `cd /opt/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
 
 Now you can write a script to run every node, which you like and use it! I hope it's worth it! :)
 
