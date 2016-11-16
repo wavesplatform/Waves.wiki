@@ -5,7 +5,7 @@ Contents
   * [Public Functions](#public-functions)
     * [Assets Balance](#get-assetsbalanceaddress)
     * [Balance by Asset](#get-assetsbalanceaddressassetid)
-    * [Broadcast Issue Assets]
+    * [Broadcast Issue Assets](#post-assetsbroadcastissue)
   * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
@@ -305,7 +305,7 @@ Issue new Asset for address that exists in the node's wallet.
 
 **Request params:**
 ```
-The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue) besides `senderPublicKey` and `signature` params.
+The same as in [[Broadcast Issue Assets](#post-assetsbroadcastissue)] besides `senderPublicKey` and `signature` params.
 "sender" - Sender account's address that exists in the node's wallet, Base58-encoded
 ```
 **Request JSON example:**
