@@ -13,17 +13,17 @@ Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
 Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
 ```
 
-then it good, you can move to the next step!
+then all is ok, you can move on to the next step!
 
 But if you get a error, then check your installation and try find some better tutorials in google.
 
 # Download Waves package and configure the application
 
-Download latest version of waves.jar and required configuration file (for mainnet or testnet) to any folder, for example `C:/waves`.
+Download the latest version of waves.jar and the required configuration file (for mainnet or testnet) to any folder, for example `C:/waves`.
 
-Check out the configuration json file, **it is very important**! On this depends **the safety of your wallet and money**.
+Check the configuration json file, **it is very important**! **the safety of your wallet and money** depends on this!
 
-Just open it via your favorite text editor, pour a cup of tea and read the documentation of the configuration file **(TODO LINK)**.
+Just open it with your favorite text editor, pour a cup of tea and read the documentation of the configuration file **(TODO LINK)**.
 
 Then start Windows Command line app `cmd.exe`, navigate to the folder with the jar file with the command `cd C:/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
 
@@ -31,8 +31,8 @@ Then start Windows Command line app `cmd.exe`, navigate to the folder with the j
 
 For added security, it is recommended to store your wallet and configuration applications on an encrypted partition. You can use software like [BitLocker](https://technet.microsoft.com/en-us/library/cc731549(v=ws.10).aspx), [TrueCrypt](http://truecrypt.sourceforge.net/), [AxCrypt](http://www.axcrypt.net/), [DiskCryptor](https://diskcryptor.net/), [FreeOTFE](https://sourceforge.net/projects/freeotfe.mirror/), [GostCrypt](https://www.gostcrypt.org/), [VeraCrypt](https://veracrypt.codeplex.com/) or else. You choose this application **at your own risk**!
 
-Also, you may want to limit the use of these folders only specified users. You can read about it [here](https://technet.microsoft.com/en-us/library/cc754344(v=ws.11).aspx).
+Also, you may want to limit the use of these folders to designated users only. You can read about it [here](https://technet.microsoft.com/en-us/library/cc754344(v=ws.11).aspx).
 
 If you decide to use RPC, you should protect it with Windows embedded or any other firewall. You can read about it [here](http://www.howtogeek.com/112564/how-to-create-advanced-firewall-rules-in-the-windows-firewall/).
 
-Also, do not forget the anti-virus with the actual database.
+Also, do not forget to install an anti-virus with an up-to-date database.
