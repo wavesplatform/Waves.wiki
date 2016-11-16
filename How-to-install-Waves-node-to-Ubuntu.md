@@ -68,4 +68,4 @@ Also, you may want to limit the use of these folders only specified users. You c
 
 If you decide to use RPC, you should protect it with embedded in ubuntu `ufw` or any other firewall. You can read about it [here](https://www.digitalocean.com/community/tutorials/how-to-setup-a-firewall-with-ufw-on-an-ubuntu-and-debian-cloud-server).
 
-Also, do not forget install the OS and other software security updates.
+Also, do not forget to install the OS and other software security updates.
