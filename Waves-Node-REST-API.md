@@ -4,9 +4,6 @@ Contents
   * [Generate new address](#post-addresses)
   * [WAVES account balance](#get-addressesbalanceaddress)
   * [Confirmed WAVES account balance](#get-addressesbalanceaddressconfirmations)
-* [Payment Transaction](#payment-transactions)
-  * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
-  * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
 * [Asset Transactions](#assets-transactions)
   * [Public Functions](#public-functions)
     * [Assets Balance](#get-assetsbalanceaddress)
@@ -18,7 +15,9 @@ Contents
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
     * [Transfer Assets](#post-assetstransfer)
-
+* [Payment Transaction](#payment-transactions)
+  * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
+  * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
 
 ## Address 
 ### GET /addresses
@@ -76,80 +75,6 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 }
 ```
 
-## Payment Transactions
-### POST /waves/create-signed-payment
-Sign payment by provided wallet seed.
-
-*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
-
-**Request:**
-```json
-{
-  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "senderWalletSeed": "FQgbSAm6swGbtqA3NE8PttijPhT4N3Ufh4bHFAkyVnQz",
-  "timestamp": 1479217631000,
-  "senderAddressNonce": 0,
-  "amount": 100000000,
-  "fee": 100000
-}
-```
-
-**Response:**
-```json
-{
-  "timestamp": 1479217631000,
-  "amount": 100000000,
-  "fee": 100000,
-  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
-  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
-  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
-}
-```
-
-### POST /waves/broadcast-signed-payment
-Publish signed payment (created via `/waves/create-signed-payment`) to the network.
-
-*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
-
-**Request:**
-```json
-{
-  "timestamp": 1479217631000,
-  "amount": 100000000,
-  "fee": 100000,
-  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
-  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
-  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
-}
-```
-**Response params:**
-```
-"type" - Transaction type (2 for PaymentTransaction)
-"id" - Id of transaction = signature
-"fee" - Transaction fee
-"timestamp" - Transaction timestamp
-"seder" - Sender account's address
-"senderPublicKey" - Sender account's public key
-"recipient" - Recipient account's address
-"amount" - Transaction amount in WAVES
-"signature" - Signature of all transaction data
-```
-**Response JSON params:**
-```json
-{
-  "type": 2,
-  "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
-  "fee": 100000,
-  "timestamp": 1479217631000,
-  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
-  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
-  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
-  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "amount": 100000000
-}
-```
 
 # Assets Transactions
 ## Public Functions
@@ -458,4 +383,79 @@ The same as in [Broadcast Transfer Assets]
 **Response JSON example:**
 ```
 The same as in [Broadcast Transfer Assets]
+```
+
+## Payment Transactions
+### POST /waves/create-signed-payment
+Sign payment by provided wallet seed.
+
+*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
+
+**Request:**
+```json
+{
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderWalletSeed": "FQgbSAm6swGbtqA3NE8PttijPhT4N3Ufh4bHFAkyVnQz",
+  "timestamp": 1479217631000,
+  "senderAddressNonce": 0,
+  "amount": 100000000,
+  "fee": 100000
+}
+```
+
+**Response:**
+```json
+{
+  "timestamp": 1479217631000,
+  "amount": 100000000,
+  "fee": 100000,
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
+}
+```
+
+### POST /waves/broadcast-signed-payment
+Publish signed payment (created via `/waves/create-signed-payment`) to the network.
+
+*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
+
+**Request:**
+```json
+{
+  "timestamp": 1479217631000,
+  "amount": 100000000,
+  "fee": 100000,
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW"
+}
+```
+**Response params:**
+```
+"type" - Transaction type (2 for PaymentTransaction)
+"id" - Id of transaction = signature
+"fee" - Transaction fee
+"timestamp" - Transaction timestamp
+"seder" - Sender account's address
+"senderPublicKey" - Sender account's public key
+"recipient" - Recipient account's address
+"amount" - Transaction amount in WAVES
+"signature" - Signature of all transaction data
+```
+**Response JSON params:**
+```json
+{
+  "type": 2,
+  "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
+  "fee": 100000,
+  "timestamp": 1479217631000,
+  "signature": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
+  "sender": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
+  "senderPublicKey": "DZUxn4pC7QdYrRqacmaAJghatvnn1Kh1mkE2scZoLuGJ",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "amount": 100000000
+}
 ```
