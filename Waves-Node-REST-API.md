@@ -2,13 +2,14 @@ Contents
 * [Address](#address)
 * [Payment Transaction](#payment-transactions)
 * [Asset Transactions](#assets-transactions)
-  * Public Functions
+  * [Public Functions](#public-functions)
     * [Assets Balance](#get-assetsbalanceaddress)
     * [Balance by Asset](#get-assetsbalanceaddressassetid)
-  * Private Functions
+    * [Broadcast Issue Assets]
+  * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
-    * [Reissue Assets](#post-assets-transfer)
-    * [Transfer Asset](#post-assets-transfer)
+    * [Reissue Assets](#post-assetsreissue)
+    * [Transfer Assets](#post-assetstransfer)
 
 
 ## Address 
@@ -183,33 +184,35 @@ Account's balance for the given asset
   "balance": 4879179221
 }
 ```
-## Private Functions
-All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
-That key should correspond with `apiKeyHash` setting on the Node.  
 
-### POST /assets/issue
-Issue new Asset for address that exists in the node's wallet.
+### POST /assets/broadcast/issue
+Publish signed Asset issue transaction to the Blockchain
 
 **Request params:**
 ```
 "name" - Asset name, can be not unique, length from 4 to 16 bytes, in plain text.
 "description" - Asset description, max length is 1000 bytes, in plain text.
 "sender" - Sender account's address that exists in the node's wallet.
+"senderPublicKey" - Sender account's public key
 "fee" - Transaction fee for Asset issue, min = 100000000 (1WAVES).
 "decimals" - Number of decimals to represent a piece of asset, max = 8.
 "quantity" - Quantity of asset'lets to issue (number of indivisible pieces of assets).
 "reissuable" - Boolean flag whether it is possible to issue additional assets.
+"signature" - Signature of all transaction data
 ```
 **Request JSON example:**
 ```json
 {
   "name": "Test Asset 1",
-  "quantity": 100000000000,
-  "description": "Some description",
+  "description": "Some description",  
   "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "quantity": 100000000000,
   "decimals": 8,
   "reissuable": true,
-  "fee": 100000000
+  "fee": 100000000,
+  "timestamp": 1479287120875,
+  "signature": "3cCKi3D17ysyEVg2cd3JGpCzm6ovL3HF8qDksX41oPLEqiRmMVZ2C8QJjs2Utd9YfQfzuEVRyzLsqPer89qAfo1A"
 }
 ```
 **Response params:**
@@ -245,6 +248,38 @@ Issue new Asset for address that exists in the node's wallet.
   "timestamp": 1479210401734,
   "signature": "4AKyeVcMMx9hUNpqQpeF5QPf5oWquyWk8avy524ZCXM6KdbYWpQZYf72NidzqSF3Prc6HA3DKEgdrCEhCcqw6Xbq"
 }
+```
+
+## Private Functions
+All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
+That key should correspond with `apiKeyHash` setting on the Node.  
+
+### POST /assets/issue
+Issue new Asset for address that exists in the node's wallet.
+
+**Request params:**
+```
+The same as in [Broadcast Issue Assets] besides `senderPublicKey` and `signature` params.
+```
+**Request JSON example:**
+```json
+{
+  "name": "Test Asset 1",
+  "quantity": 100000000000,
+  "description": "Some description",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "decimals": 8,
+  "reissuable": true,
+  "fee": 100000000
+}
+```
+**Response params:**
+```
+The same as in [Broadcast Issue Assets]
+```
+**Response JSON example:**
+```
+The same as in [Broadcast Issue Assets]
 ```
 
 ### POST /assets/reissue
