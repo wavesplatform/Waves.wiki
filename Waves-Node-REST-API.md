@@ -6,6 +6,8 @@ Contents
     * [Assets Balance](#get-assetsbalanceaddress)
     * [Balance by Asset](#get-assetsbalanceaddressassetid)
     * [Broadcast Issue Assets](#post-assetsbroadcastissue)
+    * [Broadcast Reissue Assets](#post-assetsbroadcastreissue)
+    * [Broadcast Transfer Assets](#post-assetsbroadcasttransfer)
   * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
@@ -258,8 +260,9 @@ Reissue additional quantity of the Asset. Publish signed Asset reissue transacti
 "assetId" - Asset ID previously issued, Base58-encoded
 "senderPublicKey" - Sender account's public key
 "fee" - Transaction fee for Asset issue, min = 100000
-"quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets).
-"reissuable" - Boolean flag whether it is possible to issue additional assets.
+"quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets)
+"reissuable" - Boolean flag whether it is possible to issue additional assets
+"timestamp" - Transaction timestamp
 "signature" - Signature of all transaction data
 ```
 **Request JSON example:**
@@ -296,6 +299,66 @@ Others the same as in [Broadcast Issue Assets]
 }
 ```
 
+### POST /assets/broadcast/transfer
+Publish signed Asset transfer from one address to another transaction to the network.
+
+**Request params:**
+```
+"assetIdOpt" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
+"senderPublicKey" - Sender account's public key
+"recipient" - Recipient account's address, Base58-encoded
+"feeAmount" - Transaction fee for Asset transfer, min = 100000
+"amount" - amount of asset'lets (or wavelets) to transfer
+"attachment" - Arbitrary additional data included in transaction, max length is 140 bytes, Base58-encoded
+"timestamp" - Transaction timestamp
+"signature" - Signature of all transaction data
+```
+**Request JSON example:**
+```json
+{
+  "assetIdOpt": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "feeAmount": 100000,
+  "amount": 5500000000,
+  "attachment": "BJa6cfyGUmzBFTj3vvvaew",
+  "timestamp": 1479222433704, 
+  "signature": "2TyN8pNS7mS9gfCbX2ktpkWVYckoAmRmDZzKH3K35DKs6sUoXHArzukV5hvveK9t79uzT3cA8CYZ9z3Utj6CnCEo"
+}
+```
+**Response params:**
+```
+"type" - Transaction type (4 for TransferTransaction)
+"id" - Id(hash) of transaction, Base58-encoded
+"assetId" - Asset ID in Base58 format, effectively equals transaction id 
+"fee" - Transaction fee
+"timestamp" - Transaction timestamp
+"sender" - Sender account's address
+"senderPublicKey" - Sender account's public key
+"recipient" - Recipient account's address
+"feeAsset" - Asset ID of transaction fee, currently is null, i.e. WAVES
+"fee" - Amount of transaction fee
+"attachment" - Attachment, Base58-encoded
+"signature" - Signature of all transaction data
+```
+
+**Response JSON example:**
+```json
+{
+  "type": 4,
+  "id": "3xPyT73TGV7c5PKEJpicwSsX7PXyi3Lm1JFNQivFRLuy",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "amount": 5500000000,
+  "feeAsset": null,
+  "fee": 100000,
+  "timestamp": 1479222433704,
+  "attachment": "BJa6cfyGUmzBFTj3vvvaew",
+  "signature": "2TyN8pNS7mS9gfCbX2ktpkWVYckoAmRmDZzKH3K35DKs6sUoXHArzukV5hvveK9t79uzT3cA8CYZ9z3Utj6CnCEo"
+}
+```
 
 ## Private Functions
 All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
@@ -306,7 +369,7 @@ Issue new Asset for address that exists in the node's wallet.
 
 **Request params:**
 ```
-The same as in [Broadcast Issue Assets] besides `senderPublicKey` and `signature` params.
+The same as in [Broadcast Issue Assets] besides `senderPublicKey`, `timestamp` and `signature` params.
 "sender" - Sender account's address that exists in the node's wallet, Base58-encoded
 ```
 **Request JSON example:**
@@ -335,7 +398,7 @@ Reissue additional quantity of the Asset
 
 **Request params:**
 ```
-The same as in [Broadcast Reissue Assets] besides `senderPublicKey` and `signature` params.
+The same as in [Broadcast Reissue Assets] besides `senderPublicKey`, `timestamp` and `signature` params.
 "sender" - Sender account's address that exists in the node's wallet, Base58-encoded
 ```
 **Request JSON example:**
@@ -358,16 +421,12 @@ The same as in [Broadcast Reissue Assets]
 ```
 
 ### POST /assets/transfer
-Create transaction to transfer asset from one address to another
+Create transaction to transfer assets from one address to another
 
 **Request params:**
 ```
-"assetIdOpt" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
+The same as in [Broadcast Transfer Assets] besides `senderPublicKey`, `timestamp` and `signature` params.
 "sender" - Sender account's address that exists in the node's wallet, Base58-encoded
-"recipient" - Recipient account's address, Base58-encoded
-"feeAmount" - Transaction fee for Asset transfer, min = 100000
-"amount" - amount of asset'lets (or wavelets) to transfer
-"attachment" - Arbitrary additional data included in transaction, max length is 140 bytes, Base58-encoded
 ```
 **Request JSON example:**
 ```json
@@ -380,36 +439,12 @@ Create transaction to transfer asset from one address to another
   "attachment": "BJa6cfyGUmzBFTj3vvvaew"
 }
 ```
+
 **Response params:**
 ```
-"type" - Transaction type (4 for TransferTransaction)
-"id" - Id(hash) of transaction, Base58-encoded
-"assetId" - Asset ID in Base58 format, effectively equals tx id 
-"fee" - Transaction fee
-"timestamp" - Transaction timestamp
-"sender" - Sender account's address
-"senderPublicKey" - Sender account's public key
-"recipient" - Recipient account's address
-"feeAsset" - Asset ID of tx fee, currently is null, i.e. WAVES
-"fee" - Amount of tx fee
-"attachment" - Attachment, Base58-encoded
-"signature" - Signature of all transaction data
+The same as in [Broadcast Transfer Assets]
 ```
-
 **Response JSON example:**
-```json
-{
-  "type": 4,
-  "id": "3xPyT73TGV7c5PKEJpicwSsX7PXyi3Lm1JFNQivFRLuy",
-  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
-  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
-  "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
-  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
-  "amount": 5500000000,
-  "feeAsset": null,
-  "fee": 100000,
-  "timestamp": 1479222433704,
-  "attachment": "BJa6cfyGUmzBFTj3vvvaew",
-  "signature": "2TyN8pNS7mS9gfCbX2ktpkWVYckoAmRmDZzKH3K35DKs6sUoXHArzukV5hvveK9t79uzT3cA8CYZ9z3Utj6CnCEo"
-}
+```
+The same as in [Broadcast Transfer Assets]
 ```
