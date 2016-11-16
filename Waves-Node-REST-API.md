@@ -18,10 +18,14 @@ Contents
 * [Payment Transaction](#payment-transactions)
   * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
   * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
-* [Peers]
-  * [Connected peers]
-  * [Blacklisted peers]
-  * [All known peers]
+* [Transactions](#transactions)
+  * [Transaction ](#connected-peers)
+  * [Blacklisted peers](#blacklisted-peers)
+  * [All known peers](#all-known-peers)
+* [Peers](##peers)
+  * [Connected peers](#connected-peers)
+  * [Blacklisted peers](#blacklisted-peers)
+  * [All known peers](#all-known-peers)
 
 
 ## Address 
@@ -494,3 +498,80 @@ Returns list of all currently blacklisted peers to the node
 
 ## All known peers
 Returns list of all ever known not blacklisted peers with publicly available declared address.
+
+#Transactions
+## GET /transactions/info/{signature}
+Return transaction data by transaction id (signature or hash).
+
+**Response JSON example:**
+```
+{
+  "type": 4,
+  "id": "52GG9U2e6foYRKp5vAzsTQ86aDAABfRJ7synz7ohBp19",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "recipient": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "amount": 100000,
+  "feeAsset": null,
+  "fee": 100000,
+  "timestamp": 1479313236091,
+  "attachment": "string",
+  "signature": "GknccUA79dBcwWgKjqB7vYHcnsj7caYETfncJhRkkaetbQon7DxbpMmvK9LYqUkirJp17geBJCRTNkHEoAjtsUm",
+  "height": 7782
+}
+```
+**Request params:**
+```
+"signature" - Transaction ID
+```
+
+## GET /transactions/address/{address}/limit/{limit}
+Return the specified number of the latest transactions by the given account address.
+
+**Request params:**
+```
+"address" - Account's address Base58-encoded
+"limit" - Number of transaction to return, max = 50.
+```
+**Response JSON example:**
+```json
+[
+  [
+    {
+      "type": 2,
+      "id": "4XE4M9eSoVWVdHwDYXqZsXhEc4q8PH9mDMUBegCSBBVHJyP2Yb1ZoGi59c1Qzq2TowLmymLNkFQjWp95CdddnyBW",
+      "fee": 100000,
+      "timestamp": 1479313097422,
+      "signature": "4XE4M9eSoVWVdHwDYXqZsXhEc4q8PH9mDMUBegCSBBVHJyP2Yb1ZoGi59c1Qzq2TowLmymLNkFQjWp95CdddnyBW",
+      "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+      "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+      "recipient": "3N9iRMou3pgmyPbFZn5QZQvBTQBkL2fR6R1",
+      "amount": 1000000000
+    }
+  ]
+]
+```
+
+## GET /transactions/unconfirmed
+Return list of unconfirmed transactions in the node pool.
+
+**Response JSON example:**
+```
+[
+  {
+    "type": 4,
+    "id": "52GG9U2e6foYRKp5vAzsTQ86aDAABfRJ7synz7ohBp19",
+    "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+    "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+    "recipient": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+    "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+    "amount": 100000,
+    "feeAsset": null,
+    "fee": 100000,
+    "timestamp": 1479313236091,
+    "attachment": "string",
+    "signature": "GknccUA79dBcwWgKjqB7vYHcnsj7caYETfncJhRkkaetbQon7DxbpMmvK9LYqUkirJp17geBJCRTNkHEoAjtsUm"
+  }
+]
+```
