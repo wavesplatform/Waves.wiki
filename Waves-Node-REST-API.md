@@ -81,6 +81,7 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 Sign payment by provided wallet seed.
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
+
 **Request:**
 ```json
 {
@@ -110,6 +111,7 @@ Sign payment by provided wallet seed.
 Publish signed payment (created via `/waves/create-signed-payment`) to the network.
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
+
 **Request:**
 ```json
 {
