@@ -1,0 +1,71 @@
+# Install the JRE 1.8
+
+Ubuntu users can use the following commands to install JRE.
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+```
+
+Now you can check your JRE installation. Run start console and execute command `java -version`. If you see
+
+```
+java version "1.8.0_74"
+Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
+Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+```
+
+then it good, you can move to the next step!
+
+But if you get a error, then check your installation and try find some better tutorials in google.
+
+# Installation from deb package
+
+There are two types of deb packages of waves nodes: with upstart loader and systemd loader.
+
+## Installation from Upstart deb package
+
+You should use the deb with Upstart if you have an operating system Ubuntu < 15.04.
+
+Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
+
+Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read this (**TODO LINK**) and edit waves config with caution.
+
+Upstart users can the node with `sudo service waves start` and enable autoload on start with `sudo service waves enable`.
+
+You can find waves app logs in /var/log/waves/ folder like that `tail -f /var/log/waves/waves.log`. They are rotated and removed when it reaches a given size, check it in [logback](http://logback.qos.ch/manual/) configuration `/usr/share/waves/conf/logback.xml`.
+
+## Installation from Systemd deb package
+
+You should use the deb with Systemd if you have an operating system Ubuntu >= 15.04 or latest Debian releases.
+
+Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
+
+Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read this (**TODO LINK**) and edit waves config with caution.
+
+Systemd users can the node with `sudo systemctl start waves.service` and enable autoload on start with `sudo systemctl enable waves.service`.
+
+Systemd users can find waves app logs in journald storage like that `journalctl -u waves.service -f`. You can read about journald tips [here](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs).
+
+# Installation for advanced users
+
+Download latest version of waves.jar and required configuration file (for mainnet or testnet) to any folder, for example `~/waves`.
+
+Check out the configuration json file, **it is very important**! On this depends **the safety of your wallet and money**.
+
+Just open it via your favorite text editor, pour a cup of tea and read the documentation of the configuration file **(TODO LINK)**.
+
+Then start console, navigate to the folder with the jar file with the command `cd ~/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
+
+Now you can write a script to run every node, which you like and use it! I hope it's worth it! :)
+
+# Additional security
+
+For added security, it is recommended to store your wallet and configuration applications on an encrypted partition. You can read about it [here](https://help.ubuntu.com/community/EncryptedFilesystems).
+
+Also, you may want to limit the use of these folders only specified users. You can read about it [here](http://manpages.ubuntu.com/manpages/precise/man1/chown.1.html). Our scripts in deb packages create user waves and the waves app folders by default purses belong to him.
+
+If you decide to use RPC, you should protect it with embedded in ubuntu `ufw` or any other firewall. You can read about it [here](https://www.digitalocean.com/community/tutorials/how-to-setup-a-firewall-with-ufw-on-an-ubuntu-and-debian-cloud-server).
+
+Also, do not forget install the OS and other software security updates.
