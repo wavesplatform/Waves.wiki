@@ -52,7 +52,7 @@ Get account balance in WAVES by {address}:
   "address" - account's address in Base58 format
 ```
 **Response:**
-```
+```json
 {
   "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
   "confirmations": 0,
@@ -68,7 +68,7 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 ```
 
 **Response:**
-```
+```json
 {
   "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
   "confirmations": 500,
@@ -82,7 +82,7 @@ Sign payment by provided wallet seed.
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 **Request:**
-```
+```json
 {
   "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
   "senderWalletSeed": "FQgbSAm6swGbtqA3NE8PttijPhT4N3Ufh4bHFAkyVnQz",
@@ -94,7 +94,7 @@ Sign payment by provided wallet seed.
 ```
 
 **Response:**
-```
+```json
 {
   "timestamp": 1479217631000,
   "amount": 100000000,
@@ -111,7 +111,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 **Request:**
-```
+```json
 {
   "timestamp": 1479217631000,
   "amount": 100000000,
@@ -135,7 +135,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 "signature" - Signature of all transaction data
 ```
 **Response JSON params:**
-```
+```json
 {
   "type": 2, -- Transaction Type
   "id": "2neH3aRvLcoeu21cvW1Cj49DsSpByK67DUVAbU7Gtody2DY1h6moqE4Aio1L7LgEwVb7A3jgD84czCC5mrkd98uW",
@@ -165,7 +165,7 @@ Balances for all assets that the given account ever has. (besides WAVES)
 "issued" - Boolean flag whether this asset was issued by that account
 ```
 **Response JSON example:**
-```
+```json
 {
   "address": "3Mv61qe6egMSjRDZiiuvJDnf3Q1qW9tTZDB",
   "balances": [
