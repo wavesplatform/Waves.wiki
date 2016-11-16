@@ -53,7 +53,7 @@ Generate a new account address in the wallet. _Requires API_KEY to be provided_
 ```
 ```
 
-**Response:**
+**Response JSON example:**
 ```json
 {
   "address": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
@@ -65,7 +65,7 @@ Get account balance in WAVES by {address}:
 ```
   "address" - account's address in Base58 format
 ```
-**Response:**
+**Response JSON example:**
 ```json
 {
   "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
@@ -81,7 +81,7 @@ Get account balance in WAVES by {address} after {confirmations} from now:
   "confirmations" - N of confirmations
 ```
 
-**Response:**
+**Response JSON example:**
 ```json
 {
   "address": "3N3keodUiS8WLEw9W4BKDNxgNdUpwSnpb3K",
