@@ -186,7 +186,7 @@ Account's balance for the given asset
 ```
 
 ### POST /assets/broadcast/issue
-Publish signed Asset issue transaction to the Blockchain
+Publish signed Asset issue transaction to the network.
 
 **Request params:**
 ```
@@ -250,6 +250,52 @@ Publish signed Asset issue transaction to the Blockchain
 }
 ```
 
+### POST /assets/broadcast/reissue
+Reissue additional quantity of the Asset. Publish signed Asset reissue transaction to the network.
+
+**Request params:**
+```
+"assetId" - Asset ID previously issued, Base58-encoded
+"senderPublicKey" - Sender account's public key
+"fee" - Transaction fee for Asset issue, min = 100000
+"quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets).
+"reissuable" - Boolean flag whether it is possible to issue additional assets.
+"signature" - Signature of all transaction data
+```
+**Request JSON example:**
+```json
+{
+  "quantity": 22300000000,
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "reissuable": true,
+  "fee": 100000,
+  "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
+}
+```
+
+**Response params:**
+```
+"type" - Transaction type (5 for ReissueTransaction)
+Others the same as in [Broadcast Issue Assets](#)
+``` 
+**Response JSON example:**
+```json
+{
+  "type": 5,
+  "id": "2fA4nzfCXrPmpAscwGrLoL6JHTa1u4eRLv5vbohzVxBn",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "quantity": 22300000000,
+  "reissuable": true,
+  "fee": 100000,
+  "timestamp": 1479221697312,
+  "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
+}
+```
+
+
 ## Private Functions
 All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
 That key should correspond with `apiKeyHash` setting on the Node.  
@@ -259,7 +305,8 @@ Issue new Asset for address that exists in the node's wallet.
 
 **Request params:**
 ```
-The same as in [Broadcast Issue Assets] besides `senderPublicKey` and `signature` params.
+The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue) besides `senderPublicKey` and `signature` params.
+"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
 ```
 **Request JSON example:**
 ```json
@@ -275,54 +322,17 @@ The same as in [Broadcast Issue Assets] besides `senderPublicKey` and `signature
 ```
 **Response params:**
 ```
-The same as in [Broadcast Issue Assets]
+The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue)
 ```
 **Response JSON example:**
 ```
-The same as in [Broadcast Issue Assets]
+The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue)
 ```
 
 ### POST /assets/reissue
 Reissue additional quantity of the Asset
 
-**Request params:**
-```
-"assetId" - Asset ID previously issued, Base58-encoded
-"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
-"fee" - Transaction fee for Asset issue, min = 100000
-"quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets).
-"reissuable" - Boolean flag whether it is possible to issue additional assets.
-```
-**Request JSON example:**
-```json
-{
-  "quantity": 22300000000,
-  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
-  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
-  "reissuable": true,
-  "fee": 100000
-}
-```
 
-**Response params:**
-```
-"type" - Transaction type (5 for IssueTransaction)
-Others the same as in /assets/issue
-``` 
-```json
-{
-  "type": 5,
-  "id": "2fA4nzfCXrPmpAscwGrLoL6JHTa1u4eRLv5vbohzVxBn",
-  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
-  "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
-  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
-  "quantity": 22300000000,
-  "reissuable": true,
-  "fee": 100000,
-  "timestamp": 1479221697312,
-  "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
-}
-```
 
 ### POST /assets/transfer
 Create transaction to transfer asset from one address to another
