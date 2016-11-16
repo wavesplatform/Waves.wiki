@@ -473,8 +473,13 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 ### GET /transactions/info/{signature}
 Return transaction data by transaction id (signature or hash).
 
-**Response JSON example:**
+**Request params:**
 ```
+"signature" - Transaction ID
+```
+
+**Response JSON example:**
+```json
 {
   "type": 4,
   "id": "52GG9U2e6foYRKp5vAzsTQ86aDAABfRJ7synz7ohBp19",
@@ -490,10 +495,6 @@ Return transaction data by transaction id (signature or hash).
   "signature": "GknccUA79dBcwWgKjqB7vYHcnsj7caYETfncJhRkkaetbQon7DxbpMmvK9LYqUkirJp17geBJCRTNkHEoAjtsUm",
   "height": 7782
 }
-```
-**Request params:**
-```
-"signature" - Transaction ID
 ```
 
 ### GET /transactions/address/{address}/limit/{limit}
@@ -527,7 +528,7 @@ Return the specified number of the latest transactions by the given account addr
 Return list of unconfirmed transactions in the node pool.
 
 **Response JSON example:**
-```
+```json
 [
   {
     "type": 4,
