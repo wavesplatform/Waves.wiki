@@ -1,11 +1,23 @@
-# install the JRE 1.8
+# Install the JRE 1.8
 
 Windows users can install the Oracle JRE 8 from [the official site].(http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html)
 
 You must add a line `;JAVA_HOME/bin` to your existing PATH environment variable to access the JRE from the command line. 
 You can find detailed instructions on this step [here](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html).
 
-# download Waves package and configure the application
+Now you can check your JRE installation. Run start Windows Command line app `cmd.exe` and execute command `java -version`. If you see
+
+```
+java version "1.8.0_74"
+Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
+Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+```
+
+then it good, you can move to the next step!
+
+But if you get a error, then check your installation and try find some better tutorials in google.
+
+# Download Waves package and configure the application
 
 Download latest version of waves.jar and required configuration file (for mainnet or testnet) to any folder, for example `C:/waves`.
 
@@ -15,7 +27,7 @@ Just open it via your favorite text editor, pour a cup of tea and read the docum
 
 Then start Windows Command line app `cmd.exe`, navigate to the folder with the jar file with the command `cd C:/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
 
-# additional security
+# Additional security
 
 For added security, it is recommended to store your wallet and configuration applications on an encrypted partition. You can use software like [BitLocker](https://technet.microsoft.com/en-us/library/cc731549(v=ws.10).aspx), [TrueCrypt](http://truecrypt.sourceforge.net/), [AxCrypt](http://www.axcrypt.net/), [DiskCryptor](https://diskcryptor.net/), [FreeOTFE](https://sourceforge.net/projects/freeotfe.mirror/), [GostCrypt](https://www.gostcrypt.org/), [VeraCrypt](https://veracrypt.codeplex.com/) or else. You choose this application **at your own risk**!
 
