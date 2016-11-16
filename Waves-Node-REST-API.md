@@ -22,10 +22,16 @@ Contents
   * [Transaction Info](#get-transactionsinfosignature)
   * [Account transactions](#get-transactionsaddressaddresslimitlimit)
   * [Unconfirmed transactions](#get-transactionsunconfirmed)
-* [Peers](##peers)
+* [Peers](#peers)
   * [Connected peers](#connected-peers)
   * [Blacklisted peers](#blacklisted-peers)
   * [All known peers](#all-known-peers)
+* [Blocks](#blocks)
+  * [Current blockchain height](#get-blocksheight)
+  * [Last block](#get-blockslast)
+  * [Block at height](#get-blocksatheight)
+  * [Block at height range](#get-blocksseqfromto)
+  * [Block by signature](#get-blockssignaturesignature)
 
 
 ## Address 
