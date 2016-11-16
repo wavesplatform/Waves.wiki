@@ -270,6 +270,7 @@ Reissue additional quantity of the Asset. Publish signed Asset reissue transacti
   "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
   "reissuable": true,
   "fee": 100000,
+  "timestamp": 1479221697312,
   "signature": "49Gp5qit4GF5723LxQLjsBRoyJKKH41LpNUzwwi2ZM6dXuE9a18ApAJt9sfK3uMpjD1PiHXshS31nN9NtpYm8veu"
 }
 ```
@@ -277,7 +278,7 @@ Reissue additional quantity of the Asset. Publish signed Asset reissue transacti
 **Response params:**
 ```
 "type" - Transaction type (5 for ReissueTransaction)
-Others the same as in [Broadcast Issue Assets](#)
+Others the same as in [Broadcast Issue Assets]
 ``` 
 **Response JSON example:**
 ```json
@@ -305,7 +306,7 @@ Issue new Asset for address that exists in the node's wallet.
 
 **Request params:**
 ```
-The same as in [[Broadcast Issue Assets](#post-assetsbroadcastissue)] besides `senderPublicKey` and `signature` params.
+The same as in [Broadcast Issue Assets] besides `senderPublicKey` and `signature` params.
 "sender" - Sender account's address that exists in the node's wallet, Base58-encoded
 ```
 **Request JSON example:**
@@ -322,17 +323,39 @@ The same as in [[Broadcast Issue Assets](#post-assetsbroadcastissue)] besides `s
 ```
 **Response params:**
 ```
-The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue)
+The same as in [Broadcast Issue Assets]
 ```
 **Response JSON example:**
 ```
-The same as in [Broadcast Issue Assets](#post-assetsbroadcastissue)
+The same as in [Broadcast Issue Assets]
 ```
 
 ### POST /assets/reissue
 Reissue additional quantity of the Asset
 
-
+**Request params:**
+```
+The same as in [Broadcast Reissue Assets] besides `senderPublicKey` and `signature` params.
+"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
+```
+**Request JSON example:**
+```json
+{
+  "quantity": 22300000000,
+  "assetId": "E9yZC4cVhCDfbjFJCc9CqkAtkoFy5KaCe64iaxHM2adG",
+  "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "reissuable": true,
+  "fee": 100000
+}
+```
+**Response params:**
+```
+The same as in [Broadcast Reissue Assets]
+```
+**Response JSON example:**
+```
+The same as in [Broadcast Reissue Assets]
+```
 
 ### POST /assets/transfer
 Create transaction to transfer asset from one address to another
