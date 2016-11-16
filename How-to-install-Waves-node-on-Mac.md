@@ -30,6 +30,6 @@ For added security, it is recommended to store your wallet and configuration app
 
 Also, you may want to limit the use of these folders to designated users only. You can read about it [here](http://ss64.com/osx/chown.html).
 
-If you decide to use RPC, you should protect it with Mac OS X embedded or any other firewall. You can read about it [here](https://support.apple.com/en-us/HT201642).
+If you decide to use RPC, you should protect it with Mac OS X embedded or any other firewall. You can read about it [here](https://support.apple.com/en-us/HT201642). **TODO NGINX**
 
 Also, do not forget to install the OS and other software security updates.
