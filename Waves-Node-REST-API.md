@@ -1,3 +1,16 @@
+Contents
+* [Address](#address)
+* [Payment Transaction](#payment-transactions)
+* [Asset Transactions](#assets-transactions)
+  * Public Functions
+    * [Assets Balance](#get-assetsbalanceaddress)
+    * [Balance by Asset](#get-assetsbalanceaddressassetid)
+  * Private Functions
+    * [Issue Assets](#post-assetsissue)
+    * [Reissue Assets](#post-assets-transfer)
+    * [Transfer Asset](#post-assets-transfer)
+
+
 ## Address 
 ### GET /addresses
 Get list of all accounts addresses in the node's wallet.
@@ -123,7 +136,8 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 }
 ```
 
-## Assets
+# Assets Transactions
+## Public Functions
 ### GET /assets/balance/{address}
 Balances for all assets that the given account ever has. (besides WAVES)
 ```
@@ -169,6 +183,9 @@ Account's balance for the given asset
   "balance": 4879179221
 }
 ```
+## Private Functions
+All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
+That key should correspond with `apiKeyHash` setting on the Node.  
 
 ### POST /assets/issue
 Issue new Asset for address that exists in the node's wallet.
