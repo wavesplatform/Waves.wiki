@@ -1,6 +1,12 @@
 Contents
 * [Address](#address)
+  * [List of Wallet addresses](#get-addresses)
+  * [Generate new address](#post-addresses)
+  * [WAVES account balance](#get-addressesbalanceaddress)
+  * [Confirmed WAVES account balance](#get-addressesbalanceaddressconfirmations)
 * [Payment Transaction](#payment-transactions)
+  * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
+  * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
 * [Asset Transactions](#assets-transactions)
   * [Public Functions](#public-functions)
     * [Assets Balance](#get-assetsbalanceaddress)
@@ -73,6 +79,8 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 ## Payment Transactions
 ### POST /waves/create-signed-payment
 Sign payment by provided wallet seed.
+
+*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 **Request:**
 ```
 {
@@ -100,6 +108,8 @@ Sign payment by provided wallet seed.
 
 ### POST /waves/broadcast-signed-payment
 Publish signed payment (created via `/waves/create-signed-payment`) to the network.
+
+*Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 **Request:**
 ```
 {
