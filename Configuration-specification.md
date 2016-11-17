@@ -51,7 +51,7 @@ Let's talk about each of the options in more detail.
 
 `   "declaredAddress": "",` - external (!) ip address and port of your node, it is necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the network, but other nodes will not be storing it locally to reconnect later. Other nodes are connected to your node using these data. The format of this parameter is "ip:port".
 
-`   "upnp": false,` - whether to use UPNP
+`   "upnp": false,` - whether to use UPNP. You can use it for port forwarding from your NAT to the port of the node behind NAT. It's useless on most cloud hosting.
 
 `   "upnpGatewayTimeout": 7000,`
 
