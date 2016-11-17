@@ -1,6 +1,7 @@
 ## For users
 
 [How to install a node](How-to-install-Waves-node)
+
 [Configuration specification](Configuration-specification)
 
 ## For developers
