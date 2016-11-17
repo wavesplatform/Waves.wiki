@@ -32,7 +32,11 @@ Contents
   * [Block at height](#get-blocksatheight)
   * [Block at height range](#get-blocksseqfromto)
   * [Block by signature](#get-blockssignaturesignature)
-
+* [Utils](#utils)
+  * [Secure hash of specified message](#post-utilshashsecure)
+  * [Fast hash of specified message](#post-utilshashfast)
+  * [Random seed of specified length](#get-utilsseedlength)
+  * [Random seed](#get-utilsseed)
 
 ## Address 
 ### GET /addresses
@@ -583,55 +587,55 @@ Returns list of all currently blacklisted peers to the node
 ### All known peers
 Returns list of all ever known not blacklisted peers with publicly available declared address.
 
-## Blocks
-### GET /blocks/height
-Return the current blockchain height
+## Utils
+### POST /utils/hash/secure
+Secure hash of specified message
+
+**Request:**
+```
+ridethewaves!
+```
+
+### POST /utils/hash/fast
+Fast hash of specified message
+
+**Request:**
+```
+ridethewaves!
+```
 
 **Response JSON example:**
 ```
 {
-  "height": 7788
+  "message": "ridethewaves!",
+  "hash": "DJ35ymschUFDmqCnDJewjcnVExVkWgX7mJDXhFy9X8oQ"
 }
 ```
 
-### GET /blocks/last
-Return the last block data
+**Response JSON example:**
+```
+{
+  "message": "ridethewaves!",
+  "hash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
+}
+```
+
+### GET /utils/seed/{length}
+Generate random seed of specified length
 
 **Response JSON example:**
 ```json
 {
-  "version": 2,
-  "timestamp": 1479313809528,
-  "reference": "4MLXQDbARiJDEAoy5vZ8QYh1yNnDhdGhGWkDKna8J6QXb7agVpFEi16hHBGUxxnq8x4myG4w66DR4Ze8FM5dh8Gi",
-  "nxt-consensus": {
-    "base-target": 464,
-    "generation-signature": "7WUV2TufaRAyjiCPFdnAWbn2Q7Jk7nBmWbnnDXKDEeJv"
-  },
-  "transactions": [
-    {
-      "type": 2,
-      "id": "64hxaxZvB9iD1cfRf1j8KPTXs4qE7SHaDWTZKoUvgfVZotaJUtSGa5Bxi86ufAfp5ifoNAGknBqS9CpxBKG9RNVR",
-      "fee": 100000,
-      "timestamp": 1479313757194,
-      "signature": "64hxaxZvB9iD1cfRf1j8KPTXs4qE7SHaDWTZKoUvgfVZotaJUtSGa5Bxi86ufAfp5ifoNAGknBqS9CpxBKG9RNVR",
-      "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
-      "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
-      "recipient": "3N8UPtqiy322NVr1fLP7SaK1AaCU7oPaVuy",
-      "amount": 1000000000
-    }
-  ],
-  "generator": "3N5GRqzDBhjVXnCn44baHcz2GoZy5qLxtTh",
-  "signature": "4ZhZdLAvaGneLU4K4b2eTgRQvbBjEZrtwo1qAhM9ar3A3weGEutbfNKM4WJ9JZnV8BXenx8JRGVNwpfxf3prGaxd",
-  "fee": 100000,
-  "blocksize": 369
+  "seed": "3XcHLU6bYRax1c"
 }
 ```
 
-### GET /blocks/at/{height}
-Return block data at the given height
+### GET /utils/seed
+Generate random seed
 
-### GET /blocks/seq/{from}/{to}
-Return block data at the given height range
-
-### GET /blocks/signature/{signature}
-Return block data by a specified Base58-encoded signature
+**Response JSON example:**
+```json
+{
+  "seed": "2uwLAe7Rp7TuNiBTKsmTEJ5wxGqkBHjcyPq2tMXiWye7"
+}
+```
