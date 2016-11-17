@@ -53,9 +53,9 @@ Let's talk about each of the options in more detail.
 
 `   "upnp": false,` - whether to use UPNP. You can use it for port forwarding from your NAT to the port of the node behind NAT. It's useless on most cloud hosting.
 
-`   "upnpGatewayTimeout": 7000,`
+`   "upnpGatewayTimeout": 7000,` - timeout for UPNP
 
-`   "upnpDiscoverTimeout": 3000,`
+`   "upnpDiscoverTimeout": 3000,` - timeout for UPNP
 
 `   "port": 6863,` - port to which other nodes can be connected to you. check that the port is opened, otherwise your node will be to work only on outgoing ports
 
