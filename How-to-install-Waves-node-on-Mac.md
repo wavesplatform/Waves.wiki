@@ -2,7 +2,7 @@
 
 Mac OS X users can install the Oracle JRE 8 from the [Homebrew](http://brew.sh/) throw [Cask](https://caskroom.github.io/). It is enough to run `brew cask install Caskroom/cask/java`.
 
-Now you can check your JRE installation. Run start Windows Command line app `cmd.exe` and execute command `java -version`. If you see
+Now you can check your JRE installation. Run terminal and execute command `java -version`. If you see
 
 ```
 java version "1.8.0_74"
