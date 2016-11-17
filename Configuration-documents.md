@@ -1,0 +1,95 @@
+Here is the waves node configuration example.
+
+```
+{
+  "p2p": {
+    "nodeName": "",
+    "bindAddress": "0.0.0.0",
+    "declaredAddress": "",
+    "upnp": false,
+    "upnpGatewayTimeout": 7000,
+    "upnpDiscoverTimeout": 3000,
+    "port": 6863,
+    "knownPeers": [
+      "52.30.47.67:6863",
+      "52.28.66.217:6863",
+      "52.77.111.219:6863",
+      "52.51.92.182:6863"
+    ],
+    "maxConnections": 30
+  },
+  "walletDir": "",
+  "walletSeed": "",
+  "walletPassword": "ridethewaves!",
+  "dataDir": "",
+  "rpcEnabled": false,
+  "rpcPort": 6869,
+  "rpcAddress": "127.0.0.1",
+  "blockGenerationDelay": 15000,
+  "historySynchronizerTimeout": 15,
+  "cors": true,
+  "maxRollback": 100,
+  "apiKeyHash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu", // ridethewaves!
+  "history": "blockchain",
+  "offlineGeneration": false,
+  "testnet": true,
+  "loggingLevel": "info",
+  "genesisSignature": "4YJxQUyWx6qJYKPePN1CWjzZAbZ3rNPXZ9JteU1G9J4j2zK1Pa5LjvFtMs5ZdM8JRmZKAKqsNmLyuXjBUSCXyS8k",
+  "checkpoints": {
+    "publicKey": "4PvoqxpWi7kCA9N3UXcEB9CZx4iPPeHX9jSYdAioPhnr"
+  }
+}
+```
+
+Let's talk about each of the options in more detail.
+
+` {"p2p": {` - this section describes the network settings node
+
+`   "nodeName": "",` - visible name of the node that others can request
+
+`   "bindAddress": "0.0.0.0",` - local ip address of the interface on which node will wait for external connections
+`   "declaredAddress": "",` - external (!) ip address and port of your node, it is necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the network, but other nodes will not be storing it locally to reconnect later. 
+
+`   "upnp": false,` - whether to use UPNP
+
+`   "upnpGatewayTimeout": 7000,`
+
+`   "upnpDiscoverTimeout": 3000,`
+
+`   "port": 6863,` - port to which other nodes can be connected to you. check that the port is opened, otherwise your node will be to work only on outgoing ports
+
+`   "knownPeers": [...]` - the node to which your node will establish outgoing connection when downloading
+
+` },`
+
+` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow him access only to the user, from under which you launch the app.**
+
+` "walletSeed": "",` - seed your wallet in encoded Base58. This string is used to create all the public and private keys of your wallet. Attention! Keep it safe! Upon receipt of your seed attacker gain full access to your funds.
+
+` "walletPassword": "...",` - password to a file with wallet. **Attention! Keep it safe! If an attacker will get your wallet file and password to him, he will get full access to your funds.**
+
+` "dataDir": "...",` - folder with the file blockchain. It's better to set it or will be created waves / data folder in your home directory.
+
+` "rpcPort": 6869,` - RPC port
+
+` "rpcAddress": "127.0.0.1",` - ip address of the available API. **Attention! For better security, do not change it from 127.0.0.1 if you do not know what you're doing! To allow external access it's better to you use Nginx proxying or SSH port-forwarding.**
+
+` "blockGenerationDelay": 15000,` - trying to create a block every N milliseconds after the statistically calculate time. It makes no sense to change it.
+
+` "historySynchronizerTimeout": 15,` - the time for a waiting for a response from a remote server at blocks synchronization
+
+` "cors": true,` - it's need to resolve queries not with the domain that is running the node. It's used for swagger and lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
+
+` "apiKeyHash":"...",` - secure hash of apiKey. You can do it using the API method /utils/hash/secure  **TODO link to doc**. Api key is transmitted as HTTP Header as unprotected plaintext! An attacker could intercept it in transit, so you have to protect the transmission using HTTPS or use SSH port forwarding.
+
+` "testnet": false,` - use mainnet or testnet options
+
+` "loggingLevel": "info",` - the level of logging applications. It may be useful for developers
+
+` "genesisSignature": "...",` - signature of genesis block. It makes no sense to change it.
+
+` "checkpoints": {`
+
+`   "publicKey": "..."` - checkpoints public key. It makes no sense to change it
+
+` }}`
