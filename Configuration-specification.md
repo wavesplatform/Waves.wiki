@@ -72,7 +72,7 @@ Let's talk about each of the options in more detail.
 
 ` "rpcPort": 6869,` - RPC port
 
-` "rpcAddress": "127.0.0.1",` - ip address of the available API. **Attention! For better security, do not change it from 127.0.0.1 if you do not know what you're doing! To allow external access it's better to you use Nginx proxying or SSH port-forwarding.**
+` "rpcAddress": "127.0.0.1",` - ip address of the available API. **Attention! For better security, do not change it from 127.0.0.1 if you do not know what you're doing! To allow external access it's better to you use [Nginx's proxy_pass module](http://nginx.org/ru/docs/http/ngx_http_proxy_module.html) or [SSH port-forwarding](http://blog.trackets.com/2014/05/17/ssh-tunnel-local-and-remote-port-forwarding-explained-with-examples.html).**
 
 ` "blockGenerationDelay": 15000,` - trying to create a block every N milliseconds after the statistically calculate time. It makes no sense to change it.
 
