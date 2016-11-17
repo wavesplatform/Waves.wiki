@@ -596,6 +596,14 @@ Secure hash of specified message
 ridethewaves!
 ```
 
+**Response JSON example:**
+```
+{
+  "message": "ridethewaves!",
+  "hash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
+}
+```
+
 ### POST /utils/hash/fast
 Fast hash of specified message
 
@@ -609,14 +617,6 @@ ridethewaves!
 {
   "message": "ridethewaves!",
   "hash": "DJ35ymschUFDmqCnDJewjcnVExVkWgX7mJDXhFy9X8oQ"
-}
-```
-
-**Response JSON example:**
-```
-{
-  "message": "ridethewaves!",
-  "hash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
 }
 ```
 
