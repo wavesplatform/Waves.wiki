@@ -81,7 +81,7 @@ Let's talk about each of the options in more detail.
 
 ` "cors": true,` - it's need to resolve queries not with the domain that is running the node. It's used for swagger and lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
 
-` "apiKeyHash":"...",` - secure hash of apiKey. You can do it using the [API method /utils/hash/secure](https://github.com/wavesplatform/Waves/wiki/Waves-Node-REST-API#post-utilshashsecure). Api key is transmitted as HTTP Header as unprotected plaintext! An attacker could intercept it in transit, so you have to protect the transmission using HTTPS or use SSH port forwarding.
+` "apiKeyHash":"...",` - secure hash of apiKey. You can do it using the [API method /utils/hash/secure](https://github.com/wavesplatform/Waves/wiki/Waves-Node-REST-API#post-utilshashsecure). **Api key is transmitted as HTTP Header as unprotected plaintext! An attacker could intercept it in network transit and use it to transfer your money to your address! So you have to protect the transmission using HTTPS or use SSH port forwarding.**
 
 ` "testnet": false,` - use mainnet or testnet options
 
