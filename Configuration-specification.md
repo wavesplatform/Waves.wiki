@@ -48,7 +48,8 @@ Let's talk about each of the options in more detail.
 `   "nodeName": "",` - visible name of the node that others can request
 
 `   "bindAddress": "0.0.0.0",` - local ip address of the interface on which node will wait for external connections
-`   "declaredAddress": "",` - external (!) ip address and port of your node, it is necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the network, but other nodes will not be storing it locally to reconnect later. 
+
+`   "declaredAddress": "",` - external (!) ip address and port of your node, it is necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the network, but other nodes will not be storing it locally to reconnect later. Other nodes are connected to your node using these data. The format of this parameter is "ip:port".
 
 `   "upnp": false,` - whether to use UPNP
 
