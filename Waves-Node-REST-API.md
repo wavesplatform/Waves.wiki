@@ -146,13 +146,13 @@ Publish signed Asset issue transaction to the network.
 ```
 "name" - Asset name, can be not unique, length from 4 to 16 bytes, in plain text.
 "description" - Asset description, max length is 1000 bytes, in plain text.
-"sender" - Sender account's address that exists in the node's wallet.
-"senderPublicKey" - Sender account's public key
+"sender" - Sender account's address that exists in the node's wallet, Base58-encoded
+"senderPublicKey" - Sender account's public key, Base58-encoded
 "fee" - Transaction fee for Asset issue, min = 100000000 (1WAVES).
 "decimals" - Number of decimals to represent a piece of asset, max = 8.
 "quantity" - Quantity of asset'lets to issue (number of indivisible pieces of assets).
 "reissuable" - Boolean flag whether it is possible to issue additional assets.
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 **Request JSON example:**
 ```json
@@ -176,14 +176,14 @@ Publish signed Asset issue transaction to the network.
 "assetId" - Asset ID in Base58 format, effectively equals tx id 
 "fee" - Transaction fee
 "timestamp" - Transaction timestamp
-"sender" - Sender account's address
-"senderPublicKey" - Sender account's public key
+"sender" - Sender account's address, Base58-encoded
+"senderPublicKey" - Sender account's public key, Base58-encoded
 "name" - Asset name
 "description" - Asset description
 "quantity" - Quantity of asset'lets
 "decimals" - Number of decimals to represent a piece of asset
 "reissuable" - Boolean flag whether it is possible to issue additional assets.
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 **Response JSON example:**
 ```json
@@ -210,12 +210,12 @@ Reissue additional quantity of the Asset. Publish signed Asset reissue transacti
 **Request params:**
 ```
 "assetId" - Asset ID previously issued, Base58-encoded
-"senderPublicKey" - Sender account's public key
+"senderPublicKey" - Sender account's public key, Base58-encoded
 "fee" - Transaction fee for Asset issue, min = 100000
 "quantity" - Additional quantity of asset'lets to issue (number of indivisible pieces of assets)
 "reissuable" - Boolean flag whether it is possible to issue additional assets
 "timestamp" - Transaction timestamp
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 **Request JSON example:**
 ```json
@@ -257,13 +257,13 @@ Publish signed Asset transfer from one address to another transaction to the net
 **Request params:**
 ```
 "assetId" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
-"senderPublicKey" - Sender account's public key
+"senderPublicKey" - Sender account's public key, Base58-encoded
 "recipient" - Recipient account's address, Base58-encoded
-"feeAmount" - Transaction fee for Asset transfer, min = 100000
+"feeAmount" - Transaction fee for Asset transfer, min = 100000 (WAVElets)
 "amount" - amount of asset'lets (or wavelets) to transfer
 "attachment" - Arbitrary additional data included in transaction, max length is 140 bytes, Base58-encoded
 "timestamp" - Transaction timestamp
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 **Request JSON example:**
 ```json
@@ -284,13 +284,13 @@ Publish signed Asset transfer from one address to another transaction to the net
 "id" - Id(hash) of transaction, Base58-encoded
 "assetId" - Asset ID in Base58 format, effectively equals transaction id 
 "timestamp" - Transaction timestamp
-"sender" - Sender account's address
-"senderPublicKey" - Sender account's public key
-"recipient" - Recipient account's address
+"sender" - Sender account's address, Base58-encoded
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"recipient" - Recipient account's address, Base58-encoded
 "feeAsset" - Asset ID of transaction fee, currently is null, i.e. WAVES
 "fee" - Amount of transaction fee
 "attachment" - Attachment, Base58-encoded
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 
 **Response JSON example:**
@@ -406,7 +406,7 @@ Sign payment by provided wallet seed.
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 
-**Request:**
+**Request JSON example:**
 ```json
 {
   "recipient": "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7",
@@ -418,7 +418,7 @@ Sign payment by provided wallet seed.
 }
 ```
 
-**Response:**
+**Response JSON example:**
 ```json
 {
   "timestamp": 1479217631000,
@@ -454,11 +454,11 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 "id" - Id of transaction = signature
 "fee" - Transaction fee
 "timestamp" - Transaction timestamp
-"seder" - Sender account's address
-"senderPublicKey" - Sender account's public key
-"recipient" - Recipient account's address
+"seder" - Sender account's address, Base58-encoded
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"recipient" - Recipient account's address, Base58-encoded
 "amount" - Transaction amount in WAVES
-"signature" - Signature of all transaction data
+"signature" - Signature of all transaction data, Base58-encoded
 ```
 **Response JSON example:**
 ```json
