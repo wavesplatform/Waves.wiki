@@ -63,13 +63,14 @@ Let's talk about each of the options in more detail.
 
 ` },`
 
-` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow him access only to the user, from under which you launch the app.**
+` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow him access only to the user, from under which you launch the app.** Windows users: use forward slashes instead of backslashes in path, because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
 
 ` "walletSeed": "",` - seed your wallet in encoded Base58. This string is used to create all the public and private keys of your wallet. **Attention! Keep it in the safest place! This is used when you first start to create the waves wallet! Then it is recommended to remove it from the config file, it is stored in the encrypted wallet file! If an attacker gains this seed string, he has access to all the balances on all your addresses!**
 
 ` "walletPassword": "...",` - password to a file with wallet. **Attention! Keep it safe! If an attacker will get your wallet file and password to him, he will get full access to your funds.**
 
-` "dataDir": "...",` - folder with the file blockchain. It's better to set it or will be created waves / data folder in your home directory.
+` "dataDir": "...",` - folder with the file blockchain. It's better to set it or will be created waves / data folder in your home directory. Windows users: use forward slashes instead of backslashes in path, because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+
 
 ` "rpcPort": 6869,` - RPC port
 
