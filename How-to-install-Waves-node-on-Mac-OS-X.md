@@ -22,7 +22,7 @@ Check the configuration json file, **it is very important**! **the safety of you
 
 Just open it with your favorite text editor, pour a cup of tea and read [the documentation of the configuration file](https://github.com/wavesplatform/Waves/wiki/Configuration-specification).
 
-Then start Windows Command line app `cmd.exe`, navigate to the folder with the jar file with the command `cd ~/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
+Then start Terminal app `Terminal.app`, navigate to the folder with the jar file with the command `cd ~/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
 
 # Additional security
 
