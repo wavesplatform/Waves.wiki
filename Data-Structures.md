@@ -134,6 +134,17 @@ Peers message is a reply on GetPeers message.
 | 5 | Payload checksum | Bytes | 13 | 4 |
 | 6 | Score (N bytes) | BigInt | 17 | N |
 
+### Transaction message
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x19) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Transaction (N bytes) | Bytes | 17 | N |
+
 ### Checkpoint message
 
 | # | Field name | Type | Position | Length |
