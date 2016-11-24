@@ -103,10 +103,49 @@ Peers message is a reply on GetPeers message.
 
 ### GetBlock message
 
-
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x16) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Block ID | Bytes | 17 | 64 |
 
 ### Block message
 
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x17) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Block bytes (N) | Bytes | 17 | N |
+
 ### Score message
 
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x18) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Score (N bytes) | BigInt | 17 | N |
+
 ### Checkpoint message
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x64) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Checkpoint items count (N) | Int | 13 | 4 |
+| 7 | Checkpoint #1 height | Long | 17 | 8 |
+| 8 | Checkpoint #1 signature | Bytes | 25 | 64 |
+| ... | ... | ... | ... | ... |
+| 6 + 2 * N - 1 | Checkpoint #N height | Long | 13 + 72 * (N - 1) + 4 | 8 |
+| 6 + 2 * N | Checkpoint #N signature | Bytes | 13 + 72 * (N - 1) + 12 | 64 |
