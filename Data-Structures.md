@@ -10,6 +10,8 @@
 
 ### Network message structure
 
+All network messages shares the same structure except the Handshake.
+
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
 | 1 | Packet length (BigEndian) | Int | 0 | 4 |
@@ -24,6 +26,8 @@ Payload checksum is first 4 bytes of _FastHash_ of Payload bytes.
 
 ### Handshake message
 
+Handshake is used to start communication between two nodes.
+
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
 | 1 | Packet length (BigEndian) | Int | 0 | 4 |
@@ -36,5 +40,73 @@ Payload checksum is first 4 bytes of _FastHash_ of Payload bytes.
 | 8 | Node name (UTF-8 encoded bytes) | Bytes | 18 + N | M |
 | 9 | Node nonce | Long | 18 + N + M | 8 |
 | 10 | Declared address length (K) or 0 if no declared address was set | Int | 26 + N + M | 4 |
-| 11 | Declared address bytes | Bytes | 30 + N + M | K |
+| 11 | Declared address bytes (if length is not 0) | Bytes | 30 + N + M | K |
 | 12 | Timestamp | Long | 30 + N + M + K | 8 |
+
+### GetPeers message
+
+GetPeers message is sent when sending node wants to know of other nodes on network.
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x01) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+
+### Peers message
+
+Peers message is a reply on GetPeers message.
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x02) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Peers count (N) | Int | 13 | 4 |
+| 7 | Peer #1 IP address | Bytes | 17 | 4 |
+| 8 | Peer #1 port | Int | 21 | 4 |
+| ... | ... | ... | ... | ... |
+| 6 + 2 * N - 1 | Peer #N IP address | Bytes | 13 + 8 * N - 4 | 4 |
+| 6 + 2 * N | Peer #N port | Int | 13 + 8 * N | 4 |
+
+### GetSignatures message
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x14) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Block IDs count (N) | Int | 13 | 4 |
+| 7 | Block #1 ID | Bytes | 17 | 64 |
+| ... | ... | ... | ... | ... |
+| 6 + N | Block #N ID | Bytes | 13 + 64 * N - 60 | 64 |
+
+### Signatures message
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Packet length (BigEndian) | Int | 0 | 4 |
+| 2 | Magic Bytes | Bytes | 4 | 4 |
+| 3 | Content ID (0x15) | Byte | 8 | 1 |
+| 4 | Payload length | Int | 9 | 4 |
+| 5 | Payload checksum | Bytes | 13 | 4 |
+| 6 | Block signatures count (N) | Int | 13 | 4 |
+| 7 | Block #1 signature | Bytes | 17 | 64 |
+| ... | ... | ... | ... | ... |
+| 6 + N | Block #N signature | Bytes | 13 + 64 * N - 60 | 64 |
+
+### GetBlock message
+
+
+
+### Block message
+
+### Score message
+
+### Checkpoint message
