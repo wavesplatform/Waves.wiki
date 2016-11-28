@@ -42,7 +42,7 @@
 | ---: | :--- | :---: | ---: | ---: |
 | 1 | Transaction type (2) | Int | 0 | 4 |
 | 2 | Timestamp | Long | 4 | 8 |
-| 3 | Sender's address | 20 | 26 |
+| 3 | Sender's address | Bytes | 20 | 26 |
 | 4 | Recipient's address | Bytes | 46 | 26 |
 | 5 | Amount | Long | 72 | 8 |
 | 6 | Fee | Long | 80 | 8 |
