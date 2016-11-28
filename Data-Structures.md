@@ -4,7 +4,56 @@
 
 ### Address
 
-### 
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Version (0x01) | Byte | 0 | 1 |
+| 2 | Address scheme (0x54 for Testnet and 0x57 for Mainnet) | Byte | 1 | 1 |
+| 3 | Public key hash | Bytes | 2 | 20 |
+| 4 | Checksum | Bytes | 22 | 4 |
+
+### Block
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Version (0x02 for Genesis block,, 0x03 for common block) | Byte | 0 | 1 |
+| 2 | Timestamp | Long | 1 | 8 |
+| 3 | Parent block signature | Bytes | 9 | 64 |
+| 4 | Base target | Long | 73 | 8 |
+| 5 | Generator's signature | Bytes | 81 | 32 |
+| 6 | Transactions count (K) | Int | 113 | 4 |
+| 7 | Transaction #1 bytes (N1) | Bytes | 117 | N1 |
+| ... | ... | ... | ... | ... |
+| 7 + (K - 1) | Transaction #K bytes (NK) | Bytes | 117 + N1 + ... + NK-1 | NK |
+
+### Transactions
+
+#### Genesis transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (1) | Int | 0 | 4 |
+| 2 | Timestamp | Long | 4 | 8 |
+| 3 | Amount | Long | 12 | 8 |
+| 4 | Recipient's address | Bytes | 20 | 26 |
+
+#### Payment transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (2) | Int | 0 | 4 |
+| 2 | Timestamp | Long | 4 | 8 |
+| 3 | Sender's address | 20 | 26 |
+| 4 | Recipient's address | Bytes | 46 | 26 |
+| 5 | Amount | Long | 72 | 8 |
+| 6 | Fee | Long | 80 | 8 |
+
+#### Issue transaction
+
+#### Reissue transaction
+
+#### Transfer transaction
+
+#### Delete transaction
 
 ## Network messages
 
