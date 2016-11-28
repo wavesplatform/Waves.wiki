@@ -49,6 +49,8 @@
 
 #### Issue transaction
 
+
+
 #### Reissue transaction
 
 #### Transfer transaction
