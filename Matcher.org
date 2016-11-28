@@ -1,0 +1,21 @@
+The reason behind matcher is to securely exchange of assets issued on Waves platform.
+
+# Limit Order
+User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
+| Field         | Type               | Type  |
+| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
+| matcher       | PublicKeyAccount   | Public key of matcher to whom user authorise to match his order |
+| col 2 is      | centered           |   $12 |
+| zebra stripes | are neat           |    $1 |
+
+sender: PublicKeyAccount,
+                 @ApiModelProperty(dataType = "java.lang.String", example = "") matcher: PublicKeyAccount,
+                 @ApiModelProperty(dataType = "java.lang.String") spendAssetId: Option[AssetId],
+                 @ApiModelProperty(dataType = "java.lang.String") receiveAssetId: Option[AssetId],
+                 @ApiModelProperty(value = "Price for AssetPair.second in AssetPair.first * 10^8",
+                   example = "100000000") price: Long,
+                 @ApiModelProperty("Amount in AssetPair.first") amount: Long,
+                 maxTimestamp: Long,
+                 @ApiModelProperty(example = "100000") matcherFee: Long,
+                 @ApiModelProperty(dataType = "java.lang.String") signature: Array[Byte]
+
