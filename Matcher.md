@@ -1,0 +1,72 @@
+The reason behind matcher is to securely exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worser then in user's order. After the transaction confirmed on blockchain user account balances are changed according to amount and order execution price.
+
+##  Limit Order
+User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
+
+| Field name | Type | Description |
+| :--- | :---: | :--- |
+| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
+| matcher       | PublicKeyAccount   | Public key of matcher to whom user authorise to match his order |
+| spendAssetId  | Option[Array[Byte]]| Asset Id that creator wants to spend after exchange. Empty spendAssetId means **WAVES** |
+| receiveAssetId| Option[Array[Byte]]| Asset Id that creator wants to receive after exchange. Empty receiveAssetId means **WAVES** |
+| price         | Long               | Price for `Asset2` in `Asset1` * 10^8 |
+| amount        | Long               | Amount in `Asset1` |
+| maxTimestamp  | Long               | Max time of open order to live before execution. Currently max is 1 month |
+| matcherFee    | Long               | Fee which goes to Matcher for order matching (execution)
+| signature     | Array[Byte]        | Signature of all order data created by private key of sender
+
+`spendAssetId` and `receiveAssetId` form `AssetPair` for which one Order Book is created by the following rule:
+`(Asset1, Asset2)` first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (**WAVES**) is always first in the pair.
+```scala
+AssetPair(spendAssetId, receiveAssetId) == AssetPair(receiveAssetId, spendAssetId) = (Asset1, Asset2) 
+```
+Thus for any two different assets one AssetPair is created and corresponding Order Book is used where that pair is traded irrespectively which asset is 'spend' and which is 'received'.
+
+After AssetPair is established Order can be considered of 'BUY' or 'SELL' type  with the following rule:
+```scala
+val (Asset1, Asset2) = AssetPair(spendAssetId, receiveAssetId)
+if (receiveAssetId == Asset1) OrderType.BUY 
+else if (spendAssetId == Asset1) OrderType.SELL 
+```
+
+## Order validation rules
+When new Order is received by matcher all its fields are checked:
+
+1. `amount` should be > 0
+1. `price` should be > 0
+1. `price` should be < 10^16
+1. `amount` should be < 10^16
+1. `matcherFee` should be < 10^16
+1. `maxTimestamp` should be earlier than 30 days
+1. `maxTimestamp` should be > now
+1. `signature` should be valid with regarding to sender's public key
+
+Additionally order is validated on internal **Matcher** state:
+
+1. Order with such `id` should not already exist
+1. Sum of all open order amounts should be > confirmed balance of that account for all `spendAssetId`
+
+## Matching algorithm
+1. If for received order there is no counter-order matched by price (which price equal or better) it is put in corresponding OrderBook and remains open there until executed or until `maxTimestamp` is reached.
+1. If there is an counter-order that matches with received order by price order execution is performed. That means the counter-order removed from Order Book and `OrderMatch` transaction is created and signed by the *Matcher* private key and is sent to the Waves network to be included in the blockchain.
+
+### Partial execution 
+1. If 
+
+## OrderMatch validation rules
+
+New transaction type for blockchain is created for assets exchange.
+It contains the following properties: 
+
+| Field name | Type | Description |
+| :--- | :---: | :--- |
+| buyOrder | Order   | Initial signed order executed in this transaction that *BUY* corresponding `AssetPair` |
+| sellOrder | Order   | Initial signed order executed in this transaction that *SELL* corresponding `AssetPair` |
+| price | Long | Matching price of orders see [algorithm]. Price is determined for `Asset2` in `Asset1` * 10^8  |
+| amount | Long | Amount in `Asset1` that is matched from both orders |
+| buyMatcherFee | Long | Amount fee for matching from `buyOrder`
+| sellMatcherFee | Long | Amount fee for matching from `sellOrder`
+| fee | Long | Fee for transaction to be included in block by miner. It is paid from Matcher account
+| timestamp | Long| Transaction creation timestamp |
+| signature | Array[Byte] | Signature of all transaction data created by Matcher's private key
+
