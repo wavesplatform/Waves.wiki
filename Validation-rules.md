@@ -97,4 +97,5 @@ Transaction could be inserted in Unconfirmed Transactions Pool then:
 1. There is a space for a new transaction if Unconfirmed Transactions Pool. By default the pool is limited by 1000 transactions.
 1. Unconfirmed Transactions Pool does not contain transaction with the same ID.
 1. Transaction created not later then _MaxTimeForUncofimed_ (90 minutes) after the last block was created.
+1. Transaction creation time is no more then MaxTimeDrift (15 seconds) in future.
 1. Transaction is valid against state. 
