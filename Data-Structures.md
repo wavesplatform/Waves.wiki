@@ -129,15 +129,15 @@ The transaction's signature is calculated from the following bytes:
 | 4 | Sender's public key | Bytes | 66 | 32 |
 | 5 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 98 | 1 |
 | 6 | Amount's asset ID (*if used) | Bytes | 99 | 0 (32*) |
-| 7 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 99 (131*) | 1 |
-| 8 | Fee's asset ID (**if used) | Bytes | 100 (132*) | 0 (32**) |
-| 9 | Timestamp | Long | 100 (132*) (164**) | 8 |
-| 10 | Amount | Long | 108 (140*) (172**) | 8 |
-| 11 | Fee | Long | 116 (148*) (180**) | 8 |
-| 12 | Recipient's address | Bytes | 124 (156*) (188**) | 26 |
-| 13 | Reissuable flag (1-True, 0-False) | Byte | 150 (182*) (214**) | 1 |
-| 14 | Attachment's length (N) | Short | 151 (183*) (215**) | 2 |
-| 15 | Attachment's bytes | Bytes | 153 (185*) (217**) | N |
+| 7 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 99 (131\*) | 1 |
+| 8 | Fee's asset ID (**if used) | Bytes | 100 (132\*) | 0 (32**) |
+| 9 | Timestamp | Long | 100 (132\*) (164**) | 8 |
+| 10 | Amount | Long | 108 (140\*) (172**) | 8 |
+| 11 | Fee | Long | 116 (148\*) (180**) | 8 |
+| 12 | Recipient's address | Bytes | 124 (156\*) (188**) | 26 |
+| 13 | Reissuable flag (1-True, 0-False) | Byte | 150 (182\*) (214**) | 1 |
+| 14 | Attachment's length (N) | Short | 151 (183\*) (215**) | 2 |
+| 15 | Attachment's bytes | Bytes | 153 (185\*) (217**) | N |
 
 The transaction's signature is calculated from the following bytes:
 
@@ -146,18 +146,20 @@ The transaction's signature is calculated from the following bytes:
 | 1 | Transaction type (0x04) | Byte | 0 | 1 |
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 33 | 1 |
-| 4 | Amount's asset ID (*if used) | Bytes | 34 | 0 (32*) |
-| 5 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 34 (66*) | 1 |
-| 6 | Fee's asset ID (**if used) | Bytes | 35 (67*) | 0 (32**) |
-| 7 | Timestamp | Long | 35 (67*) (99**) | 8 |
-| 8 | Amount | Long | 43 (75*) (107**) | 8 |
-| 9 | Fee | Long | 51 (83*) (115**) | 8 |
-| 10 | Recipient's address | Bytes | 59 (91*) (123**) | 26 |
-| 11 | Reissuable flag (1-True, 0-False) | Byte | 85 (117*) (149**) | 1 |
-| 12 | Attachment's length (N) | Short | 86 (118*) (150**) | 2 |
-| 13 | Attachment's bytes | Bytes | 88 (120*) (152**) | N |
+| 4 | Amount's asset ID (*if used) | Bytes | 34 | 0 (32\*) |
+| 5 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 34 (66\*) | 1 |
+| 6 | Fee's asset ID (**if used) | Bytes | 35 (67\*) | 0 (32**) |
+| 7 | Timestamp | Long | 35 (67\*) (99**) | 8 |
+| 8 | Amount | Long | 43 (75\*) (107**) | 8 |
+| 9 | Fee | Long | 51 (83\*) (115**) | 8 |
+| 10 | Recipient's address | Bytes | 59 (91\*) (123**) | 26 |
+| 11 | Reissuable flag (1-True, 0-False) | Byte | 85 (117\*) (149**) | 1 |
+| 12 | Attachment's length (N) | Short | 86 (118\*) (150**) | 2 |
+| 13 | Attachment's bytes | Bytes | 88 (120\*) (152**) | N |
 
 #### Delete transaction
+
+*TBD*
 
 ## Network messages
 
