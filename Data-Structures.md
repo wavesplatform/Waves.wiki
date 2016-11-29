@@ -8,7 +8,7 @@
 | ---: | :--- | :---: | ---: | ---: |
 | 1 | Version (0x01) | Byte | 0 | 1 |
 | 2 | Address scheme (0x54 for Testnet and 0x57 for Mainnet) | Byte | 1 | 1 |
-| 3 | Public key hash | Bytes | 2 | 20 |
+| 3 | Public key bytes | Bytes | 2 | 20 |
 | 4 | Checksum | Bytes | 22 | 4 |
 
 ### Block
