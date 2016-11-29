@@ -80,7 +80,7 @@ Block's transactions are valid then:
 
 Transactions are valid then:
 
-1. Transaction is valid by itself.
+1. Transaction is valid by transaction validation rules.
 1. If transaction type is PaymentTransaction transaction creation time should be more then creation time of the last transaction of the same type on payer's account. This rule works only after 1477958400000 on Testnet and after 1479168000000 on Mainnet. This rule works only for PaymentTransactions.
 1. Transaction creation time more then block's creation time no more then on _MaxTimeForUnconfirmed_ (90 minutes). This limitation works always on Testnet and only after 1479168000000 on Mainnet.
 1. Application of transaction to accounts should not lead to temporary negative balance. This rule works after 1479168000000 on Mainnet and after 1477958400000 on Testnet.
@@ -92,7 +92,7 @@ Transactions are valid then:
 
 Transaction could be inserted in Unconfirmed Transactions Pool then:
 
-1. Transaction is valid by itself.
+1. Transaction is valid by transaction validation rules.
 1. If transaction's fee is more or equal to a minimum fee that was set by the owner of a node.
 1. There is a space for a new transaction if Unconfirmed Transactions Pool. By default the pool is limited by 1000 transactions.
 1. Unconfirmed Transactions Pool does not contain transaction with the same ID.
