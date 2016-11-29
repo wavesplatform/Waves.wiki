@@ -20,10 +20,10 @@
 | 3 | Parent block signature | Bytes | 9 | 64 |
 | 4 | Base target | Long | 73 | 8 |
 | 5 | Generator's signature | Bytes | 81 | 32 |
-| 6 | Transactions count (K) | Int | 113 | 4 |
-| 7 | Transaction #1 bytes (N1) | Bytes | 117 | N1 |
+| 6 | Transactions block length (N) | Int | 113 | 4 |
+| 7 | Transaction #1 bytes | Bytes | 117 | M1 |
 | ... | ... | ... | ... | ... |
-| 7 + (K - 1) | Transaction #K bytes (NK) | Bytes | 117 + N1 + ... + NK-1 | NK |
+| 7 + (K - 1) | Transaction #K bytes | Bytes | 117 + N - MK | MK |
 
 ### Transactions
 
@@ -31,29 +31,131 @@
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (1) | Int | 0 | 4 |
+| 1 | Transaction type (1) | Byte | 0 | 1 |
 | 2 | Timestamp | Long | 4 | 8 |
-| 3 | Amount | Long | 12 | 8 |
-| 4 | Recipient's address | Bytes | 20 | 26 |
+| 3 | Recipient's address | Bytes | 20 | 26 |
+| 4 | Amount | Long | 12 | 8 |
 
 #### Payment transaction
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (2) | Byte | 0 | 1 |
+| 2 | Timestamp | Long | 1 | 8 |
+| 3 | Sender's public key | Bytes | 9 | 32 |
+| 4 | Recipient's address | Bytes | 41 | 26 |
+| 5 | Amount | Long | 67 | 8 |
+| 6 | Fee | Long | 75 | 8 |
+| 7 | Signature | Bytes | 83 | 64 |
+
+The signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
 | 1 | Transaction type (2) | Int | 0 | 4 |
 | 2 | Timestamp | Long | 4 | 8 |
-| 3 | Sender's address | Bytes | 20 | 26 |
-| 4 | Recipient's address | Bytes | 46 | 26 |
-| 5 | Amount | Long | 72 | 8 |
-| 6 | Fee | Long | 80 | 8 |
+| 3 | Sender's public key | Bytes | 12 | 32 |
+| 4 | Recipient's address | Bytes | 44 | 26 |
+| 5 | Amount | Long | 70 | 8 |
+| 6 | Fee | Long | 78 | 8 |
 
 #### Issue transaction
 
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x03) | Byte | 0 | 1 |
+| 2 | Signature | Bytes | 1 | 64 |
+| 3 | Transaction type (2) | Byte | 65 | 1 |
+| 4 | Sender's public key | Bytes | 66 | 32 |
+| 5 | Name's length (N) | Short | 98 | 2 |
+| 6 | Name's bytes | Bytes | 100 | N |
+| 7 | Description's length (M) | Short | 100 + N | 2 |
+| 8 | Description's bytes | Bytes | 102 + N | M |
+| 9 | Quantity | Long | 102 + N + M | 8 |
+| 10 | Decimals | Byte | 110 + N + M | 1 |
+| 11 | Reissuable flag (1-True, 0-False) | Byte | 111 + N + M | 1 |
+| 12 | Fee | Long | 112 + N + M | 8 |
+| 13 | Timestamp | Long | 120 + N + M | 8 |
 
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x03) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Name's length (N) | Short | 33 | 2 |
+| 4 | Name's bytes | Bytes | 35 | N |
+| 5 | Description's length (M) | Short | 35 + N | 2 |
+| 6 | Description's bytes | Bytes | 37 + N | M |
+| 7 | Quantity | Long | 37 + N + M | 8 |
+| 8 | Decimals | Byte | 45 + N + M | 1 |
+| 9 | Reissuable flag (1-True, 0-False) | Byte | 46 + N + M | 1 |
+| 10 | Fee | Long | 47 + N + M | 8 |
+| 11 | Timestamp | Long | 55 + N + M | 8 |
 
 #### Reissue transaction
 
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 2 | Signature | Bytes | 1 | 64 |
+| 3 | Transaction type (0x05) | Byte | 65 | 1 |
+| 4 | Sender's public key | Bytes | 66 | 32 |
+| 5 | Asset ID | Bytes | 98 | 32 |
+| 6 | Quantity | Long | 130 | 8 |
+| 7 | Reissuable flag (1-True, 0-False) | 138 | 73 | 1 |
+| 8 | Fee | Long | 139 | 8 |
+| 9 | Timestamp | Long | 147 | 8 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Asset ID | Bytes | 33 | 32 |
+| 4 | Quantity | Long | 65 | 8 |
+| 5 | Reissuable flag (1-True, 0-False) | Byte | 73 | 1 |
+| 6 | Fee | Long | 74 | 8 |
+| 7 | Timestamp | Long | 82 | 8 |
+
 #### Transfer transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x04) | Byte | 0 | 1 |
+| 2 | Signature | Bytes | 1 | 64 |
+| 3 | Transaction type (0x04) | Byte | 65 | 1 |
+| 4 | Sender's public key | Bytes | 66 | 32 |
+| 5 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 98 | 1 |
+| 6 | Amount's asset ID (*if used) | Bytes | 99 | 0 (32*) |
+| 7 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 99 (131*) | 1 |
+| 8 | Fee's asset ID (**if used) | Bytes | 100 (132*) | 0 (32**) |
+| 9 | Timestamp | Long | 100 (132*) (164**) | 8 |
+| 10 | Amount | Long | 108 (140*) (172**) | 8 |
+| 11 | Fee | Long | 116 (148*) (180**) | 8 |
+| 12 | Recipient's address | Bytes | 124 (156*) (188**) | 26 |
+| 13 | Reissuable flag (1-True, 0-False) | Byte | 150 (182*) (214**) | 1 |
+| 14 | Attachment's length (N) | Short | 151 (183*) (215**) | 2 |
+| 15 | Attachment's bytes | Bytes | 153 (185*) (217**) | N |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x04) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 33 | 1 |
+| 4 | Amount's asset ID (*if used) | Bytes | 34 | 0 (32*) |
+| 5 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 34 (66*) | 1 |
+| 6 | Fee's asset ID (**if used) | Bytes | 35 (67*) | 0 (32**) |
+| 7 | Timestamp | Long | 35 (67*) (99**) | 8 |
+| 8 | Amount | Long | 43 (75*) (107**) | 8 |
+| 9 | Fee | Long | 51 (83*) (115**) | 8 |
+| 10 | Recipient's address | Bytes | 59 (91*) (123**) | 26 |
+| 11 | Reissuable flag (1-True, 0-False) | Byte | 85 (117*) (149**) | 1 |
+| 12 | Attachment's length (N) | Short | 86 (118*) (150**) | 2 |
+| 13 | Attachment's bytes | Bytes | 88 (120*) (152**) | N |
 
 #### Delete transaction
 
