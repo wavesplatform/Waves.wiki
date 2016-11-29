@@ -1,0 +1,36 @@
+The reason behind matcher is to securely exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(@OrderMatch@) transaction on the conditions that are not worser then in user's order. After the transaction confirmed on blockchain user account balances are changed according to amount and order execution price.
+
+h1. Limit Order
+User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
+| Field         | Type               | Type  |
+| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
+| matcher       | PublicKeyAccount   | Public key of matcher to whom user authorise to match his order |
+| spendAssetId  | Option[Array]      | Asset Id that creator wants to spend. Empty spendAssetId means WAVES |
+| receiveAssetId| Option[Array]      | Asset Id that creator wants to spend. Empty receiveAssetId means WAVES  |
+
+spendAssetId and receiveAssetId form Asset Pair for which one Order Book is created by the following rule:
+(Asset1, Asset2) first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (WAVES) is always first in the pair.
+```scala
+AssetPair(spendAssetId, receiveAssetId) == AssetPair(receiveAssetId, spendAssetId) = (Asset1, Asset2) 
+```
+Thus for any two different assets one AssetPair is created and also corresponding Order Book where that pair is traded independently which assets is 'spend' and which is 'received'.
+
+After AssetPair established Order can be consider 'BUY' or 'SELL' type  with the following rule:
+```scala
+val (Asset1, Asset2) = AssetPair(spendAssetId, receiveAssetId)
+if (receiveAssetId == Asset1) OrderType.BUY 
+else if (spendAssetId == Asset1) OrderType.SELL 
+```
+
+
+sender: PublicKeyAccount,
+                 @ApiModelProperty(dataType = "java.lang.String", example = "") matcher: PublicKeyAccount,
+                 @ApiModelProperty(dataType = "java.lang.String") spendAssetId: Option[AssetId],
+                 @ApiModelProperty(dataType = "java.lang.String") receiveAssetId: Option[AssetId],
+                 @ApiModelProperty(value = "Price for AssetPair.second in AssetPair.first * 10^8",
+                   example = "100000000") price: Long,
+                 @ApiModelProperty("Amount in AssetPair.first") amount: Long,
+                 maxTimestamp: Long,
+                 @ApiModelProperty(example = "100000") matcherFee: Long,
+                 @ApiModelProperty(dataType = "java.lang.String") signature: Array[Byte]
+
