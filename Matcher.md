@@ -40,7 +40,7 @@ When a new `Order` is submitted to the Matcher all its fields are validated:
 
 \* `MaxAmount = 10^16`
 
-Additionally the 'Order` is validated based on internal **Matcher** state:
+Additionally the `Order` is validated based on internal **Matcher** state:
 
 1. `Order` with such `id` should not exist already
 1. Sum of all open `Order` amounts for a particular `spendAssetId` should be <= confirmed balance of that `spendAssetId` on sender's account.
@@ -50,7 +50,7 @@ Additionally the 'Order` is validated based on internal **Matcher** state:
 ### Price calculation
 A new submitted `Order` is matched against some `Order` in `OrderBook` if there is a such order that its price is **better** or equal to the submitted one.
 
-1. For 'BUY' order **better**  means there is a 'SELL' order with price =< submitted
+1. For 'BUY' order **better**  means there is a 'SELL' order with price <= submitted
 1. For 'SELL' order **better**  means there is a 'BUY' order with price >= submitted
 
 Execution price of `OrderMatch` transaction is always determined by the price of an order that was accepted earlier, i.e. an order that is already in `OrderBook`.
