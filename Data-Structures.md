@@ -22,11 +22,10 @@ Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
 | 2 | Timestamp | Long | 1 | 8 |
 | 3 | Parent block signature | Bytes | 9 | 64 |
 | 4 | Base target | Long | 73 | 8 |
-| 5 | Generation signature | Bytes | 81 | 32 |
-| 6 | Transactions block length (N) | Int | 113 | 4 |
-| 7 | Transaction #1 bytes | Bytes | 117 | M1 |
+| 5 | Generator's signature | Bytes | 81 | 32 |
+| 6 | Transaction #1 bytes | Bytes | 113 | M1 |
 | ... | ... | ... | ... | ... |
-| 7 + (K - 1) | Transaction #K bytes | Bytes | 117 + N - MK | MK |
+| 6 + (K - 1) | Transaction #K bytes | Bytes | 113 + M1 + ... + MK-1 | MK |
 
 ### Transactions
 
