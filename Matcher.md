@@ -52,8 +52,8 @@ Additionally order is validated on internal **Matcher** state:
 1. If there multiple orders that match a new order the earliest by acceptance time gets chosen.
 
 ### Partial execution 
-1. If amount of a new order is a big enough to match a few order, Matcher creates several `OrderMatch` transactions. That transactions have amounts according to opened counter-order sorted in row by their acceptance time.
-1. If after a match found on previous step there is still remaining amount of new incoming orders and there is no other open orders matched by the price a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
+1. If amount of a new order is a big enough to match a few order, Matcher creates several `OrderMatch` transactions. Transactions will have amounts according to opened counter-order sorted in row by their acceptance time.
+1.### If after a match found on previous step there is still remaining amount of new incoming orders and there is no other open orders matched by the price a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
 
 
 ## OrderMatch validation rules
