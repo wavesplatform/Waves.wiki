@@ -99,8 +99,8 @@ It contains the following fields:
 1. `fee` should be > MinTransactionFee (100000 Wavelets) and < `MaxAmount`
 1. `buyOrder` should has `OrderType.BUY` 
 1. `sellOrder` should has `OrderType.SELL`
-1. `buyOrder` should be valid according to [Order validation rules](order-validation-rules) and be not expired
-1. `sellOrder` should be valid according to [Order validation rules](order-validation-rules) and be not expired
+1. `buyOrder` should be valid according to [Order validation rules](#order-validation-rules) and be not expired
+1. `sellOrder` should be valid according to [Order validation rules](#order-validation-rules) and be not expired
 1. Both `orders` should have same `Matcher`
 1. Both `orders` should have same `AssetPair`
 1. `price` should be not worse than prices in `buyOrder` and `sellOrder`
