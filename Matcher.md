@@ -1,4 +1,4 @@
-The reason behind matcher is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worser then in user's order. After the transaction confirmed on blockchain user account balances are changed according to amount and order execution price.
+The reason behind decentralized Matcher is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
 
 ##  Limit Order
 User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
@@ -15,14 +15,14 @@ User initiate his willingness to buy or sell assets by creating, signing and sen
 | matcherFee    | Long               | Fee which goes to Matcher for order matching (execution)
 | signature     | Array[Byte]        | Signature of all order data created by private key of sender
 
-`spendAssetId` and `receiveAssetId` form `AssetPair` for which one Order Book is created by the following rule:
-`(Asset1, Asset2)` first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (**WAVES**) is always first in the pair.
+`spendAssetId` and `receiveAssetId` form `AssetPair = (Asset1, Asset2)` by the following rule:
+* first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (**WAVES**) is always first in the pair. Thus:
 ```scala
 AssetPair(spendAssetId, receiveAssetId) == AssetPair(receiveAssetId, spendAssetId) = (Asset1, Asset2) 
 ```
-Thus for any two different assets one AssetPair is created and corresponding Order Book is used where that pair is traded irrespectively which asset is 'spend' and which is 'received'.
+For each `AssetPair` there is exactly  one `OrderBook`. `AsetPair` exists independently of which asset is 'spend' and which is 'received'. Thus for two different assets one `AssetPair` is created and corresponding Order Book is used for trading that `AssetPair`.
 
-After AssetPair is established Order can be considered of 'BUY' or 'SELL' type  with the following rule:
+After `AssetPair` is determined, `Order` can be considered of 'BUY' or 'SELL' type  with the following rule:
 ```scala
 val (Asset1, Asset2) = AssetPair(spendAssetId, receiveAssetId)
 if (receiveAssetId == Asset1) OrderType.BUY 
@@ -30,7 +30,7 @@ else if (spendAssetId == Asset1) OrderType.SELL
 ```
 
 ## Order validation rules
-When new Order is received by matcher all its fields are checked:
+When a new `Order` is submitted to the Matcher all its fields are validated:
 
 1. `amount` should be > 0 and < MaxAmount
 1. `price` should be > 0 and < MaxAmount
@@ -40,37 +40,37 @@ When new Order is received by matcher all its fields are checked:
 
 \* `MaxAmount = 10^16`
 
-Additionally order is validated on internal **Matcher** state:
+Additionally the 'Order` is validated based on internal **Matcher** state:
 
-1. Order with such `id` should not already exist
-1. Sum of all open order amounts should be > confirmed balance of that account for all `spendAssetId`
+1. `Order` with such `id` should not exist already
+1. Sum of all open `Order` amounts for a particular `spendAssetId` should be <= confirmed balance of that `spendAssetId` on sender's account.
 
 ## Matching algorithm
 
 ### Price calculation
-A new submitted order is matched with some order in `OrderBook` if there is some order, which price is **better** or equal to the submitted one.
+A new submitted `Order` is matched against some `Order` in `OrderBook` if there is a such order that its price is **better** or equal to the submitted one.
 
-1. For 'BUY' order **better**  means there is a 'SELL' order with price < submitted
-1. For 'SELL' order **better**  means there is a 'BUY' order with price > submitted
+1. For 'BUY' order **better**  means there is a 'SELL' order with price =< submitted
+1. For 'SELL' order **better**  means there is a 'BUY' order with price >= submitted
 
-Execution price of `OrderMatch` transaction is always determined by the price of an order that was accepted earlier (order that is already in `OrderBook`).
+Execution price of `OrderMatch` transaction is always determined by the price of an order that was accepted earlier, i.e. an order that is already in `OrderBook`.
 
 ### Full execution
-1. If for received order there is no counter-order matched by price (which price equal or better) it is put in corresponding OrderBook and remains open there until executed or until `maxTimestamp` is reached.
-1. If there is an counter-order that matches with received order by price order execution is performed. That means the counter-order removed from Order Book and `OrderMatch` transaction is created and signed by the *Matcher* private key and is sent to the Waves network to be included in the blockchain.
-1. If there multiple orders that match a new order the earliest by acceptance time gets chosen.
+1. If for a submitted order there is no counter-order matched by price (which price *equal or better*)  that order would be put in the corresponding `OrderBook` and remains open until executed or until `maxTimestamp` is reached.
+1. If there is an counter-order that matches with a submitted order then *order execution* is performed. That means the counter-order is removed from `OrderBook` and `OrderMatch` transaction is created and signed by the Matcher's private key and is sent to the Waves network to be included in the blockchain.
+1. If there are multiple orders, that are matched with a new order, the earliest on based on acceptance time gets chosen.
 
 ### Partial execution 
-1. If amount of a new `Order` is a big enough to match a few order, Matcher creates several `OrderMatch` transactions. Transactions will have amounts according to opened counter-order sorted in row by their acceptance time.
-1. If after a execution of all order at particular price there is still remaining amount from the incoming `Order` and there is no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
-1. If after a match found on the previous step there is still remaining amount from the incoming `Order` and there is no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
-1. If the first matched order in `OrderBook` has amount greater than the new `Order`, `OrderMatch` transaction will be created with amount equals to the incoming `Order`. Partially executed `Order` will be substituted with remaining amount in `OrderBook`.
+1. If amount of a submitted order is a big enough to execute a few order, Matcher creates several `OrderMatch` transactions. Created transactions have amounts equal to matched counter-order amounts. Matched counter-orders are chosen in order of their acceptance time (FIFO).
+1. If after the execution of all counter-orders at a particular price there is still remaining amount from the submitted order, the next price level of `OrderBook`, which satisfy the incoming price, is used to execute orders. For all matched counter-orders corresponding `OrderMatch` transactions are created similarly to the previous step. 
+1. If after all matches found on the previous steps there is still remaining amount from the submitted order and there is no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
+1. If the first matched order in `OrderBook` has amount greater than the submitted one, `OrderMatch` transaction will be created with amount equals to the incoming order. Partially executed counter-order will be substituted with remaining amount in `OrderBook`.
 
 ### Matcher fee calculation
-1. `OrderMatch` transaction contains two separate fields for Matcher fee, which goes from *BUY* and *SELL* orders.
-If `Order` is fully executed by some transaction, all `matcherFee` is included in that transaction. 
-If `Order` is partially executed by some transaction, `matcherFee`, proportionally to the executed amount, is included in that transaction, i.e. ```executedAmount * orderMatcherFee / orderAmount```
-If partially executed `Order` is fully executed by some transaction, all remaining `matcherFee` is included in that transaction. 
+1. `OrderMatch` transaction contains two separate fields for Matcher's fee, which goes from *BUY* and *SELL* orders.
+1. If `Order` is fully executed by some transaction, all `matcherFee` from it is included in that transaction. 
+1. If `Order` is partially executed by some transaction, `matcherFee`, proportionally to the executed amount, is included in that transaction, i.e. ```executedAmount * orderMatcherFee / orderAmount```
+1. If partially executed `Order` is fully executed by some transaction, all remaining `matcherFee` (after previous  matches) is included in that transaction. 
 
 ## OrderMatch fields
 
@@ -79,13 +79,13 @@ It contains the following fields:
 
 | Field name | Type | Description |
 | :--- | :---: | :--- |
-| buyOrder | Order   | Initial signed order executed in this transaction that *BUY* corresponding `AssetPair` |
-| sellOrder | Order   | Initial signed order executed in this transaction that *SELL* corresponding `AssetPair` |
-| price | Long | Matching price of orders see [[algorithm][#price-calculation]]. Price is determined for `Asset2` in `Asset1` * 10^8  |
+| buyOrder | Order   | Initial signed order executed in this transaction that 'BUY' corresponding `AssetPair` |
+| sellOrder | Order   | Initial signed order executed in this transaction that 'SELL' corresponding `AssetPair` |
+| price | Long | Execution price of orders see [algorithm](#price-calculation). Price is determined for `Asset2` in `Asset1` * 10^8  |
 | amount | Long | Executed amount in `Asset1` that is matched from both orders |
-| buyMatcherFee | Long | Amount fee for matching from `buyOrder`
-| sellMatcherFee | Long | Amount fee for matching from `sellOrder`
-| fee | Long | Fee for transaction to be included in block by miner. It is paid from Matcher account
+| buyMatcherFee | Long | Amount fee for matching from `buyOrder`. Transferred to Matcher's account balance.
+| sellMatcherFee | Long | Amount fee for matching from `sellOrder`. Transferred to Matcher's account balance.
+| fee | Long | Fee for transaction to be included in block by miner. It is paid from the Matcher's account
 | timestamp | Long| Transaction creation timestamp |
 | signature | Array[Byte] | Signature of all transaction data created by Matcher's private key
 
@@ -96,11 +96,11 @@ It contains the following fields:
 1. `amount` should be > 0 and < `MaxAmount`
 1. `buyMatcherFee` should be > 0 and < `MaxAmount`
 1. `sellMatcherFee` should be > 0 and < `MaxAmount`
-1. `fee` should be > MinTransactionFee (100000 Wavelets) and < MaxAmount
+1. `fee` should be > MinTransactionFee (100000 Wavelets) and < `MaxAmount`
 1. `buyOrder` should has `OrderType.BUY` 
 1. `sellOrder` should has `OrderType.SELL`
-1. `buyOrder` should be valid according to [[Order validation rules]order-validation-rules] and be not expired
-1. `sellOrder` should be valid according to [[Order validation rules]order-validation-rules]  and be not expired
+1. `buyOrder` should be valid according to [Order validation rules](order-validation-rules) and be not expired
+1. `sellOrder` should be valid according to [Order validation rules](order-validation-rules) and be not expired
 1. Both `orders` should have same `Matcher`
 1. Both `orders` should have same `AssetPair`
 1. `price` should be not worse than prices in `buyOrder` and `sellOrder`
