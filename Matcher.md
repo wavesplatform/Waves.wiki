@@ -104,6 +104,6 @@ It contains the following fields:
 1. Both `orders` should have same `Matcher`
 1. Both `orders` should have same `AssetPair`
 1. `price` should be not worse than prices in `buyOrder` and `sellOrder`
-1. `amount` should not exceed ammounts in `buyOrder` and `sellOrder`
+1. `amount` should not exceed amounts in `buyOrder` and `sellOrder`
 1. `buyMatcherFee` and `sellMatcherFee` should not exceed `matcherFee` in corresponding orders proportionally to the executed `amount`
 1. `signature` should be valid with regards to Matcher's public key
