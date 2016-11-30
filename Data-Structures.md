@@ -137,9 +137,8 @@ The transaction's signature is calculated from the following bytes:
 | 10 | Amount | Long | 108 (140\*) (172**) | 8 |
 | 11 | Fee | Long | 116 (148\*) (180**) | 8 |
 | 12 | Recipient's address | Bytes | 124 (156\*) (188**) | 26 |
-| 13 | Reissuable flag (1-True, 0-False) | Byte | 150 (182\*) (214**) | 1 |
-| 14 | Attachment's length (N) | Short | 151 (183\*) (215**) | 2 |
-| 15 | Attachment's bytes | Bytes | 153 (185\*) (217**) | N |
+| 13 | Attachment's length (N) | Short | 150 (182\*) (214**) | 2 |
+| 14 | Attachment's bytes | Bytes | 152 (184\*) (216**) | N |
 
 The transaction's signature is calculated from the following bytes:
 
@@ -155,9 +154,8 @@ The transaction's signature is calculated from the following bytes:
 | 8 | Amount | Long | 43 (75\*) (107**) | 8 |
 | 9 | Fee | Long | 51 (83\*) (115**) | 8 |
 | 10 | Recipient's address | Bytes | 59 (91\*) (123**) | 26 |
-| 11 | Reissuable flag (1-True, 0-False) | Byte | 85 (117\*) (149**) | 1 |
-| 12 | Attachment's length (N) | Short | 86 (118\*) (150**) | 2 |
-| 13 | Attachment's bytes | Bytes | 88 (120\*) (152**) | N |
+| 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 |
+| 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N |
 
 #### Delete transaction
 
