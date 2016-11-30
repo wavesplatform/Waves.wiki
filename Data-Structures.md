@@ -23,13 +23,20 @@ Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
 | 3 | Parent block signature | Bytes | 9 | 64 |
 | 4 | Consensus block length (always 40 bytes) | Int | 73 | 4 |
 | 5 | Base target | Long | 77 | 8 |
-| 6 | Generation signature | Bytes | 85 | 32 |
+| 6 | Generation signature* | Bytes | 85 | 32 |
 | 7 | Transactions block length (N) | Int | 117 | 4 |
 | 8 | Transaction #1 bytes | Bytes | 121 | M1 |
 | ... | ... | ... | ... | ... |
 | 8 + (K - 1) | Transaction #K bytes | Bytes | 121 + N - MK | MK |
 | 9 + (K - 1) | Generator's public key | Bytes | 121 + N | 32 |
 | 10 + (K - 1) | Block's signature | Bytes | 153 + N - MK | 64 |
+
+Generation signature is calculated as _SecureHash_ of the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Previous block's generation signature | Bytes | 0 | 32 |
+| 2 | Generator's public key | Bytes | 32 | 32 |
 
 ### Transactions
 
