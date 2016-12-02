@@ -9,4 +9,4 @@ More specific steps depend on your operating system:
 
 * [Windows](https://github.com/wavesplatform/Waves/wiki/How-to-install-Waves-node-on-Windows)
 * [Ubuntu/Debian](https://github.com/wavesplatform/Waves/wiki/How-to-install-Waves-node-on-Ubuntu)
-* [Mac OS X](https://github.com/wavesplatform/Waves/wiki/How-to-install-Waves-node-on-Mac)
+* [Mac OS X](https://github.com/wavesplatform/Waves/wiki/How-to-install-Waves-node-on-Mac-OS-X)
