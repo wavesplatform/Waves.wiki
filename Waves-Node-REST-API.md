@@ -650,7 +650,7 @@ ridethewaves!
 ```
 
 **Response JSON example:**
-```
+```json
 {
   "message": "ridethewaves!",
   "hash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
@@ -666,7 +666,7 @@ ridethewaves!
 ```
 
 **Response JSON example:**
-```
+```json
 {
   "message": "ridethewaves!",
   "hash": "DJ35ymschUFDmqCnDJewjcnVExVkWgX7mJDXhFy9X8oQ"
