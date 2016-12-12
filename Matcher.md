@@ -118,18 +118,11 @@ Get Order Book for a given Asset Pair.
 **Request params:**
 
 | Field name | Type | Description |
-| :--- | :---: | :--- |
+| :--- | :--- | :--- |
 | asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair that is not WAVES|
 | asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
 | depth | Int (*optional*)  | Limit the number of bid/ask levels returned. MaxDepth = 50 |
 
-**Response params:**
-```
-"pair" - Asset Pair name
-"timestamp" - UNIX timestamp
-"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
-"asks" - lists of open SELL orders level
-```
 
 **Response JSON example:**
 ```json
@@ -149,6 +142,14 @@ Get Order Book for a given Asset Pair.
 }
 ```
 
+**Response fields:**
+```
+"pair" - Asset Pair
+"timestamp" - UNIX timestamp
+"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
+"asks" - lists of open SELL orders level
+```
+
 ## Order Status
 ```http
 GET /matcher/orders/status/{id}
@@ -160,20 +161,20 @@ For earlier orders NOT_FOUND will be returned.
 **Request params:**
 
 | Field name | Type | Description |
-| :--- | :---: | :--- |
+| :--- | :--- | :--- |
 | id | Array[Byte] Base58-encoded | Order Id to get status of
 | asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair that is not WAVES|
 | asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
 
 Possible statuses:
 
-| Order Status | Type | Description |
-| :--- | :---: | :--- |
+| Order Status | Description |
+| :--- | :--- |
 | Accepted | Order is accepted but is not filled yet
 | NotFound | Order with the given id and asset pair is not found for the last 30 days|
-| PartiallyFilled | Order is partially filled. Already filled amount is provide in `filledAmount` field
+| PartiallyFilled | Order is partially filled. Already filled amount is provide in `filledAmount` field |
 | Filled | Order is fully filed |
-| Cancelled | Order was canceled |
+| Cancelled | Order was canceled. Already filled amount is provide in `filledAmount` field |
 
 
 **Response JSON example:**
@@ -187,8 +188,8 @@ Possible statuses:
 
 
 ## Cancel Order
-Orders which are not fully filled can be canceled by sending CancelOrder command.
-After order is canceled and removed from matcher's orderbook `OrderCancelTransaction` is created and sent to the network. `OrderCancelTransaction` is saved on blockchain to prevent subsequent `OrderMatch` transactions with that `Order`.
+Orders, which are not fully filled, can be canceled by sending CancelOrder command.
+After order is canceled and removed from matcher's orderbook, `OrderCancelTransaction` is created and sent to the network. `OrderCancelTransaction` is saved on blockchain to prevent subsequent `OrderMatch` transactions with that `Order`.
 
 ```http
 POST /matcher/orders/cancel
