@@ -107,3 +107,83 @@ It contains the following fields:
 1. `amount` should not exceed amounts in `buyOrder` and `sellOrder`
 1. `buyMatcherFee` and `sellMatcherFee` should not exceed `matcherFee` in corresponding orders proportionally to the executed `amount`
 1. `signature` should be valid with regards to Matcher's public key
+
+## Order Book
+GET /matcher/orderBook
+Get Order Book for a given Asset Pair.
+
+**Request params:**
+
+| Field name | Type | Description |
+| :--- | :---: | :--- |
+| asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair that is not WAVES|
+| asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
+| depth | Int (*optional*)  | Limit the number of bid/ask levels returned. MaxDepth = 50 |
+
+**Response params:**
+```
+"pair" - Asset Pair name
+"timestamp" - UNIX timestamp
+"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
+"asks" - lists of open SELL orders level
+```
+
+**Response JSON example:**
+```json
+
+```
+
+## Order Status
+GET /matcher/orders/status/{id}
+Get Order status for a given Asset Pair. Status is returned for orders submitted not earlier than 30 days ago. 
+For earlier orders NOT_FOUND will be returned.
+
+**Request params:**
+
+| Field name | Type | Description |
+| :--- | :---: | :--- |
+| id | Array[Byte] Base58-encoded | Order Id to get status of
+| asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair that is not WAVES|
+| asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
+
+Possible statuses:
+| Order Status | Type | Description |
+| :--- | :---: | :--- |
+| Accepted | Order is accepted but is not filled yet
+| NotFound | Order with the given id and asset pair is not found for the last 30 days|
+| PartiallyFilled | Order is partially filled. Already filled amount is provide in `filledAmount` field
+| Filled | Order is fully filed |
+| Cancelled | Order was canceled |
+
+
+**Response params:**
+```
+"pair" - Asset Pair name
+"timestamp" - UNIX timestamp in millisec
+"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
+"asks" - lists of open SELL orders level
+```
+
+
+**Response JSON example:**
+```json
+
+```
+
+## Cancel Order
+Orders which are not fully filled can be canceled by sending CancelOrder command.
+After order is canceled and removed from matcher's orderbook `OrderCancelTransaction` is created and sent to the network. `OrderCancelTransaction` is saved on blockchain to prevent subsequent `OrderMatch` transactions with that `Order`.
+POST /matcher/orders/cancel
+
+**Request params:**
+
+| Field name | Type | Description |
+| :--- | :---: | :--- |
+| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
+| spendAssetId  | Option[Array[Byte]]| Asset Id that creator wants to spend after exchange. Empty spendAssetId means **WAVES** |
+| receiveAssetId| Option[Array[Byte]]| Asset Id that creator wants to receive after exchange. Empty receiveAssetId means **WAVES** |
+| orderId | Array[Byte] | Accepted Order Id that sender wants to cancel. |
+| fee | Long | Fee for Asset transaction, min = 100000 (WAVElets) |
+| timestamp | Long | UNIX timestamp in millisec |
+| signature | Signature of all transaction data, Base58-encoded
+
