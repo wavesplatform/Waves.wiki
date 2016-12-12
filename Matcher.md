@@ -8,6 +8,8 @@ POST /matcher/orders/place
 
 User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
 
+**Request params:**
+
 | Field name | Type | Description |
 | :--- | :---: | :--- |
 | sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
