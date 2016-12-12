@@ -109,7 +109,10 @@ It contains the following fields:
 1. `signature` should be valid with regards to Matcher's public key
 
 ## Order Book
+```http
 GET /matcher/orderBook
+```
+
 Get Order Book for a given Asset Pair.
 
 **Request params:**
@@ -130,11 +133,27 @@ Get Order Book for a given Asset Pair.
 
 **Response JSON example:**
 ```json
-
+{
+  "timestamp": 1481544101791,
+  "pair": {
+    "asset1": null,
+    "asset2": "FaEwcAJv2HAL25ugSyiNbXvcXJiRo7TofYoxjUokd4wx"
+  },
+  "bids": [],
+  "asks": [
+    {
+      "price": 200000000,
+      "amount": 50000000000
+    }
+  ]
+}
 ```
 
 ## Order Status
+```http
 GET /matcher/orders/status/{id}
+```
+
 Get Order status for a given Asset Pair. Status is returned for orders submitted not earlier than 30 days ago. 
 For earlier orders NOT_FOUND will be returned.
 
@@ -147,6 +166,7 @@ For earlier orders NOT_FOUND will be returned.
 | asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
 
 Possible statuses:
+
 | Order Status | Type | Description |
 | :--- | :---: | :--- |
 | Accepted | Order is accepted but is not filled yet
@@ -156,24 +176,23 @@ Possible statuses:
 | Cancelled | Order was canceled |
 
 
-**Response params:**
-```
-"pair" - Asset Pair name
-"timestamp" - UNIX timestamp in millisec
-"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
-"asks" - lists of open SELL orders level
-```
-
-
 **Response JSON example:**
 ```json
-
+{
+  "status": "PartiallyFilled",
+  "filledAmount": 30000000000
+}
 ```
+
+
 
 ## Cancel Order
 Orders which are not fully filled can be canceled by sending CancelOrder command.
 After order is canceled and removed from matcher's orderbook `OrderCancelTransaction` is created and sent to the network. `OrderCancelTransaction` is saved on blockchain to prevent subsequent `OrderMatch` transactions with that `Order`.
+
+```http
 POST /matcher/orders/cancel
+```
 
 **Request params:**
 
@@ -185,5 +204,5 @@ POST /matcher/orders/cancel
 | orderId | Array[Byte] | Accepted Order Id that sender wants to cancel. |
 | fee | Long | Fee for Asset transaction, min = 100000 (WAVElets) |
 | timestamp | Long | UNIX timestamp in millisec |
-| signature | Signature of all transaction data, Base58-encoded
+| signature | Array[Byte] | Signature of all transaction data |
 
