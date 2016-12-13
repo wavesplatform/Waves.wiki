@@ -32,7 +32,7 @@ Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
 
 Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Configuration-specification) and edit waves config with caution.
 
-Upstart users can the node with `sudo service waves start` and enable autoload on start with `sudo service waves enable`.
+Upstart users can the node with `sudo service waves start` (`waves-testnet` for testnet) and enable autoload on start with `sudo service waves enable`.
 
 You can find waves app logs in /var/log/waves/ folder like that `tail -f /var/log/waves/waves.log`. They are rotated and removed when it reaches a given size, check it in [logback](http://logback.qos.ch/manual/) configuration `/usr/share/waves/conf/logback.xml`.
 
@@ -44,7 +44,7 @@ Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
 
 Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Configuration-specification) and edit waves config with caution.
 
-Systemd users can the node with `sudo systemctl start waves.service` and enable autoload on start with `sudo systemctl enable waves.service`.
+Systemd users can the node with `sudo systemctl start waves.service` (`waves-testnet` for testnet) and enable autoload on start with `sudo systemctl enable waves.service`.
 
 Systemd users can find waves app logs in journald storage like that `journalctl -u waves.service -f`. You can read about journald tips [here](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs).
 
