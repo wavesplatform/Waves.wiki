@@ -1,4 +1,4 @@
-The reason behind decentralized Matcher is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
+The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
 
 ##  Limit Order
 
