@@ -57,7 +57,7 @@ Let's talk about each of the options in more detail.
 
 `   "upnpDiscoverTimeout": 3000,` - timeout for UPNP
 
-`   "port": 6868,` - port to which other nodes can be connected to you. check that the port is opened, otherwise your node will be to work only on outgoing ports. For test net use port 6863
+`   "port": 6868,` - the port through which other nodes can connect to your node. Check whether the port is open, otherwise your node will only work through outgoing ports. For test net use port 6863.
 
 `   "knownPeers": [...]` - the node to which your node will establish outgoing connection when downloading
 
