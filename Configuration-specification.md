@@ -63,7 +63,7 @@ Let's talk about each of the options in more detail.
 
 ` },`
 
-` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow access only to the user who runs the node.** Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+` "walletDir": “”` - folder in which you store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow access only to the user who runs the node.** Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
 
 ` "walletSeed": "",` - Base58 encoded seed of your wallet. You can get it from your Lite Client: Backup option - ENCODED SEED. This string is used to create all the public and private keys of your wallet. **Attention! Keep it in the safest place! This should be used only once when you create the waves wallet! Then it is recommended to remove it from the config file! This encoded seed will be stored in the encrypted wallet file! If an attacker gets this seed string, he gains access to all balances on all of your addresses!**
 
