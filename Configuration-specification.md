@@ -1,4 +1,4 @@
-Here is the waves node configuration example.
+Here is the waves testnet node configuration example.
 
 ```
 {
