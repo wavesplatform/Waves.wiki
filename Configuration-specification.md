@@ -57,19 +57,19 @@ Let's talk about each of the options in more detail.
 
 `   "upnpDiscoverTimeout": 3000,` - timeout for UPNP
 
-`   "port": 6863,` - port to which other nodes can be connected to you. check that the port is opened, otherwise your node will be to work only on outgoing ports
+`   "port": 6868,` - port to which other nodes can be connected to you. check that the port is opened, otherwise your node will be to work only on outgoing ports. For test net use port 6863
 
 `   "knownPeers": [...]` - the node to which your node will establish outgoing connection when downloading
 
 ` },`
 
-` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow him access only to the user, from under which you launch the app.** Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+` "walletDir": “”` - folder in which to store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow access only to the user who runs the node.** Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
 
-` "walletSeed": "",` - seed your wallet in encoded Base58. This string is used to create all the public and private keys of your wallet. **Attention! Keep it in the safest place! This is used when you first start to create the waves wallet! Then it is recommended to remove it from the config file, it is stored in the encrypted wallet file! If an attacker gains this seed string, he has access to all the balances on all your addresses!**
+` "walletSeed": "",` - Base58 encoded seed of your wallet. You can get it from your Lite Client: Backup option - ENCODED SEED. This string is used to create all the public and private keys of your wallet. **Attention! Keep it in the safest place! This should be used only once when you create the waves wallet! Then it is recommended to remove it from the config file! This encoded seed will be stored in the encrypted wallet file! If an attacker gets this seed string, he gains access to all balances on all of your addresses!**
 
-` "walletPassword": "...",` - password to a file with wallet. **Attention! Keep it safe! If an attacker will get your wallet file and password to him, he will get full access to your funds.**
+` "walletPassword": "...",` - password to the encrypted wallet file (wallet.s.dat). **Attention! Keep it safe! If an attacker gains access to your wallet file and password, he will get full access to your funds.**
 
-` "dataDir": "...",` - folder with the file blockchain. It's better to set it or will be created waves / data folder in your home directory. Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+` "dataDir": "...",` - folder with the file blockchain (blockchain.dat). It's better to set it or will be created waves / data folder in your home directory. Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
 
 
 ` "rpcPort": 6869,` - RPC port
