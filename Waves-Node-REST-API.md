@@ -65,7 +65,7 @@ Generate a new account address in the wallet. _Requires API_KEY to be provided_
 ```
 
 ### GET /addresses/balance/{address}
-Get account balance in WAVES by {address}:
+Get account balance in WAVES in {address}:
 ```
   "address" - account's address in Base58 format
 ```
@@ -98,7 +98,7 @@ Get account balance in WAVES by {address} after {confirmations} from now:
 # Assets Transactions
 ## Public Functions
 ### GET /assets/balance/{address}
-Balances for all assets that the given account ever has. (besides WAVES)
+Balances for all assets that the given account ever had (besides WAVES).
 ```
   "address" - account's address in Base58 format
 ```
@@ -129,7 +129,7 @@ Balances for all assets that the given account ever has. (besides WAVES)
 }
 ```
 ### GET /assets/balance/{address}/{assetId}
-Account's balance for the given asset
+Account's balance for the given asset.
 ```
   "address" - account's address in Base58 format
   "assetId" - Asset ID in Base58 format
@@ -209,7 +209,7 @@ Publish signed Asset issue transaction to the network.
 ```
 
 ### POST /assets/broadcast/reissue
-Reissue additional quantity of the Asset. Publish signed Asset reissue transaction to the network.
+Re-issue additional quantity of the Asset. Publish signed Asset re-issue transaction to the network.
 
 **Request params:**
 ```
@@ -256,7 +256,7 @@ Others the same as in [Broadcast Issue Assets]
 ```
 
 ### POST /assets/broadcast/transfer
-Publish signed Asset transfer from one address to another transaction to the network.
+Publish signed Asset transfer from one address to another as a transaction to the network.
 
 **Request params:**
 ```
@@ -317,10 +317,10 @@ Publish signed Asset transfer from one address to another transaction to the net
 
 ## Private Functions
 All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
-That key should correspond with `apiKeyHash` setting on the Node.  
+That key should correspond with `apiKeyHash` setting in the .json configuration file.  
 
 ### POST /assets/issue
-Issue new Asset for address that exists in the node's wallet.
+Issue a new Asset for an address that exists in the node's wallet.
 
 **Request params:**
 ```
@@ -349,7 +349,7 @@ The same as in [Broadcast Issue Assets]
 ```
 
 ### POST /assets/reissue
-Reissue additional quantity of the Asset
+Re-issue an additional quantity of the Asset
 
 **Request params:**
 ```
@@ -376,7 +376,7 @@ The same as in [Broadcast Reissue Assets]
 ```
 
 ### POST /assets/transfer
-Create transaction to transfer assets from one address to another
+Create transaction to transfer assets from one address to another.
 
 **Request params:**
 ```
@@ -406,7 +406,7 @@ The same as in [Broadcast Transfer Assets]
 
 ## Payment Transactions
 ### POST /waves/create-signed-payment
-Sign payment by provided wallet seed.
+Sign payment using provided wallet seed.
 
 *Deprecated. Use [Broadcast Transfer Assets](#post-assetsbroadcasttransfer) instead.*
 
@@ -481,7 +481,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 
 ##Transactions
 ### GET /transactions/info/{signature}
-Return transaction data by transaction id (signature or hash).
+Return transaction data by transaction ID (signature or hash).
 
 **Request params:**
 ```
@@ -535,7 +535,7 @@ Return the specified number of the latest transactions by the given account addr
 ```
 
 ### GET /transactions/unconfirmed
-Return list of unconfirmed transactions in the node pool.
+Return a list of unconfirmed transactions in the node pool.
 
 **Response JSON example:**
 ```json
@@ -559,7 +559,7 @@ Return list of unconfirmed transactions in the node pool.
 
 ## Peers
 ### Connected peers
-Returns list of all currently connected peers to the node
+Returns list of all currently connected peers to the node.
 
 **Response JSON example:**
 ```json
@@ -582,67 +582,14 @@ Returns list of all currently connected peers to the node
 ```
 
 ### Blacklisted peers
-Returns list of all currently blacklisted peers to the node
+Returns list of all currently blacklisted peers to the node.
 
 ### All known peers
 Returns list of all ever known not blacklisted peers with publicly available declared address.
 
-## Blocks
-### GET /blocks/height
-Return the current blockchain height
-
-**Response JSON example:**
-```json
-{
-  "height": 7788
-}
-```
-
-### GET /blocks/last
-Return the last block data
-
-**Response JSON example:**
-```json
-{
-  "version": 2,
-  "timestamp": 1479313809528,		
-  "reference": "4MLXQDbARiJDEAoy5vZ8QYh1yNnDhdGhGWkDKna8J6QXb7agVpFEi16hHBGUxxnq8x4myG4w66DR4Ze8FM5dh8Gi",		
-  "nxtconsensus": {		
-    "basetarget": 464,		
-    "generationsignature": "7WUV2TufaRAyjiCPFdnAWbn2Q7Jk7nBmWbnnDXKDEeJv"		
-  },		
-  "transactions": [		
-    {		
-      "type": 2,		
-      "id": "64hxaxZvB9iD1cfRf1j8KPTXs4qE7SHaDWTZKoUvgfVZotaJUtSGa5Bxi86ufAfp5ifoNAGknBqS9CpxBKG9RNVR",		
-      "fee": 100000,		
-      "timestamp": 1479313757194,		
-      "signature": "64hxaxZvB9iD1cfRf1j8KPTXs4qE7SHaDWTZKoUvgfVZotaJUtSGa5Bxi86ufAfp5ifoNAGknBqS9CpxBKG9RNVR",		
-      "sender": "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",		
-      "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",		
-      "recipient": "3N8UPtqiy322NVr1fLP7SaK1AaCU7oPaVuy",		
-      "amount": 1000000000		
-    }		
-  ],		
-  "generator": "3N5GRqzDBhjVXnCn44baHcz2GoZy5qLxtTh",		
-  "signature": "4ZhZdLAvaGneLU4K4b2eTgRQvbBjEZrtwo1qAhM9ar3A3weGEutbfNKM4WJ9JZnV8BXenx8JRGVNwpfxf3prGaxd",		
-  "fee": 100000,		
-  "blocksize": 369		
-}
-```
- 		 
-### GET /blocks/at/{height}
-Return block data at the given height
- 		 
-### GET /blocks/seq/{from}/{to}
-Return block data at the given height range
-
-### GET /blocks/signature/{signature}
-Return block data by a specified Base58encoded signature
-
 ## Utils
 ### POST /utils/hash/secure
-Secure hash of specified message
+Produce a secure hash of a specified message.
 
 **Request:**
 ```
@@ -650,7 +597,7 @@ ridethewaves!
 ```
 
 **Response JSON example:**
-```json
+```
 {
   "message": "ridethewaves!",
   "hash": "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
@@ -658,7 +605,7 @@ ridethewaves!
 ```
 
 ### POST /utils/hash/fast
-Fast hash of specified message
+Fast hash of specified message.
 
 **Request:**
 ```
@@ -666,7 +613,7 @@ ridethewaves!
 ```
 
 **Response JSON example:**
-```json
+```
 {
   "message": "ridethewaves!",
   "hash": "DJ35ymschUFDmqCnDJewjcnVExVkWgX7mJDXhFy9X8oQ"
@@ -674,7 +621,7 @@ ridethewaves!
 ```
 
 ### GET /utils/seed/{length}
-Generate random seed of specified length
+Generate a random seed of specified length.
 
 **Response JSON example:**
 ```json
@@ -684,7 +631,7 @@ Generate random seed of specified length
 ```
 
 ### GET /utils/seed
-Generate random seed
+Generate a random seed.
 
 **Response JSON example:**
 ```json
