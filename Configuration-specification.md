@@ -43,55 +43,68 @@ Here is the waves testnet node configuration example.
 
 Let's talk about each of the options in more detail.
 
-` {"p2p": {` - this section describes the network settings node
+` {"p2p": {` - this section describes the network settings node.
 
-`   "nodeName": "",` - visible name of the node that others can request
+`   "nodeName": "",` - visible name of the node that others can request.
 
-`   "bindAddress": "0.0.0.0",` - local ip address of the interface on which node will wait for external connections
+`   "bindAddress": "0.0.0.0",` - local ip address of the interface on which node will wait for external connections.
+> in other parts of this document you explain whether it makes sense to change values and in which situation. Maybe you could expand here also. Explain if the node admin would need to modifiy this value and why, and give examples if it makes sense.
 
 `   "myAddress": "",` - external (!) ip address and port of your node, it is necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the network, but other nodes will not be storing it locally to reconnect later. Other nodes are connected to your node using these data. The format of this parameter is "ip:port".
+> the node doesn't detect it own IP address by itself? other coins are doing that (NEM).  
+> what if people are running their nodes from home and the ISP provides a dynamic ip? Can this be a DynDNS address?
 
 `   "upnp": false,` - whether to use UPNP. You can use it for port forwarding from your NAT to the port of the node behind NAT. It's useless on most cloud hosting.
+> explain a plausible situation where 'true' would make sense
 
-`   "upnpGatewayTimeout": 7000,` - timeout for UPNP
+`   "upnpGatewayTimeout": 7000,` - timeout for UPNP.
 
-`   "upnpDiscoverTimeout": 3000,` - timeout for UPNP
+`   "upnpDiscoverTimeout": 3000,` - timeout for UPNP.
 
-`   "port": 6863,` - the port through which other nodes can connect to your node. Check whether the port is open, otherwise your node will only work through outgoing ports. For main net use port 6868.
+`   "port": 6863,` - port other nodes use to connect to your node. Check that the port is opened, otherwise your node will connect only using outgoing ports[ and explain consequence].
+> I'm pretty sure @mx and others said in Slack *multiple* times there was no need to open ports to run a full node. You could clarify if this port needs to be specifically open in a firewall and situations when it's not needed. You could also provide info or a link to diagnose/troubleshooting instructions to verify the node is running correctly.
+> You should also clearly mention 6863/testnet vs 6868/mainnet
 
-`   "knownPeers": [...]` - the node to which your node will establish outgoing connection when downloading
+`   "knownPeers": [...]` - bootstrap nodes to which your node will establish outgoing connections when initializing.
 
 ` },`
 
-` "walletDir": “”` - folder in which you store your wallet. **Attention! Create it yourself in secure place and set this folder here, or waves/wallet folder will be created in your home directory. Keep your wallet in a safe place! Allow access only to the user who runs the node.** Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+` "walletDir": “”` - directory where the wallet file will be located. **Attention! Create it yourself in a secure location, or waves/wallet folder will be created in your home directory [isn't this instead 'waves user home folder'?]. Keep your wallet in a safe place and create a backup! Allow the wallet file access only to the user from under which you launch the app.**
 
-` "walletSeed": "",` - Base58 encoded seed of your wallet. You can get it from your Lite Client: Backup option - ENCODED SEED. This string is used to create all the public and private keys of your wallet. **Attention! Keep it in the safest place! This should be used only once when you create the waves wallet! Then it is recommended to remove it from the config file! This encoded seed will be stored in the encrypted wallet file! If an attacker gets this seed string, he gains access to all balances on all of your addresses!**
+` "walletSeed": "",` - wallet seed encoded to Base58. This is the master string used to create all the public and private keys in your wallet. **Attention! Keep it in the safest place possible! ** You can paste it here if you want to recreate an existing Waves wallet. Then it is recommended to remove the seed from the config file, since it will be stored (encrypted if you use a password) in the wallet file. If you don't have any wallet in the wallet directory, running the waves app for the first time will create a seed for you and also a wallet file. In this case, the seed will be displayed in the output as the node starts. If you miss it or if you don't want to check the log files, it will also be available in Swagger using the wallet/seed method. **If an attacker gains access to this seed string, he has access to all the balances on all your addresses!**
 
-` "walletPassword": "...",` - password to the encrypted wallet file (wallet.s.dat). **Attention! Keep it safe! If an attacker gains access to your wallet file and password, he will get full access to your funds.**
+` "walletPassword": "...",` - password to unlock the wallet file. **Attention! Keep it safe! If an attacker gets your wallet file and password, he will get full access to your funds.** If you don't have any wallet in the wallet directory, running the waves app for the first time will create a new wallet file with this password. If you don't set a password during wallet creation, the wallet file will be [unprotected/unencrypted]. In case your wallet file is password-protected, you should set the password here to be able to make transactions. The wallet seed is not necessary to generate new addresses, just this password is enough for that.
 
-` "dataDir": "...",` - folder with the file blockchain (blockchain.dat). It's better to set it or will be created waves / data folder in your home directory. Windows users: use forward slashes (c:/waves) instead of backslashes in path (c:\waves), because otherwise you'll get an error: 'Unable to read whatever-configuration.json, closing'
+` "dataDir": "...",` - directory where the blockchain file will be located. It's better to set it yourself, otherwise it will be created in the [waves / data folder in your home directory.]
+> describe the default locations for Linux, Windows and Mac?
 
+` "rpcEnabled": false,` - RPC api switch flag.
 
-` "rpcPort": 6869,` - RPC port
+` "rpcPort": 6869,` - RPC port.
 
-` "rpcAddress": "127.0.0.1",` - ip address of the available API. **Attention! For better security, do not change it from 127.0.0.1 if you do not know what you're doing! To allow external access it's better to you use [Nginx's proxy_pass module](http://nginx.org/ru/docs/http/ngx_http_proxy_module.html) or [SSH port-forwarding](http://blog.trackets.com/2014/05/17/ssh-tunnel-local-and-remote-port-forwarding-explained-with-examples.html).**
+` "rpcAddress": "127.0.0.1",` - IP address of the available API. **Attention! For better security, do not change it from 127.0.0.1 if you do not know what you're doing! For external access you should use instead [Nginx's proxy_pass module](http://nginx.org/ru/docs/http/ngx_http_proxy_module.html) or [SSH port-forwarding](http://blog.trackets.com/2014/05/17/ssh-tunnel-local-and-remote-port-forwarding-explained-with-examples.html).**
 
-` "blockGenerationDelay": 15000,` - trying to create a block every N milliseconds after the statistically calculate time. It makes no sense to change it.
+` "blockGenerationDelay": 15000,` - trying to create a block every N milliseconds after the statistically calculated time. It makes no sense to change it.
 
-` "historySynchronizerTimeout": 15,` - the time for a waiting for a response from a remote server at blocks synchronization
+` "historySynchronizerTimeout": 15,` - the maximum waiting time for a response from a remote server at block synchronization.
 
-` "cors": true,` - it's need to resolve queries not with the domain that is running the node. It's used for swagger and lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
+` "cors": true,` - it allows to safely resolve queries to other domains outside the one running the node. It's necessary for swagger and lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
 
-` "apiKeyHash":"...",` - secure hash of apiKey. You can do it using the [API method /utils/hash/secure](https://github.com/wavesplatform/Waves/wiki/Waves-Node-REST-API#post-utilshashsecure). **Api key is transmitted as HTTP Header as unprotected plaintext! An attacker could intercept it in network transit and use it to transfer your money to your address! So you have to protect the transmission using HTTPS or use SSH port forwarding.**
+` "maxRollback": 100,` - the maximum size of the chain, which is possible to roll back the forks blocks.
 
-` "testnet": false,` - use mainnet or testnet options
+` "apiKeyHash":"...",` - secure hash of apiKey. You can obtain the hash from your chosen apiKey using the [API method /utils/hash/secure](https://github.com/wavesplatform/Waves/wiki/Waves-Node-REST-API#post-utilshashsecure). **ApiKey is transmitted in the HTTP Header as unprotected plain text! An attacker could intercept it in network transit and use it to transfer your money to any address! So you have to protect the transmission using HTTPS or use SSH port forwarding.**
 
-` "loggingLevel": "info",` - the level of logging applications. It may be useful for developers
+` "history": "blockchain",` - history storage type.
 
-` "genesisSignature": "...",` - signature of genesis block. It makes no sense to change it.
+` "offlineGeneration": false,` - generate blocks, if not connected to the network.
+
+` "testnet": false,` - option to set the node for mainnet or testnet use.
+
+` "loggingLevel": "info",` - the level of application logging. It may be useful for developers. It can have values: "all", "trace", "debug", "info", "warn"", "error", "off"
+
+` "genesisSignature": "...",` - signature of the genesis block. It makes no sense to change it.
 
 ` "checkpoints": {`
 
-`   "publicKey": "..."` - checkpoints public key. It makes no sense to change it
-
+`   "publicKey": "..."` - checkpoints public key. It makes no sense to change it.
 ` }}`
