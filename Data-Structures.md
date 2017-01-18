@@ -31,7 +31,7 @@ Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
 | 9 + (K - 1) | Generator's public key | Bytes | 121 + N | 32 |
 | 10 + (K - 1) | Block's signature | Bytes | 153 + N - MK | 64 |
 
-Generation signature is calculated as _SecureHash_ of the following bytes:
+Generation signature is calculated as Blake2b256 hash of the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
