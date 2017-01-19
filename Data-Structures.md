@@ -184,9 +184,28 @@ The transaction's signature is calculated from the following bytes:
 | 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 |
 | 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N |
 
-#### Delete transaction
+#### Burn transaction
 
-*TBD*
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x05) | Byte | 65 | 1 |
+| 2 | Sender's public key | Bytes | 66 | 32 |
+| 3 | Asset ID | Bytes | 98 | 32 |
+| 4 | Amount | Long | 130 | 8 |
+| 5 | Fee | Long | 139 | 8 |
+| 6 | Timestamp | Long | 147 | 8 |
+| 7 | Signature | Bytes | 1 | 64 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x05) | Byte | 65 | 1 |
+| 2 | Sender's public key | Bytes | 66 | 32 |
+| 3 | Asset ID | Bytes | 98 | 32 |
+| 4 | Amount | Long | 130 | 8 |
+| 5 | Fee | Long | 139 | 8 |
+| 6 | Timestamp | Long | 147 | 8 |
 
 ## Network messages
 
