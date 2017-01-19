@@ -188,24 +188,24 @@ The transaction's signature is calculated from the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x05) | Byte | 65 | 1 |
-| 2 | Sender's public key | Bytes | 66 | 32 |
-| 3 | Asset ID | Bytes | 98 | 32 |
-| 4 | Amount | Long | 130 | 8 |
-| 5 | Fee | Long | 139 | 8 |
-| 6 | Timestamp | Long | 147 | 8 |
-| 7 | Signature | Bytes | 1 | 64 |
+| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Asset ID | Bytes | 33 | 32 |
+| 4 | Amount | Long | 65 | 8 |
+| 5 | Fee | Long | 73 | 8 |
+| 6 | Timestamp | Long | 81 | 8 |
+| 7 | Signature | Bytes | 89 | 64 |
 
 The transaction's signature is calculated from the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x05) | Byte | 65 | 1 |
-| 2 | Sender's public key | Bytes | 66 | 32 |
-| 3 | Asset ID | Bytes | 98 | 32 |
-| 4 | Amount | Long | 130 | 8 |
-| 5 | Fee | Long | 139 | 8 |
-| 6 | Timestamp | Long | 147 | 8 |
+| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Asset ID | Bytes | 33 | 32 |
+| 4 | Amount | Long | 65 | 8 |
+| 5 | Fee | Long | 73 | 8 |
+| 6 | Timestamp | Long | 81 | 8 |
 
 ## Network messages
 
