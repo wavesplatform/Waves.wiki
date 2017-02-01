@@ -1,4 +1,4 @@
-The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create exchange(`OrderMatch`) transaction on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
+The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create `ExchangeTransaction` on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
 
 ##  Limit Order
 
@@ -60,26 +60,26 @@ A new submitted `Order` is matched against some `Order` in `OrderBook` if there 
 1. For 'BUY' order **better**  means there is a 'SELL' order with price <= submitted
 1. For 'SELL' order **better**  means there is a 'BUY' order with price >= submitted
 
-Execution price of `OrderMatch` transaction is always determined by the price of an order that was accepted earlier, i.e. an order that is already in `OrderBook`.
+Execution price of `ExchangeTransaction` is always determined by the price of an order that was accepted earlier, i.e. an order that is already in `OrderBook`.
 
 ### Full execution
 1. If for a submitted order there is no counter-order matched by price (which price *equal or better*)  that order would be put in the corresponding `OrderBook` and remains open until executed or until `maxTimestamp` is reached.
-1. If there is an counter-order that matches with a submitted order then *order execution* is performed. That means the counter-order is removed from `OrderBook` and `OrderMatch` transaction is created and signed by the Matcher's private key and is sent to the Waves network to be included in the blockchain.
+1. If there is an counter-order that matches with a submitted order then *order execution* is performed. That means the counter-order is removed from `OrderBook` and `ExchangeTransaction` is created and signed by the Matcher's private key and is sent to the Waves network to be included in the blockchain.
 1. If there are multiple orders, that are matched with a new order, the earliest on based on acceptance time gets chosen.
 
 ### Partial execution 
-1. If amount of a submitted order is a big enough to execute a few order, Matcher creates several `OrderMatch` transactions. Created transactions have amounts equal to matched counter-order amounts. Matched counter-orders are chosen in order of their acceptance time (FIFO).
-1. If after the execution of all counter-orders at a particular price there is still remaining amount from the submitted order, the next price level of `OrderBook`, which satisfy the incoming price, is used to execute orders. For all matched counter-orders corresponding `OrderMatch` transactions are created similarly to the previous step. 
+1. If amount of a submitted order is a big enough to execute a few order, Matcher creates several `ExchangeTransaction`. Created transactions have amounts equal to matched counter-order amounts. Matched counter-orders are chosen in order of their acceptance time (FIFO).
+1. If after the execution of all counter-orders at a particular price there is still remaining amount from the submitted order, the next price level of `OrderBook`, which satisfy the incoming price, is used to execute orders. For all matched counter-orders corresponding `ExchangeTransaction` are created similarly to the previous step. 
 1. If after all matches found on the previous steps there is still remaining amount from the submitted order and there is no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
-1. If the first matched order in `OrderBook` has amount greater than the submitted one, `OrderMatch` transaction will be created with amount equals to the incoming order. Partially executed counter-order will be substituted with remaining amount in `OrderBook`.
+1. If the first matched order in `OrderBook` has amount greater than the submitted one, `ExchangeTransaction` will be created with amount equals to the incoming order. Partially executed counter-order will be substituted with remaining amount in `OrderBook`.
 
 ### Matcher fee calculation
-1. `OrderMatch` transaction contains two separate fields for Matcher's fee, which goes from *BUY* and *SELL* orders.
+1. `ExchangeTransaction` contains two separate fields for Matcher's fee, which goes from *BUY* and *SELL* orders.
 1. If `Order` is fully executed by some transaction, all `matcherFee` from it is included in that transaction. 
 1. If `Order` is partially executed by some transaction, `matcherFee`, proportionally to the executed amount, is included in that transaction, i.e. ```executedAmount * orderMatcherFee / orderAmount```
 1. If partially executed `Order` is fully executed by some transaction, all remaining `matcherFee` (after previous  matches) is included in that transaction. 
 
-## OrderMatch fields
+## ExchangeTransaction fields
 
 New transaction type for blockchain is created for assets exchange.
 It contains the following fields: 
@@ -96,7 +96,7 @@ It contains the following fields:
 | timestamp | Long| Transaction creation timestamp |
 | signature | Array[Byte] | Signature of all transaction data created by Matcher's private key
 
-## OrderMatch validation rules
+## ExchangeTransaction validation rules
 
 1. `amount` should be > 0 and < `MaxAmount`
 1. `price` should be > 0 and < `MaxAmount`
