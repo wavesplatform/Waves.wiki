@@ -196,7 +196,7 @@ Possible statuses:
 
 ## Cancel Order
 Orders, which are not fully filled, can be canceled by sending CancelOrder command.
-After order is canceled and removed from matcher's orderbook, `OrderCancelTransaction` is created and sent to the network. `OrderCancelTransaction` is saved on blockchain to prevent subsequent `OrderMatch` transactions with that `Order`.
+After order is canceled it's removed from matcher's orderbook.
 
 ```http
 POST /matcher/orders/cancel
