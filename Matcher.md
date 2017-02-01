@@ -1,4 +1,4 @@
-The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure exchange of assets issued on Waves platform. When user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create `ExchangeTransaction` on the conditions that are not worse then in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
+The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure exchange of assets issued on Waves platform. When a user sends an order to Matcher he doesn't transfer ownership of his money to anyone, his money remains on his account until the order is matched with counter-order. And Matcher guarantees to create `ExchangeTransaction` on the conditions that are not worse than in user's order. After the transaction is confirmed on blockchain user account balances of assets are changed according to amount and order execution price.
 
 ##  Limit Order
 
@@ -6,28 +6,28 @@ The reason behind decentralized exchange (DEX, aka Matcher) is to perform secure
 POST /matcher/orders/place
 ```
 
-User initiate his willingness to buy or sell assets by creating, signing and sending Limit Order request to the Matcher node. Order should contain the following fields:
+A user initiates his willingness to buy or sell assets by creating, signing and sending a Limit Order request to the Matcher node. The order should contain the following fields:
 
 **Request params:**
 
 | Field name | Type | Description |
 | :--- | :---: | :--- |
-| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to spend/receive assets |
-| matcher       | PublicKeyAccount   | Public key of matcher to whom user authorise to match his order |
+| sender        | PublicKeyAccount   | Public key of order creator related to the address from which to send/receive assets |
+| matcher       | PublicKeyAccount   | Public key of matcher to whom user authorize to match his order |
 | spendAssetId  | Option[Array[Byte]]| Asset Id that creator wants to spend after exchange. Empty spendAssetId means **WAVES** |
 | receiveAssetId| Option[Array[Byte]]| Asset Id that creator wants to receive after exchange. Empty receiveAssetId means **WAVES** |
 | price         | Long               | Price for `Asset2` in `Asset1` * 10^8 |
 | amount        | Long               | Amount in `Asset1` |
-| maxTimestamp  | Long               | Max time of open order to live before execution. Currently max is 1 month |
+| maxTimestamp  | Long               | Max time of open order to live before execution. Currently, max is 1 month |
 | matcherFee    | Long               | Fee which goes to Matcher for order matching (execution)
 | signature     | Array[Byte]        | Signature of all order data created by private key of sender
 
 `spendAssetId` and `receiveAssetId` form `AssetPair = (Asset1, Asset2)` by the following rule:
-* first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (**WAVES**) is always first in the pair. Thus:
+* the first asset in the pair is an asset with minimal bytes compared byte by byte starting from the first. Empty asset (**WAVES**) is always first in the pair. Thus:
 ```scala
 AssetPair(spendAssetId, receiveAssetId) == AssetPair(receiveAssetId, spendAssetId) = (Asset1, Asset2) 
 ```
-For each `AssetPair` there is exactly  one `OrderBook`. `AsetPair` exists independently of which asset is 'spend' and which is 'received'. Thus for two different assets one `AssetPair` is created and corresponding Order Book is used for trading that `AssetPair`.
+For each `AssetPair`, there is exactly one `OrderBook`. `AsetPair` exists independently of which asset is 'spend' and which is 'received'. Thus for two different assets one `AssetPair` is created and corresponding Order Book is used for trading that `AssetPair`.
 
 After `AssetPair` is determined, `Order` can be considered of 'BUY' or 'SELL' type  with the following rule:
 ```scala
@@ -47,7 +47,7 @@ When a new `Order` is submitted to the Matcher all its fields are validated:
 
 \* `MaxAmount = 10^16`
 
-Additionally the `Order` is validated based on internal **Matcher** state:
+Additionally, the `Order` is validated based on internal **Matcher** state:
 
 1. `Order` with such `id` should not exist already
 1. Sum of all open `Order` amounts for a particular `spendAssetId` should be <= confirmed balance of that `spendAssetId` on sender's account.
@@ -55,7 +55,7 @@ Additionally the `Order` is validated based on internal **Matcher** state:
 ## Matching algorithm
 
 ### Price calculation
-A new submitted `Order` is matched against some `Order` in `OrderBook` if there is a such order that its price is **better** or equal to the submitted one.
+A new submitted `Order` is matched against some `Order` in `OrderBook` if there is such order that its price is **better** or equal to the submitted one.
 
 1. For 'BUY' order **better**  means there is a 'SELL' order with price <= submitted
 1. For 'SELL' order **better**  means there is a 'BUY' order with price >= submitted
@@ -64,20 +64,20 @@ Execution price of `ExchangeTransaction` is always determined by the price of an
 
 ### Full execution
 1. If for a submitted order there is no counter-order matched by price (which price *equal or better*)  that order would be put in the corresponding `OrderBook` and remains open until executed or until `maxTimestamp` is reached.
-1. If there is an counter-order that matches with a submitted order then *order execution* is performed. That means the counter-order is removed from `OrderBook` and `ExchangeTransaction` is created and signed by the Matcher's private key and is sent to the Waves network to be included in the blockchain.
+1. If there is a counter-order that matches with a submitted order then *order execution* is performed. That means the counter-order is removed from `OrderBook` and `ExchangeTransaction` is created and signed by the Matcher's private key and is sent to the Waves network to be included in the blockchain.
 1. If there are multiple orders, that are matched with a new order, the earliest on based on acceptance time gets chosen.
 
 ### Partial execution 
-1. If amount of a submitted order is a big enough to execute a few order, Matcher creates several `ExchangeTransaction`. Created transactions have amounts equal to matched counter-order amounts. Matched counter-orders are chosen in order of their acceptance time (FIFO).
+1. If an amount of a submitted order is a big enough to execute a few order, Matcher creates several `ExchangeTransaction`. Created transactions have amounts equal to matched counter-order amounts. Matched counter-orders are chosen in order of their acceptance time (FIFO).
 1. If after the execution of all counter-orders at a particular price there is still remaining amount from the submitted order, the next price level of `OrderBook`, which satisfy the incoming price, is used to execute orders. For all matched counter-orders corresponding `ExchangeTransaction` are created similarly to the previous step. 
-1. If after all matches found on the previous steps there is still remaining amount from the submitted order and there is no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
-1. If the first matched order in `OrderBook` has amount greater than the submitted one, `ExchangeTransaction` will be created with amount equals to the incoming order. Partially executed counter-order will be substituted with remaining amount in `OrderBook`.
+1. If after all matches found on the previous steps there is still remaining amount from the submitted order and there are no other open orders matched by the price, a new `Order` is put on `OrderBook` with remaining amount out of initial `Order`.
+1. If the first matched order in `OrderBook` has an amount greater than the submitted one, `ExchangeTransaction` will be created with amount equals to the incoming order. Partially executed counter-order will be substituted with remaining amount in `OrderBook`.
 
 ### Matcher fee calculation
 1. `ExchangeTransaction` contains two separate fields for Matcher's fee, which goes from *BUY* and *SELL* orders.
 1. If `Order` is fully executed by some transaction, all `matcherFee` from it is included in that transaction. 
 1. If `Order` is partially executed by some transaction, `matcherFee`, proportionally to the executed amount, is included in that transaction, i.e. ```executedAmount * orderMatcherFee / orderAmount```
-1. If partially executed `Order` is fully executed by some transaction, all remaining `matcherFee` (after previous  matches) is included in that transaction. 
+1. If partially executed `Order` is fully executed by some transaction, all remaining `matcherFee` (after previous matches) is included in that transaction. 
 
 ## ExchangeTransaction fields
 
@@ -86,13 +86,13 @@ It contains the following fields:
 
 | Field name | Type | Description |
 | :--- | :---: | :--- |
-| buyOrder | Order   | Initial signed order executed in this transaction that 'BUY' corresponding `AssetPair` |
-| sellOrder | Order   | Initial signed order executed in this transaction that 'SELL' corresponding `AssetPair` |
+| buyOrder | Order   | Initially signed order executed in this transaction that 'BUY' corresponding `AssetPair` |
+| sellOrder | Order   | Initially signed order executed in this transaction that 'SELL' corresponding `AssetPair` |
 | price | Long | Execution price of orders see [algorithm](#price-calculation). Price is determined for `Asset2` in `Asset1` * 10^8  |
 | amount | Long | Executed amount in `Asset1` that is matched from both orders |
 | buyMatcherFee | Long | Amount fee for matching from `buyOrder`. Transferred to Matcher's account balance.
 | sellMatcherFee | Long | Amount fee for matching from `sellOrder`. Transferred to Matcher's account balance.
-| fee | Long | Fee for transaction to be included in block by miner. It is paid from the Matcher's account
+| fee | Long | Fee for the transaction to be included in a block by a miner. It is paid from the Matcher's account
 | timestamp | Long| Transaction creation timestamp |
 | signature | Array[Byte] | Signature of all transaction data created by Matcher's private key
 
@@ -153,7 +153,7 @@ Get Order Book for a given Asset Pair.
 ```
 "pair" - Asset Pair
 "timestamp" - UNIX timestamp
-"bids" - lists of open BUY orders level, each level is represented as a list of price and and sum of all order amounts at the particular level
+"bids" - lists of open BUY orders level, each level is represented as a list of price and sum of all order amounts at the particular level
 "asks" - lists of open SELL orders level
 ```
 
@@ -163,7 +163,7 @@ GET /matcher/orders/status/{id}
 ```
 
 Get Order status for a given Asset Pair. Status is returned for orders submitted not earlier than 30 days ago. 
-For earlier orders NOT_FOUND will be returned.
+For earlier orders, NOT_FOUND will be returned.
 
 **Request params:**
 
@@ -179,9 +179,9 @@ Possible statuses:
 | :--- | :--- |
 | Accepted | Order is accepted but is not filled yet
 | NotFound | Order with the given id and asset pair is not found for the last 30 days|
-| PartiallyFilled | Order is partially filled. Already filled amount is provide in `filledAmount` field |
+| PartiallyFilled | Order is partially filled. Already filled amount is provided in `filledAmount` field |
 | Filled | Order is fully filed |
-| Cancelled | Order was canceled. Already filled amount is provide in `filledAmount` field |
+| Cancelled | Order was canceled. Already filled amount is provided in `filledAmount` field |
 
 
 **Response JSON example:**
@@ -196,7 +196,7 @@ Possible statuses:
 
 ## Cancel Order
 Orders, which are not fully filled, can be canceled by sending CancelOrder command.
-After order is canceled it's removed from matcher's orderbook.
+After an order is canceled it's removed from matcher's order book.
 
 ```http
 POST /matcher/orders/cancel
