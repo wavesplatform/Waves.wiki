@@ -75,8 +75,13 @@ in mainnet network (chainId 'W') will be created this address
 
 `Curve25519` is used for all the signatures in the project.
 
-The process is as follows: create the  special bytes for signing (for transaction or block, you can find it [here](https://github.com/wavesplatform/Waves/wiki/Data-Structures)), then create a signature using these bytes and the private key bytes.
+The process is as follows: create the special bytes for signing (for transaction or block, you can find it [here](https://github.com/wavesplatform/Waves/wiki/Data-Structures)), then create a signature using these bytes and the private key bytes.
 
 For the validation of signature is enough signature bytes, signed object bytes and the public key.
 
 Do not forget that there are many valid (not unique!) signatures for a one array of bytes (block or transaction). Also you should not assume that the id of block or transaction is unique. The collision can occur one day! They have already taken place for some weak keys.
+
+# Calculating Transaction Id
+
+Transaction Id is not stored in the transaction bytes and for most of transactions (except Payment) it can be easily calculated from the special bytes for signing using
+`blake2b256(bytes_for_signing)`. For Payment transaction Id is just the signature of this transaction.
