@@ -20,7 +20,7 @@ Contents
   * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
   * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
 * [Transactions](#transactions)
-  * [Transaction Info](#get-transactionsinfosignature)
+  * [Transaction Info](#get-transactionsinfoid)
   * [Account transactions](#get-transactionsaddressaddresslimitlimit)
   * [Unconfirmed transactions](#get-transactionsunconfirmed)
 * [Peers](#peers)
@@ -544,7 +544,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 ```
 
 ##Transactions
-### GET /transactions/info/{signature}
+### GET /transactions/info/{id}
 Return transaction data by transaction ID (signature or hash).
 
 **Request params:**
