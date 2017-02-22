@@ -13,6 +13,4 @@
 
 [Wire Protocol](Wire-Protocol)
 
-[Settings](Settings)
-
 [Hard way to deploy Waves node as daemon on Ubuntu 14.04](Hard-way-to-deploy-Waves-node-as-daemon-on-Ubuntu-14.04)
