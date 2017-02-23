@@ -326,7 +326,7 @@ Array of JSON Objects:
 "assetId" [optional] - Asset ID to transfer or omit that param when transfer WAVES, Base58-encoded
 "senderPublicKey" - Sender account's public key, Base58-encoded
 "recipient" - Recipient account's address, Base58-encoded
-"feeAmount" - Transaction fee for Asset transfer, min = 100000 (WAVElets)
+"fee" - Transaction fee for Asset transfer, min = 100000 (WAVElets)
 "feeAssetId" [optional] - Asset ID of transaction fee. WAVES by default, if empty or absent
 "amount" - amount of asset'lets (or wavelets) to transfer
 "attachment" - Arbitrary additional data included in transaction, max length is 140 bytes, Base58-encoded
