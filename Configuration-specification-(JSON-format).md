@@ -1,6 +1,6 @@
 **_INFO_**
 
-This document describes deprecated configuration file format (JSON-based). It could be applied to versions of Waves Node before version 0.6.0. For description of new (HOCON-based) configuration file, please, see [Waves Node configuration file].
+This document describes deprecated configuration file format (JSON-based). It could be applied to versions of Waves Node before version 0.6.0. For description of new (HOCON-based) configuration file, please, see [[Waves Node configuration file]].
 
 ***
 
