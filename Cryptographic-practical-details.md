@@ -115,10 +115,10 @@ Bytes:
 | 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 | 4 | 15 |
 | 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N | [1,2,3,4] | 2VfUX |
 
-Total bytes for sign: `6heNtT9h4Nqc4T28nKKTitwnZYXEX58Ef7EURnuLjrY83u47iRz6wbdUMiaUzsEz96GPXPqVk5rmmz7xeyy7B8vAjgPcY6WjgDe3Rj8rDSwKJLVZQpoZekaAsGmNRmQxz9uAjgo1kvSTpBF8u9DskCEnW7MnqpavAZRmwGLR9PApS7vHoRtejbrhUuR3eZZzNbZSkSinp3jYrxA1kK2Y4LgyyxDojTst1jrAGkr7BR8v9ocHFgeDdUPPTvpYtPRAntbVLHqvP1aqmvmAhWmNd7hstofR2Y7QVKLWuSdsSkYj`
+Total bytes for sign: `7cMFZnnvhnZTJASPVv3Zh3ema4LaWSU4J38LFor4n1Z7pa94ia7uRNyei9Dg7vMjhCVGE5PUWYYHTjZc8d24yLJQUb7mfF5RVQzzWe3YbXTaHrBBaFuDnKiCP6aeQHykk7Sceju2QyzYMahvRRbt2itRDofq1MHhFGTRSsSNduHWQgnSGLrHoJ34bnXAmLUnUsHExKY6PqYt2WxAJFqLrKNp2cS8SbqmvtsgE34BB8M1sYwdkpRXyYLiQDG3Mbrn5T1byUzVdgPCWbyEzfVGcJ4wYTKRJvQnjoXevQ5MwYUT`
 
 Signature bytes:
-`giytgMWzRRro3toxT3BbdW2amQyyBukRqjKUFAZuaa4c5sfvLUhyBSbFuyxreoMsDs8W3QPiHH5QpVEyzeKRmr3`
+`54LKcXM33LPZYrX8QkW79vGqhLPbWTJSULdqkEj48WkCzYreB1YrVB6SJYCo4NX4cMbBUy1F41NGFyBLQVHyTgzC`
 
 # Calculating Transaction Id
 
