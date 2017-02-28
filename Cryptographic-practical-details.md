@@ -95,7 +95,7 @@ Transaction data:
 | Amount | 1 |
 | Fee | 1 |
 | Fee asset id | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
-| Timestamp | 1488283077 |
+| Timestamp | 1479287120875 |
 | Attachment (as byte array) | [1, 2, 3, 4] |
 
 Bytes:
