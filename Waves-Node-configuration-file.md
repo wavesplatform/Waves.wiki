@@ -10,7 +10,7 @@ The new configuration system of Waves Node uses HOCON format. HOCON stands for H
 
 ## Complete Waves Node configuration file
 
-Below you can find a complete Waves Node configuration file. 
+Below you can find a complete Waves Node configuration file. This is the default configuration shipped with the application. It is possible to overwrite any parameters by providing an additional configuration file. You can give an additional configuration file by providing the path to it as the first command line parameter during the start of Waves Node application.
 
     # Waves Node settings section.
     waves {
@@ -291,5 +291,75 @@ Below you can find a complete Waves Node configuration file.
       }
     }
 
-## 
+## Waves configuration section
 
+Root configuration section `waves` holds essential application parameters and other configuration subsections.
+
+Using parameter `directory` it is possible to set a path to the base application directory. Starting from version 0.6.0 it is possible to use environment variables to set configuration parameters. For example, by default, the base directory constructed relative to the `HOME` environment variable. Please, do not enclose environment variables references in quotes, in this case, they will be handled as strings and won't be resolved. 
+
+***
+
+Note for Windows users. 
+
+Often on Windows, the HOME environment variable is not set. Please, replace `${HOME}` with `${HOMEPATH}` or `${APPDATA}` in your additional configuration file.
+Also, you should remember that Windows' environment variables names are case sensitive. 
+
+***
+
+Use `logging-level` parameter to set the level of log messages produced by the application. By default application will log messages starting from INFO level.
+
+### Network settings
+
+In `network` section P2P network related settings could be set. 
+
+Use `file` parameter to set the location of peers database. In this database node stores lists of known and blacklisted peers. By default, the path is resolved with regard to base `directory` from `waves` section. 
+
+Using parameter `bind-address` you can set the IP address of local network interface on which Waves Node will accept incoming connections. By default, node binds to "0.0.0.0" that means that it will listen on all available network adapters. 
+
+Use `port` parameter to set the network port number to which other Waves nodes will connect. Check that the port is reachable from outside otherwise, your node will connect to P2P network only using outgoing connections. If this the port is taken by other application, your node won't start. 
+
+Parameter `node-name` could be used to set the name of your node visible to other participants of the P2P network. The name transmitted during initial handshake. In the default configuration, this parameter is commented out, which leads to random name generation. 
+
+Using `declared-address` parameter you can set the external IP address and port number of the node. It's necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the P2P network, but other nodes will not be storing it locally to reconnect later. Other nodes are connected to your node using these data. The format of this parameter is "[ip-address]:[port]".
+
+Parameter `nonce` is sent during a handshake. By default, it's not set and nonce will be generated randomly. This value is used to distinguish nodes connected from one IP address. 
+
+The `known-peers` parameter stores the list of bootstrap nodes to which your node will establish outgoing connections while initializing. 
+
+By using `local-only` option you can restrict communication of your node to local machine only. This parameter is useful for testing.
+
+The `peers-data-residence-time` parameter could be used to set the period of time during which the node stores information about external peer since last communication session with it.
+
+***
+
+Note about time parameter values.
+
+All time span parameters are set in milliseconds. But duration units can be used to shorten the value. Supported units are:
+* s, second, seconds
+* m, minute, minutes
+* h, hour, hours
+* d, day, days
+
+For usage examples see the default configuration file above. 
+
+***
+
+Parameter `black-list-residence-time` could be used to set the period of time for which information about external peer stays in the blacklist. 
+
+Use `max-connections` parameter to set the maximum number of simultaneous connections handled by the node.
+
+Parameter `connection-timeout` could be used to change the network communication timeout. 
+
+Parameter `outbound-buffer-size` is used to set the network buffer size. Better leave the default value, incorrect buffer size could lead to node malfunction.
+
+Parameter `min-ephemeral-port-number` could be used to distinguish incoming connections. For additional information please refer the [Ephemeral port](https://en.wikipedia.org/wiki/Ephemeral_port) article.
+
+Parameter `max-unverified-peers` could be used to change the maximum size of the buffer to store information about peers during handshake process.
+
+Use `peers-broadcast-interval` parameter to set the period of time between broadcasts of known peers list to other nodes. 
+
+Using `black-list-threshold` parameter it could be set the number of incorrect packets received from a peer before sending it to the blacklist.
+
+Parameter `unrequested-packets-threshold` could be used to set the number of unrequested packets received from a peer before blacklisting it.
+
+In `upnp` section you can set the UPnP settings. Actually, those settings are useful only if you ran your Waves node on the home network where the node could ask your router to establish a tunnel. By default, this functionality is disabled.
