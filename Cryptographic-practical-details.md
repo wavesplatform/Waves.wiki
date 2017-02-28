@@ -81,6 +81,40 @@ For the validation of signature is enough signature bytes, signed object bytes a
 
 Do not forget that there are many valid (not unique!) signatures for a one array of bytes (block or transaction). Also you should not assume that the id of block or transaction is unique. The collision can occur one day! They have already taken place for some weak keys.
 
+## Example
+
+Transaction data:
+Asset id: `BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG`
+Sender address: `3N9Q2sdkkhAnbR4XCveuRaSMLiVtvebZ3wp` (not used, just for information)
+Recipient address: `3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8`
+Private key: `7VLYNhmuvAo5Us4mNGxWpzhMSdSSdEbEPFUDKSnA6eBv` (used for signing, not in tx data)
+Public key: `EENPV1mRhUD9gSKbcWt84cqnfSGQP5LkCu5gMBfAanYH`
+Amount: 1
+Fee: 1
+Fee asset id: `BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG`
+Timestamp: 1488283077
+Attachment (as byte array): `[1, 2, 3, 4]`
+
+| # | Field name | Type | Position | Length | Value | Base58 Value
+| ---: | :--- | :---: | ---: | ---: | ---: | ---: |
+| 1 | Transaction type (0x04) | Byte | 0 | 1 | 4| 5 |
+| 2 | Sender's public key | Bytes | 1 | 32 | ... | EENPV1mRhUD9gSKbcWt84cqnfSGQP5LkCu5gMBfAanYH |
+| 3 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 33 | 1 | 1 | 2 |
+| 4 | Amount's asset ID (*if used) | Bytes | 34 | 0 (32\*) | ... | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
+| 5 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 34 (66\*) | 1 | 1 | 2 |
+| 6 | Fee's asset ID (**if used) | Bytes | 35 (67\*) | 0 (32**) | ... | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
+| 7 | Timestamp | Long | 35 (67\*) (99**) | 8 | 1488283077 | 11113GWqi4 |
+| 8 | Amount | Long | 43 (75\*) (107**) | 8 | 1 | 11111112 |
+| 9 | Fee | Long | 51 (83\*) (115**) | 8 | 1 | 11111112 |
+| 10 | Recipient's address | Bytes | 59 (91\*) (123**) | 26 | ... | 3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8 |
+| 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 | 4 | 15 |
+| 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N | [1,2,3,4] | 2VfUX |
+
+Total bytes for sign: `7sWRW2s6BjcprNFzK1EGdCzoxuBdC4Gz5RenE6DUKisWnYCXzScakE95heZ6SLgSa263A6HqPhLpD9ELg6835Y8mqLQCMfktuffCpq32WsUF7tWapEba9kXE6a3S3gykwPo4munZsWcrCCU4kuxudfVxnmcg5uQXe7kQnoxyW73u7DGxz7yVXsQpFSR1RuC5m9UELPHe8oJipiD8EWuecyhB6zNWxvqFYtDFDMmRdsHpNKivuu2EjZRh9dDAEKuhUQqVgdSH4H5Dbe5v2oVaBEjWARhw2RGQhgEmNZcGf5Py`
+
+Signature bytes:
+`62bJ4XCo5NHZuuYwGMBC1F8dPgorSUhBT4K6ppx5eczAy645YhpxmJeiLS3MQrW4wpeftKx3VZrEajGuBNnuM1u8`
+
 # Calculating Transaction Id
 
 Transaction Id is not stored in the transaction bytes and for most of transactions (except Payment) it can be easily calculated from the special bytes for signing using
