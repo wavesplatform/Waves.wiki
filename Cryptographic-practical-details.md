@@ -84,16 +84,21 @@ Do not forget that there are many valid (not unique!) signatures for a one array
 ## Example
 
 Transaction data:
-Asset id: `BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG`
-Sender address: `3N9Q2sdkkhAnbR4XCveuRaSMLiVtvebZ3wp` (not used, just for information)
-Recipient address: `3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8`
-Private key: `7VLYNhmuvAo5Us4mNGxWpzhMSdSSdEbEPFUDKSnA6eBv` (used for signing, not in tx data)
-Public key: `EENPV1mRhUD9gSKbcWt84cqnfSGQP5LkCu5gMBfAanYH`
-Amount: 1
-Fee: 1
-Fee asset id: `BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG`
-Timestamp: 1488283077
-Attachment (as byte array): `[1, 2, 3, 4]`
+
+| Field | Value |
+| :--- | ---:
+| Sender address (not used, just for information) | 3N9Q2sdkkhAnbR4XCveuRaSMLiVtvebZ3wp |
+| Private key (used for signing, not in tx data) | 7VLYNhmuvAo5Us4mNGxWpzhMSdSSdEbEPFUDKSnA6eBv |
+| Public key | EENPV1mRhUD9gSKbcWt84cqnfSGQP5LkCu5gMBfAanYH |
+| Recipient address | 3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8 |
+| Asset id | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
+| Amount | 1 |
+| Fee | 1 |
+| Fee asset id | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
+| Timestamp | 1488283077 |
+| Attachment (as byte array) | [1, 2, 3, 4] |
+
+Bytes:
 
 | # | Field name | Type | Position | Length | Value | Base58 Value
 | ---: | :--- | :---: | ---: | ---: | ---: | ---: |
@@ -103,17 +108,17 @@ Attachment (as byte array): `[1, 2, 3, 4]`
 | 4 | Amount's asset ID (*if used) | Bytes | 34 | 0 (32\*) | ... | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
 | 5 | Fee's asset flag (0-Waves, 1-Asset) | Byte | 34 (66\*) | 1 | 1 | 2 |
 | 6 | Fee's asset ID (**if used) | Bytes | 35 (67\*) | 0 (32**) | ... | BG39cCNUFWPQYeyLnu7tjKHaiUGRxYwJjvntt9gdDPxG |
-| 7 | Timestamp | Long | 35 (67\*) (99**) | 8 | 1488283077 | 11113GWqi4 |
+| 7 | Timestamp | Long | 35 (67\*) (99**) | 8 | 1479287120875 | 11frnYASv |
 | 8 | Amount | Long | 43 (75\*) (107**) | 8 | 1 | 11111112 |
 | 9 | Fee | Long | 51 (83\*) (115**) | 8 | 1 | 11111112 |
 | 10 | Recipient's address | Bytes | 59 (91\*) (123**) | 26 | ... | 3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8 |
 | 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 | 4 | 15 |
 | 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N | [1,2,3,4] | 2VfUX |
 
-Total bytes for sign: `7sWRW2s6BjcprNFzK1EGdCzoxuBdC4Gz5RenE6DUKisWnYCXzScakE95heZ6SLgSa263A6HqPhLpD9ELg6835Y8mqLQCMfktuffCpq32WsUF7tWapEba9kXE6a3S3gykwPo4munZsWcrCCU4kuxudfVxnmcg5uQXe7kQnoxyW73u7DGxz7yVXsQpFSR1RuC5m9UELPHe8oJipiD8EWuecyhB6zNWxvqFYtDFDMmRdsHpNKivuu2EjZRh9dDAEKuhUQqVgdSH4H5Dbe5v2oVaBEjWARhw2RGQhgEmNZcGf5Py`
+Total bytes for sign: `6heNtT9h4Nqc4T28nKKTitwnZYXEX58Ef7EURnuLjrY83u47iRz6wbdUMiaUzsEz96GPXPqVk5rmmz7xeyy7B8vAjgPcY6WjgDe3Rj8rDSwKJLVZQpoZekaAsGmNRmQxz9uAjgo1kvSTpBF8u9DskCEnW7MnqpavAZRmwGLR9PApS7vHoRtejbrhUuR3eZZzNbZSkSinp3jYrxA1kK2Y4LgyyxDojTst1jrAGkr7BR8v9ocHFgeDdUPPTvpYtPRAntbVLHqvP1aqmvmAhWmNd7hstofR2Y7QVKLWuSdsSkYj`
 
 Signature bytes:
-`62bJ4XCo5NHZuuYwGMBC1F8dPgorSUhBT4K6ppx5eczAy645YhpxmJeiLS3MQrW4wpeftKx3VZrEajGuBNnuM1u8`
+`giytgMWzRRro3toxT3BbdW2amQyyBukRqjKUFAZuaa4c5sfvLUhyBSbFuyxreoMsDs8W3QPiHH5QpVEyzeKRmr3`
 
 # Calculating Transaction Id
 
