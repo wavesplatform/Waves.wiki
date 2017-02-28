@@ -100,7 +100,7 @@ Transaction data:
 
 Bytes:
 
-| # | Field name | Type | Position | Length | Value | Base58 Value
+| # | Field name | Type | Position | Length | Value | Base58 bytes value
 | ---: | :--- | :---: | ---: | ---: | ---: | ---: |
 | 1 | Transaction type (0x04) | Byte | 0 | 1 | 4| 5 |
 | 2 | Sender's public key | Bytes | 1 | 32 | ... | EENPV1mRhUD9gSKbcWt84cqnfSGQP5LkCu5gMBfAanYH |
