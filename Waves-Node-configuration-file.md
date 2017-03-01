@@ -450,3 +450,20 @@ Use `snapshots-interval` parameter to change the period of time between snapshot
 
 Using `max-open-orders` parameter you can limit the number of unmatched orders stored in the matcher.
 
+### Miner settings
+
+In section `miner` it is possible to configure parameters of the new blocks generator.
+
+Use `enable` parameter to enable or disable block generation on the node. By default, it's enabled, but if you disable it your node won't try to generate new blocks (won't mine). 
+
+Parameter `offline` could be used to enable mining on the disconnected node. Generally, it's a bad idea to enable it, but it could be useful on custom blockchains with a limited number of nodes.
+
+Use `quorum` parameter to set the minimum required number of connected peers to enable and start mining of new blocks. It defaults to 1, so your node will start mining as soon as it connects to the first peer in the P2P network.
+
+Parameter `generation-delay` could be used to set the delay between attempts to mine a new block. Setting this delay small won't give you faster block generation, but increase the CPU consumption in unsuccessful attempts to mine a block.
+
+Using `interval-after-last-block-then-generation-is-allowed` parameter you tune your node's blocks download and generation behaviour. 
+By default, it set to 1 day, which means that your node won't start block generation until it has the last block in the local blockchain not older than 1 day. So, using this parameter you order you node to actualize the blockchain before starting to generate new blocks. Actually, it works only after long node shutdowns. 
+
+Parameter `tf-like-scheduling` should be set to "yes" because it's the only correct way of mining. 
+
