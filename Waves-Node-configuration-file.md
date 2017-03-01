@@ -496,3 +496,29 @@ API key is transmitted in the HTTP header as unprotected plain text! An attacker
 ***
 
 Parameter `cors` could be used to enable or disable CORS support in REST API. CORS allows to safely resolve queries to other domains outside the one running the node. It's necessary for Swagger and Lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
+
+### Synchronization settings
+
+In `synchronisation` section it is possible to tune different aspects of node synchronisation process.
+
+Use `max-rollback` parameter to change the length of blockchain that can be discarded in case of fork detection. In your node find yourself on a fork with a lower score, it will try to switch to other fork, to do so the node will rollback few blocks. If detected fork is longer than the given number, node prefers not to switch to another fork even if it score is bigger.
+
+Parameter `max-chain-length` is used to set the size of the buffer that stores blocks of detected fork. This size should be bigger than maximum fork length.
+
+If parameter `load-entire-chain` is set, the node will try to download entire requested chain of blocks. 
+
+If you want your node to download blocks only from peer it requested, set parameter `pin-to-initial-peer`. In this case, the node will discard blocks incoming from other peers if it already requested them from one. 
+
+Parameter `synchronization-timeout` could be used to set the timeout on block download operation.
+
+Use `retries-before-blacklisting` parameter to set the number of attempts to download blocks from peer before sending this peer to blacklist if it fails. 
+
+Parmeter `operation-retires` could be used to set the number of attempts to perform on other synchronization operations.
+
+Use parameter `score-broadcast-interval` to set the interval between score broadcasts to the P2P network.
+
+Use parameter `score-ttl` to set the time-to-live interval of broadcasted score packets. 
+
+### UTX pool settings
+
+In this section, you can change the size of unconfirmed transactions pool (`size` parameter) and time interval between broadcasts of a random unconfirmed transaction from the pool to the P2P network (`broadcast-interval` parameter).
