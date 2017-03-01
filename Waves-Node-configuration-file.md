@@ -467,3 +467,32 @@ By default, it set to 1 day, which means that your node won't start block genera
 
 Parameter `tf-like-scheduling` should be set to "yes" because it's the only correct way of mining. 
 
+### REST API settings
+
+In section `rest-api` you can set the node's REST API parameters.
+
+Use `enable` parameter to activate or deactivate REST API. 
+
+Parameter `bind-address` could be used to select network interface on which REST API will accept incoming connections. 
+
+Parameter `port` could be used to change the port number on which REST API will await connections.
+
+***
+
+Attention!
+
+For better security, do not change `bind-address` from "127.0.0.1" if you do not know what you're doing! For external access, you should use instead [Nginx's proxy_pass module](http://nginx.org/ru/docs/http/ngx_http_proxy_module.html) or [SSH port-forwarding](http://blog.trackets.com/2014/05/17/ssh-tunnel-local-and-remote-port-forwarding-explained-with-examples.html).
+
+***
+
+Use `api-key-hash` parameter to set the hash of your API key. The API key is used to protect calls of critical API methods. Remember, that in this parameter you should provide the hash of API key, but during REST calls you should provide API key itself.
+
+***
+
+Attention!
+
+API key is transmitted in the HTTP header as unprotected plain text! An attacker could intercept it in network transit and use it to transfer your money to any address! So you have to protect the transmission using HTTPS or use SSH port forwarding.
+
+***
+
+Parameter `cors` could be used to enable or disable CORS support in REST API. CORS allows to safely resolve queries to other domains outside the one running the node. It's necessary for Swagger and Lite client. You can read about it [here](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing).
