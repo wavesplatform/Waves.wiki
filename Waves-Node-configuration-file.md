@@ -385,3 +385,25 @@ It's recommended to remove the seed from the configuration file immediately afte
 
 ### Blockchain settings
 
+Here you can select the blockchain type or create your own blockchain.
+
+Use `file` parameter to set the location of blockchain data. 
+
+Using `type` parameter you can select the blockchain type. Three choices are available: TESTNET, MAINNET and CUSTOM. 
+For TESTNET or MAINNET types, parameters of blockchain are built in the application so you don't have to configure them. But if you select CUSTOM blockchain type you have to provide the `custom` configuration section (which is commented out in the example). 
+
+#### Configuring custom blockchain
+
+Use parameter `address-scheme-character` in section `custom` to set the address feature character. This character used while building an address and also passed over a network during a handshake. The latter allow nodes not connect to the nodes with other blockchains.
+
+`functionality` section allow you to set the timestamps of activation of different blockchain validations. It's better to set all functionality settings to 0 to have a blockchain with all validations active.
+
+In `genesis` section it is possible to describe the first (genesis) block of your custom blockchain. 
+
+Use `timestamp` parameter to set the date of creation of genesis block itself and all transactions in it.
+
+Using `signature` parameter you can set the signature of genesis block. 
+
+In `initial-balance` parameter it's possible to set the total amount of coins. This value should be given in the smallest units of cryptocurrency.
+
+In `transactions` parameter you should provide the list of first transactions. Each transaction is described by recipient's address (as BASE58 string) and amount. You have to distribute all initial balance to one or more addresses in genesis block. If you failed to do so, the genesis block will be considered as incorrect and the application won't start.
