@@ -427,3 +427,26 @@ For example it is possible to add new fee setting in your additional configurati
     }
 
 Fee should be given in minimum asset units. For the setting fee in WAVES, you have to use reserved word WAVES. 
+
+### Matcher settings
+
+Configuration section `matcher` could be used to configure DEX matcher. 
+
+Use `enable` parameter to enable DEX matcher. By default, it's disabled.
+
+In `account` parameter you could provide the address of the matcher. This address is used to receive orders and pay or collect fees.
+
+Using `bind-address` it's possible to set the IP address of local network interface to bind matcher's REST API. 
+
+`port` parameter is used to set the port number on which the matcher's REST API will accept incoming connections. 
+
+Using `min-order-fee` parameter it's possible to set the minimum required fee to process orders. For now, matcher accepts fee only in WAVES. The fee should be given in minimal units (WAVELETS).
+
+Use `order-match-tx-fee` parameter to set the transaction fee of order match transactions created by the matcher. 
+
+In `journal-directory` and `snapshots-directory` parameters, you can set the location of matcher's data. 
+
+Use `snapshots-interval` parameter to change the period of time between snapshots of matcher's state. 
+
+Using `max-open-orders` parameter you can limit the number of unmatched orders stored in the matcher.
+
