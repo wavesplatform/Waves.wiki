@@ -407,3 +407,8 @@ Using `signature` parameter you can set the signature of genesis block.
 In `initial-balance` parameter it's possible to set the total amount of coins. This value should be given in the smallest units of cryptocurrency.
 
 In `transactions` parameter you should provide the list of first transactions. Each transaction is described by recipient's address (as BASE58 string) and amount. You have to distribute all initial balance to one or more addresses in genesis block. If you failed to do so, the genesis block will be considered as incorrect and the application won't start.
+
+### Checkpoints settings
+
+In this section, you can configure the public key for checkpoints verification sent over the P2P network. Provide the BASE58 representation of public key using `public-key` parameter. 
+
