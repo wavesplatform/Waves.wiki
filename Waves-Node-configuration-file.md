@@ -410,5 +410,20 @@ In `transactions` parameter you should provide the list of first transactions. E
 
 ### Checkpoints settings
 
-In this section, you can configure the public key for checkpoints verification sent over the P2P network. Provide the BASE58 representation of public key using `public-key` parameter. 
+In this section, you can configure the public key for checkpoints verification sent over the P2P network. Provide the BASE58 representation of public key using `public-key` parameter. It's useful to change this parameter only in CUSTOM blockchains.
 
+### Fees settings
+
+In `fees` section you can configure the forging (mining) fees for your node. Every incoming unverified transaction is checked against the fees settings. And if the fee in the transaction is less than the fee in settings this transaction won't be processed by the node. So, using this setting you can reject unwanted transactions or try to maximise your forging income. 
+
+It's possible to pay a fee for transactions processing not only in WAVES but also in different assets. But if you want to pay a fee in an asset you have to convince node owners to receive the fee in this asset. In turn, the node owner can configure node to accept fee in the asset. 
+
+Fees configuration is the list of transaction types. Inside every transaction type section, it is possible to give the list of pairs setting the relation between asset ID and minimum required fee to process this transaction in case of fee in given asset.
+
+For example it is possible to add new fee setting in your additional configuration file:
+
+    waves.fees.transfer {
+      "6MPKrD5B7GrfbciHECg1MwdvRUhRETApgNZspreBJ8JL" = 100
+    }
+
+Fee should be given in minimum asset units. For the setting fee in WAVES, you have to use reserved word WAVES. 
