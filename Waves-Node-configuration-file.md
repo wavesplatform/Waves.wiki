@@ -362,4 +362,4 @@ Using `black-list-threshold` parameter it could be set the number of incorrect p
 
 Parameter `unrequested-packets-threshold` could be used to set the number of unrequested packets received from a peer before blacklisting it.
 
-In `upnp` section you can set the UPnP settings. Actually, those settings are useful only if you ran your Waves node on the home network where the node could ask your router to establish a tunnel. By default, this functionality is disabled.
+In `upnp` section you can set the UPnP settings. Actually, those settings are useful only if you ran your Waves node on the home network where the node could ask your router to establish a tunnel. By default, this functionality is disabled. Use `enable` parameter of `upnp` to enable this functionality.
