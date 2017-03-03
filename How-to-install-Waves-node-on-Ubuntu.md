@@ -30,7 +30,7 @@ You should use the deb with Upstart if you have an operating system Ubuntu < 15.
 
 Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
 
-Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Configuration-specification) and edit waves config with caution.
+Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Waves-Node-configuration-file) and edit waves config with caution.
 
 Upstart users can the node with `sudo service waves start` (`waves-testnet` for testnet) and enable autoload on start with `sudo service waves enable`.
 
@@ -42,7 +42,7 @@ You should use the deb with Systemd if you have an operating system Ubuntu >= 15
 
 Just download latest waves deb and install it with `sudo dpkg -i waves*.deb`.
 
-Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Configuration-specification) and edit waves config with caution.
+Now it's time to check your waves config! It's embedded into the deb package and unpacked to `/usr/share/waves/settings.json`. Please read [this](https://github.com/wavesplatform/Waves/wiki/Waves-Node-configuration-file) and edit waves config with caution.
 
 Systemd users can the node with `sudo systemctl start waves.service` (`waves-testnet` for testnet) and enable autoload on start with `sudo systemctl enable waves.service`.
 
@@ -54,7 +54,7 @@ Download latest version of waves.jar and required configuration file (for mainne
 
 Check out the configuration json file, **it is very important**! On this depends **the safety of your wallet and money**.
 
-Just open it via your favorite text editor, pour a cup of tea and read [the documentation of the configuration file](https://github.com/wavesplatform/Waves/wiki/Configuration-specification).
+Just open it via your favorite text editor, pour a cup of tea and read [the documentation of the configuration file](https://github.com/wavesplatform/Waves/wiki/Waves-Node-configuration-file).
 
 Then start console, navigate to the folder with the jar file with the command `cd /opt/waves` and start waves node with command `java -jar waves.jar waves-config.json`.
 
