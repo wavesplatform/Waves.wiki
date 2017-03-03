@@ -2,15 +2,15 @@
 
 [How to install a node](How-to-install-Waves-node)
 
-[Configuration specification](Configuration-specification)
+[Configuration specification before 0.6.0](Configuration-specification)
+
+[Configuration specification after 0.6.0](Waves-Node-configuration-file)
 
 ## For developers
 
-[Waves Node REST API](Waves Node REST API)
+[Waves Node REST API](Waves-Node-REST-API)
 
-### ** TODO May be outdated, It is necessary to update **
-[Unconfirmed Transactions](Unconfirmed-transactions)
+[Cryptographic practical details](Cryptographic-practical-details)
 
-[Wire Protocol](Wire-Protocol)
+[Data Structures](Data-Structures)
 
-[Hard way to deploy Waves node as daemon on Ubuntu 14.04](Hard-way-to-deploy-Waves-node-as-daemon-on-Ubuntu-14.04)
