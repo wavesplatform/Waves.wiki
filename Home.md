@@ -6,6 +6,8 @@
 
 [Configuration specification after 0.6.0](Waves-Node-configuration-file)
 
+[Legacy configuration transformer](Legacy-configuration-transformer)
+
 ## For developers
 
 [Waves Node REST API](Waves-Node-REST-API)
