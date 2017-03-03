@@ -122,4 +122,5 @@ Create the file `/etc/logrotate.d/waves`:
         postrotate
         invoke-rc.d rsyslog rotate > /dev/null
         endscript
-}```
+}
+```
