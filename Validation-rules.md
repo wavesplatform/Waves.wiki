@@ -1,3 +1,9 @@
+**_INFO_**
+
+The document is current as of November 29, 2016 (node version 0.3.5).
+
+***
+
 # Account validation
 
 Account is valid then it is a valid Base58 string and the length of corresponding array is 26 bytes.
