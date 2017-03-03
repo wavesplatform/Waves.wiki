@@ -16,3 +16,4 @@
 
 [Data Structures](Data-Structures)
 
+[Validation rules](Validation-rules)
