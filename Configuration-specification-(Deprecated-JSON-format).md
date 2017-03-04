@@ -43,6 +43,30 @@ Here is the waves testnet node configuration example.
   "genesisSignature": "4YJxQUyWx6qJYKPePN1CWjzZAbZ3rNPXZ9JteU1G9J4j2zK1Pa5LjvFtMs5ZdM8JRmZKAKqsNmLyuXjBUSCXyS8k",
   "checkpoints": {
     "publicKey": "4PvoqxpWi7kCA9N3UXcEB9CZx4iPPeHX9jSYdAioPhnr"
+  },
+  "feeMap": {    
+    "2": {
+      "Waves": 100000
+    },
+    "3": {
+      "Waves": 100000000
+    },
+    "4": {
+      "Waves": 100000,
+      "4764Pr9DpKQAHAjAVA2uqnrYidLMnM7vpDDLCDWujFTt": 1
+    },
+    "5": {
+      "Waves": 100000
+    },
+    "6": {
+      "Waves": 100000
+    },
+    "7": {
+      "Waves": 100000
+    },
+    "8": {
+      "Waves": 100000
+    }
   }
 }
 ```
@@ -113,4 +137,59 @@ Let's talk about each of the options in more detail.
 ` "checkpoints": {`
 
 `   "publicKey": "..."` - checkpoints public key. It makes no sense to change it.
-` }}`
+
+` },`
+
+`"feeMap": {` - the object with minimal fee by transaction type
+
+`    "2": {` - payment tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    },`
+
+`    "3": {` - issue tx
+
+`      "Waves": 100000000` - 1 WAVES
+
+`    },`
+
+`    "4": {` - transfer tx
+
+`      "Waves": 100000,` - 0.01 WAVES
+
+`      "4764Pr9DpKQAHAjAVA2uqnrYidLMnM7vpDDLCDWujFTt": 1` - 1 asset example, you can add many like this
+
+`    },`
+
+`    "5": {` - reissue tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    },`
+
+`    "6": {` - burn tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    },`
+
+`    "7": {` - exchange tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    },`
+
+`    "8": {` - lease tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    } ,`
+
+`    "9": {` - lease cancel tx
+
+`      "Waves": 100000` - 0.01 WAVES
+
+`    } }`
+
+`}`
