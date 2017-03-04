@@ -66,6 +66,9 @@ Here is the waves testnet node configuration example.
     },
     "8": {
       "Waves": 100000
+    },
+    "9": {
+      "Waves": 100000
     }
   }
 }
