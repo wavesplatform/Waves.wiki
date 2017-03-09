@@ -2,7 +2,7 @@
 
 [How to install a node](How-to-install-Waves-node)
 
-[Configuration specification before 0.6.0](Configuration-specification)
+[Configuration specification before 0.6.0](Configuration-specification-(Deprecated-JSON-format))
 
 [Configuration specification after 0.6.0](Waves-Node-configuration-file)
 
