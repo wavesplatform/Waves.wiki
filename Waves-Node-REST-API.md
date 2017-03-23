@@ -51,6 +51,17 @@ Get list of all accounts addresses in the node's wallet.
 ]
 ```
 
+### GET /addresses/seq/{from}/{to}
+Get list of accounts addresses with indexes at this range in the node's wallet.
+
+**Response:**
+```json
+[
+  "3NBVqYXrapgJP9atQccdBPAgJPwHDKkh6A8",
+  "3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
+]
+```
+
 ### POST /addresses
 Generate a new account address in the wallet. _Requires API_KEY to be provided_
 
