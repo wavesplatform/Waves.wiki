@@ -21,7 +21,7 @@ Below you can find a complete Waves Node configuration file. This is the default
     # Waves Node settings section.
     waves {
       # Node base directory.
-      directory = ${HOME}"/waves"
+      directory = ${user.home}"/waves"
 
       # Application logging level. Could be DEBUG | INFO | WARN | ERROR. The default value is INFO.
       logging-level = INFO
@@ -115,10 +115,10 @@ Below you can find a complete Waves Node configuration file. This is the default
 
         # The 'custom' section should be uncommented and set only in case of CUSTOM blockchain type is selected. It's impossible to overwrite predefined 'testnet' and 'mainnet' configurations.
         #    custom {
-        #      # Address feature character. Used to prevent mixing up addresses from different networks.
+        #      # Address feature character. Used to prevent mixin up addresses from different networks.
         #      address-scheme-character = "C"
         #
-        #      # Timestamps/heights then activate/deactivate different validations on blockchain.
+        #      # Timestamps/heights of activation/deactivation of different funcions.
         #      functionality {
         #        allow-temporary-negative-until = 0
         #        allow-invalid-payment-transactions-by-timestamp = 0
@@ -129,20 +129,28 @@ Below you can find a complete Waves Node configuration file. This is the default
         #        allow-unissued-assets-until = 0
         #        allow-burn-transaction-after = 0
         #        require-payment-unique-id-after = 0
+        #        allow-exchange-transaction-after: 0
+        #        allow-createalias-transaction-after: 0
         #      }
         #
-        #      # Genesis block settings.
+        #      # List of genesis transactions
         #      genesis {
-        #        # Timestamp of the genesis block and transactions in it.
+        #        # Timestamp of genesis block and transactions in it
         #        timestamp = 1460678400000
         #
-        #        # Genesis block signature.
+        #        # Genesis block signature
         #        signature = "BASE58BLOCKSIGNATURE"
         #
-        #        # Initial balance in smallest currency units.
+        #        # Initial balance in smallest units
         #        initial-balance = 100000000000000
         #
-        #        # List of genesis transactions.
+        #        # Initial base target
+        #        initial-base-target =153722867
+        #
+        #        # Average delay between blocks
+        #        average-block-delay = 60s
+        #
+        #        # List of genesis transactions
         #        transactions = [
         #          {recipient = "BASE58ADDRESS1", amount = 50000000000000},
         #          {recipient = "BASE58ADDRESS2", amount = 50000000000000}
@@ -183,6 +191,9 @@ Below you can find a complete Waves Node configuration file. This is the default
         lease-cancel {
           WAVES = 100000
         }
+        create-alias {
+          WAVES = 100000
+        }
       }
 
       # Matcher settings.
@@ -214,6 +225,12 @@ Below you can find a complete Waves Node configuration file. This is the default
 
         # A maximum number of open orders.
         max-open-orders = 1000
+
+        # Base assets used as price assets.
+        price-assets: []
+
+        # Predefined ordering of base assets.
+        predefined-pairs: []
       }
 
       # New block generator settings.
@@ -412,6 +429,10 @@ Using `signature` parameter you can set the signature of genesis block.
 
 In `initial-balance` parameter it's possible to set the total amount of coins. This value should be given in the smallest units of cryptocurrency.
 
+Using `initial-base-target` parameter it's possible adjust the speed of block generation in the very begging of your custom blockchain.
+
+Using `average-block-delay` parameter you can set the speed of block generation in your blockchain. This is a target period of time between blocks. In reality delays between blocks could vary. 
+
 In `transactions` parameter you should provide the list of first transactions. Each transaction is described by recipient's address (as BASE58 string) and amount. You have to distribute all initial balance to one or more addresses in genesis block. If you failed to do so, the genesis block will be considered as incorrect and the application won't start.
 
 ### Checkpoints settings
@@ -455,6 +476,35 @@ In `journal-directory` and `snapshots-directory` parameters, you can set the loc
 Use `snapshots-interval` parameter to change the period of time between snapshots of matcher's state. 
 
 Using `max-open-orders` parameter you can limit the number of unmatched orders stored in the matcher.
+
+Using parameters `price-assets` and `predefined-pairs` it is possible to define rules of assets pairs creation for the matcher. Inside the matcher a trading pair consist of an "amount" asset and a "price" asset. The "amount" asset is used to specify the amount in order. The "price" asset is used to specify the price in order. 
+
+Parameter `price-assets` is the list of assets IDs that will be used as price asset (second one) in a pair with any unknown asset. 
+If both assets in the pair are "price" assets you have to use parameter `predefined-pairs` to define the correct order of assets in the pair.
+
+In case of no definition given, assets will be sorted by their IDs and the first will be selected as "price" asset and the second will be chosen as "amount" asset. 
+
+To specify Waves as a side of a pair use special asset ID "WAVES". 
+
+Below you can find an example of setting assets pairs.
+
+    price-assets = [
+         "WAVES",
+         "Fmg13HEHJHuZYbtJq8Da8wifJENq8uBxDuWoP9pVe2Qe",
+         "HyFJ3rrq5m7FxdkWtQXkZrDat1F7LjVVGfpSkUuEXQHj",
+         "2xnE3EdpqXtFgCP156qt1AbyjpqdZ5jGjWo3CwTawcux",
+         "6pmDivReTLikwYqQtJTv6dTcE59knriaodB3AK8T9cF8"
+       ]    
+    predefined-pairs = [
+         {amountAsset = "WAVES", priceAsset = "Fmg13HEHJHuZYbtJq8Da8wifJENq8uBxDuWoP9pVe2Qe"},
+         {amountAsset = "WAVES", priceAsset = "HyFJ3rrq5m7FxdkWtQXkZrDat1F7LjVVGfpSkUuEXQHj"},
+         {amountAsset = "WAVES", priceAsset = "2xnE3EdpqXtFgCP156qt1AbyjpqdZ5jGjWo3CwTawcux"},
+         {amountAsset = "WAVES", priceAsset = "6pmDivReTLikwYqQtJTv6dTcE59knriaodB3AK8T9cF8"},
+         {amountAsset = "Fmg13HEHJHuZYbtJq8Da8wifJENq8uBxDuWoP9pVe2Qe", priceAsset = "2aSqCbvCTgvCpwkGsk4mea4tCLG4Zgp69aQDhHNvRUZv"},
+         {amountAsset = "Fmg13HEHJHuZYbtJq8Da8wifJENq8uBxDuWoP9pVe2Qe", priceAsset = "8zEZuJcKPQmFuYgVe5ZMpxgiPLu5zBhjA6xgdGomQDaP"},
+         {amountAsset = "Fmg13HEHJHuZYbtJq8Da8wifJENq8uBxDuWoP9pVe2Qe", priceAsset = "D2MNuUyA38pSKoV7F7vpS15Uhw9nw5qfbrGUfCLRNuRo"},
+         {amountAsset = "2xnE3EdpqXtFgCP156qt1AbyjpqdZ5jGjWo3CwTawcux", priceAsset = "HyFJ3rrq5m7FxdkWtQXkZrDat1F7LjVVGfpSkUuEXQHj"}
+       ]
 
 ### Miner settings
 
