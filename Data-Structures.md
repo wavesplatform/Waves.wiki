@@ -181,9 +181,9 @@ The transaction's signature is calculated from the following bytes:
 | 9 | Timestamp | Long | 100 (132\*) (164**) | 8 |
 | 10 | Amount | Long | 108 (140\*) (172**) | 8 |
 | 11 | Fee | Long | 116 (148\*) (180**) | 8 |
-| 12 | Recipient's address | Bytes | 124 (156\*) (188**) | 26 |
-| 13 | Attachment's length (N) | Short | 150 (182\*) (214**) | 2 |
-| 14 | Attachment's bytes | Bytes | 152 (184\*) (216**) | N |
+| 12 | Recipient's `AddressOrAlias` | Bytes |  | 26 |
+| 13 | Attachment's length (N) | Short |  | 2 |
+| 14 | Attachment's bytes | Bytes |  | N |
 
 The transaction's signature is calculated from the following bytes:
 
@@ -198,9 +198,9 @@ The transaction's signature is calculated from the following bytes:
 | 7 | Timestamp | Long | 35 (67\*) (99**) | 8 |
 | 8 | Amount | Long | 43 (75\*) (107**) | 8 |
 | 9 | Fee | Long | 51 (83\*) (115**) | 8 |
-| 10 | Recipient's address | Bytes | 59 (91\*) (123**) | 26 |
-| 11 | Attachment's length (N) | Short | 85 (117\*) (149**) | 2 |
-| 12 | Attachment's bytes | Bytes | 87 (119\*) (151**) | N |
+| 10 | Recipient's AddressOrAlias| Bytes |  | 26 |
+| 11 | Attachment's length (N) | Short |  | 2 |
+| 12 | Attachment's bytes | Bytes |  | N |
 
 #### Burn transaction
 
