@@ -27,6 +27,11 @@ Alias is a UTF-8 string with the following constraints:
 - It contains from 4 to 30 UTF-8 characters
 - It cannot contain '\n' or any leading/trailing whitespaces
 
+### AddressOrAlias
+
+A recipient that can be encoded either as pure address or alias. 
+Both `Address` and `Alias` are `AddressOrAlias`.
+
 ### Block
 
 | # | Field name | Type | Position | Length |
