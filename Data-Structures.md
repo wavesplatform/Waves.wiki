@@ -181,7 +181,7 @@ The transaction's signature is calculated from the following bytes:
 | 9 | Timestamp | Long | 100 (132\*) (164**) | 8 |
 | 10 | Amount | Long | 108 (140\*) (172**) | 8 |
 | 11 | Fee | Long | 116 (148\*) (180**) | 8 |
-| 12 | Recipient's `AddressOrAlias` | Bytes |  | 26 |
+| 12 | Recipient's `AddressOrAlias` | Bytes |  | M |
 | 13 | Attachment's length (N) | Short |  | 2 |
 | 14 | Attachment's bytes | Bytes |  | N |
 
@@ -198,7 +198,7 @@ The transaction's signature is calculated from the following bytes:
 | 7 | Timestamp | Long | 35 (67\*) (99**) | 8 |
 | 8 | Amount | Long | 43 (75\*) (107**) | 8 |
 | 9 | Fee | Long | 51 (83\*) (115**) | 8 |
-| 10 | Recipient's AddressOrAlias| Bytes |  | 26 |
+| 10 | Recipient's AddressOrAlias| Bytes |  | M |
 | 11 | Attachment's length (N) | Short |  | 2 |
 | 12 | Attachment's bytes | Bytes |  | N |
 
