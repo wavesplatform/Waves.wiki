@@ -14,6 +14,19 @@
 Public key hash is first 20 bytes of _SecureHash_ of public key bytes.
 Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
 
+### Alias
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Version (0x02) | Byte | 0 | 1 |
+| 2 | Address scheme (0x54 for Testnet and 0x57 for Mainnet) | Byte | 1 | 1 |
+| 3 | Alias byte length | Int | 2 | 2 |
+| 4 | Alias bytes | Bytes | 4 | N |
+
+Alias is a UTF-8 string with the following constraints:
+- It contains from 4 to 30 UTF-8 characters
+- It cannot contain '\n' or any leading/trailing whitespaces
+
 ### Block
 
 | # | Field name | Type | Position | Length |
