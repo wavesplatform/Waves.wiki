@@ -1,9 +1,3 @@
-**_INFO_**
-
-The document describes HOCON-based configuration file format for Waves Node versions above 0.6.0.
-
-***
-
 ## HOCON format for configuration files
 
 The new configuration system of Waves Node uses HOCON format. HOCON stands for Human-Optimized Config Object Notation. The complete description of HOCON could be found in the [Official HOCON documentation](https://github.com/typesafehub/config/blob/master/HOCON.md). The advantages of HOCON are simple syntax and ability to use comments.
