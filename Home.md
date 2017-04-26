@@ -1,14 +1,10 @@
-## For users
+# For users
 
-[How to install a node](How-to-install-Waves-node)
+[How to install the node](How-to-install-Waves-node)
 
-[Configuration specification before 0.6.0](Configuration-specification-(Deprecated-JSON-format))
+[How to configure the node](Waves-Node-Configuration-File)
 
-[Configuration specification after 0.6.0](Waves-Node-configuration-file)
-
-[Legacy configuration transformer](Legacy-configuration-transformer)
-
-## For developers
+# For developers
 
 [Waves Node REST API](Waves-Node-REST-API)
 
