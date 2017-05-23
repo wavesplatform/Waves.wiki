@@ -302,27 +302,6 @@ The transaction's signature is calculated from the following bytes:
 | 4 | Timestamp | Long | 41 | 8 |
 | 5 | Cancelled lease tx id | Bytes | 49 | 32 |
 
-#### Lease cancel transaction
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x09) | Byte | 0 | 1 |
-| 2 | Sender's public key | Bytes | 1 | 32 |
-| 3 | Fee | Long | 33 | 8 |
-| 4 | Timestamp | Long | 41 | 8 |
-| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
-| 6 | Signature | Bytes | 81 | 32 |
-
-The transaction's signature is calculated from the following bytes:
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x09) | Byte | 0 | 1 |
-| 2 | Sender's public key | Bytes | 1 | 32 |
-| 3 | Fee | Long | 33 | 8 |
-| 4 | Timestamp | Long | 41 | 8 |
-| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
-
 #### Create alias transaction
 
 | # | Field name | Type | Position | Length |
@@ -331,10 +310,9 @@ The transaction's signature is calculated from the following bytes:
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Alias object length (N) | Short | 33 | 2 |
 | 4 | Alias object bytes | Bytes | 35 | N |
-| 5 | Cancelled lease tx id | Bytes | 35 + N | 32 |
-| 6 | Fee | Long | 75 + N | 8 |
-| 7 | Timestamp | Long | 83 + N | 8 |
-| 8 | Signature | Bytes | 91 + N | 32 |
+| 5 | Fee | Long | 35 + N | 8 |
+| 6 | Timestamp | Long | 43 + N | 8 |
+| 7 | Signature | Bytes | 51 + N | 32 |
 
 The transaction's signature is calculated from the following bytes:
 
@@ -344,9 +322,8 @@ The transaction's signature is calculated from the following bytes:
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Alias object length (N) | Short | 33 | 2 |
 | 4 | Alias object bytes | Bytes | 35 | N |
-| 5 | Cancelled lease tx id | Bytes | 35 + N | 32 |
-| 6 | Fee | Long | 75 + N | 8 |
-| 7 | Timestamp | Long | 83 + N | 8 |
+| 5 | Fee | Long | 35 + N | 8 |
+| 6 | Timestamp | Long | 43 + N | 8 |
 
 #### Make asset name unique transaction
 
