@@ -20,7 +20,7 @@ Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
 | ---: | :--- | :---: | ---: | ---: |
 | 1 | Version (0x02) | Byte | 0 | 1 |
 | 2 | Address scheme (0x54 for Testnet and 0x57 for Mainnet) | Byte | 1 | 1 |
-| 3 | Alias byte length | Int | 2 | 2 |
+| 3 | Alias bytes length (N) | Int | 2 | 2 |
 | 4 | Alias bytes | Bytes | 4 | N |
 
 Alias is a UTF-8 string with the following constraints:
@@ -181,9 +181,9 @@ The transaction's signature is calculated from the following bytes:
 | 9 | Timestamp | Long | 100 (132\*) (164**) | 8 |
 | 10 | Amount | Long | 108 (140\*) (172**) | 8 |
 | 11 | Fee | Long | 116 (148\*) (180**) | 8 |
-| 12 | Recipient's `AddressOrAlias` | Bytes |  | M |
-| 13 | Attachment's length (N) | Short |  | 2 |
-| 14 | Attachment's bytes | Bytes |  | N |
+| 12 | Recipient's AddressOrAlias object bytes | Bytes | 124 (156\*) (188**) | M |
+| 13 | Attachment's length (N) | Short | 124+M (156+M\*) (188+M**) | 2 |
+| 14 | Attachment's bytes | Bytes | 126+M (158+M\*) (190+M**) | N |
 
 The transaction's signature is calculated from the following bytes:
 
@@ -198,15 +198,15 @@ The transaction's signature is calculated from the following bytes:
 | 7 | Timestamp | Long | 35 (67\*) (99**) | 8 |
 | 8 | Amount | Long | 43 (75\*) (107**) | 8 |
 | 9 | Fee | Long | 51 (83\*) (115**) | 8 |
-| 10 | Recipient's AddressOrAlias| Bytes |  | M |
-| 11 | Attachment's length (N) | Short |  | 2 |
-| 12 | Attachment's bytes | Bytes |  | N |
+| 10 | Recipient's AddressOrAlias object bytes | Bytes | 59 (91\*) (123**) | M |
+| 11 | Attachment's length (N) | Short | 59+M (91+M\*) (123+M**) | 2 |
+| 12 | Attachment's bytes | Bytes | 61+M (93+M\*) (125+M**) | N |
 
 #### Burn transaction
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 1 | Transaction type (0x06) | Byte | 0 | 1 |
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Asset ID | Bytes | 33 | 32 |
 | 4 | Amount | Long | 65 | 8 |
@@ -218,12 +218,158 @@ The transaction's signature is calculated from the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x05) | Byte | 0 | 1 |
+| 1 | Transaction type (0x06) | Byte | 0 | 1 |
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Asset ID | Bytes | 33 | 32 |
 | 4 | Amount | Long | 65 | 8 |
 | 5 | Fee | Long | 73 | 8 |
 | 6 | Timestamp | Long | 81 | 8 |
+
+#### Exchange transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x07) | Byte | 0 | 1 |
+| 2 | Buy order object length (BN) | Bytes | 1 | 4 |
+| 3 | Sell order object length (SN) | Bytes | 5 | 4 |
+| 4 | Buy order object bytes | Bytes | 9 | BN |
+| 5 | Sell order object bytes | Bytes | 9 + BN | SN |
+| 6 | Price | Long | 9 + BN + SN | 8 |
+| 7 | Amount | Long | 17 + BN + SN | 8 |
+| 8 | Buy matcher fee | Long | 25 + BN + SN | 8 |
+| 9 | Sell matcher fee | Long | 33 + BN + SN | 8 |
+| 10 | Fee | Long | 41 + BN + SN | 8 |
+| 11 | Timestamp | Long | 49 + BN + SN | 8 |
+| 12 | Signature | Bytes | 57 + BN + SN | 64 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x07) | Byte | 0 | 1 |
+| 2 | Buy order object length (BN) | Bytes | 1 | 4 |
+| 3 | Sell order object length (SN) | Bytes | 5 | 4 |
+| 4 | Buy order object bytes | Bytes | 9 | BN |
+| 5 | Sell order object bytes | Bytes | 9 + BN | SN |
+| 6 | Price | Long | 9 + BN + SN | 8 |
+| 7 | Amount | Long | 17 + BN + SN | 8 |
+| 8 | Buy matcher fee | Long | 25 + BN + SN | 8 |
+| 9 | Sell matcher fee | Long | 33 + BN + SN | 8 |
+| 10 | Fee | Long | 41 + BN + SN | 8 |
+| 11 | Timestamp | Long | 49 + BN + SN | 8 |
+
+#### Lease transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x08) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Recipient's AddressOrAlias object bytes | Bytes | 33 | 32 |
+| 4 | Amount | Long | 65 | 8 |
+| 5 | Fee | Long | 73 | 8 |
+| 6 | Timestamp | Long | 81 | 8 |
+| 7 | Signature | Bytes | 89 | 64 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x08) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Recipient's AddressOrAlias object bytes | Bytes | 33 | 32 |
+| 4 | Amount | Long | 65 | 8 |
+| 5 | Fee | Long | 73 | 8 |
+| 6 | Timestamp | Long | 81 | 8 |
+
+#### Lease cancel transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x09) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Fee | Long | 33 | 8 |
+| 4 | Timestamp | Long | 41 | 8 |
+| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
+| 6 | Signature | Bytes | 81 | 32 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x09) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Fee | Long | 33 | 8 |
+| 4 | Timestamp | Long | 41 | 8 |
+| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
+
+#### Lease cancel transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x09) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Fee | Long | 33 | 8 |
+| 4 | Timestamp | Long | 41 | 8 |
+| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
+| 6 | Signature | Bytes | 81 | 32 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x09) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Fee | Long | 33 | 8 |
+| 4 | Timestamp | Long | 41 | 8 |
+| 5 | Cancelled lease tx id | Bytes | 49 | 32 |
+
+#### Create alias transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x10) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Alias object length (N) | Short | 33 | 2 |
+| 4 | Alias object bytes | Bytes | 35 | N |
+| 5 | Cancelled lease tx id | Bytes | 35 + N | 32 |
+| 6 | Fee | Long | 75 + N | 8 |
+| 7 | Timestamp | Long | 83 + N | 8 |
+| 8 | Signature | Bytes | 91 + N | 32 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x10) | Byte | 0 | 1 |
+| 2 | Sender's public key | Bytes | 1 | 32 |
+| 3 | Alias object length (N) | Short | 33 | 2 |
+| 4 | Alias object bytes | Bytes | 35 | N |
+| 5 | Cancelled lease tx id | Bytes | 35 + N | 32 |
+| 6 | Fee | Long | 35 + N + 40 | 8 |
+| 7 | Timestamp | Long | 35 + N + 48 | 8 |
+
+#### Make asset name unique transaction
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x11) | Byte | 0 | 1 |
+| 2 | Network byte | Byte | 1 | 1 |
+| 3 | Sender's public key | Bytes | 2 | 32 |
+| 4 | Asset ID | Bytes | 34 | 32 |
+| 5 | Fee | Long | 66 | 8 |
+| 6 | Timestamp | Long | 74 | 8 |
+| 7 | Signature | Bytes | 82 | 32 |
+
+The transaction's signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Transaction type (0x11) | Byte | 0 | 1 |
+| 2 | Network byte | Byte | 1 | 1 |
+| 3 | Sender's public key | Bytes | 2 | 32 |
+| 4 | Asset ID | Bytes | 34 | 32 |
+| 5 | Fee | Long | 66 | 8 |
+| 6 | Timestamp | Long | 74 | 8 |
 
 ## Network messages
 
