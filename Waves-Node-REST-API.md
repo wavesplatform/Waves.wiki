@@ -17,8 +17,8 @@ Contents
     * [Reissue Assets](#post-assetsreissue)
     * [Transfer Assets](#post-assetstransfer)
 * [Alias Transaction](#alias-transactions)
-    * [Broadcast CreateAliasTransaction](#post-aliasbroadcastcreate)
-    * [Create CreateAliasTransaction](#post-aliascreate)
+    * [Broadcast Create Alias](#post-aliasbroadcastcreate)
+    * [Create Alias](#post-aliascreate)
     * [Get Address by Alias](#get-aliasby-aliasalias)
     * [Get Aliases by Address](#get-aliasby-addressaddress)
 
