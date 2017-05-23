@@ -345,8 +345,8 @@ The transaction's signature is calculated from the following bytes:
 | 3 | Alias object length (N) | Short | 33 | 2 |
 | 4 | Alias object bytes | Bytes | 35 | N |
 | 5 | Cancelled lease tx id | Bytes | 35 + N | 32 |
-| 6 | Fee | Long | 35 + N + 40 | 8 |
-| 7 | Timestamp | Long | 35 + N + 48 | 8 |
+| 6 | Fee | Long | 75 + N | 8 |
+| 7 | Timestamp | Long | 83 + N | 8 |
 
 #### Make asset name unique transaction
 
