@@ -12,7 +12,7 @@ Contents
     * [Broadcast Reissue Assets](#post-assetsbroadcastreissue)
     * [Broadcast Transfer Assets](#post-assetsbroadcasttransfer)
     * [Broadcast Batch Transfer Assets](#post-assetsbroadcastbatch-transfer)
-    * [Broadcast CreateAlias Transaction](#post-aliascreate)
+    * [Broadcast CreateAlias Transaction](#post-aliasbroadcastcreate)
   * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
@@ -392,7 +392,7 @@ Array of JSON Objects:
 }]
 ```
 
-### POST /alias/create
+### POST /alias/broadcast/create
 Creates `alias` for sender's address.
 
 **Request params**
