@@ -490,7 +490,7 @@ The same as in [Broadcast Transfer Assets]
 ## Alias Transactions
 
 ### POST /alias/broadcast/create
-Creates signed alias tranasaction for sender's address.
+Creates signed alias transaction for sender's address.
 
 **Request params**
 ```
@@ -559,7 +559,7 @@ Creates signed alias tranasaction for sender's address.
 }
 ```
 
-### GET /alias/by-alias{alias}
+### GET /alias/by-alias/{alias}
 
 **Request params**
 ```
@@ -573,7 +573,7 @@ Creates signed alias tranasaction for sender's address.
 }
 ```
 
-### GET /alias/by-address{address}
+### GET /alias/by-address/{address}
 
 **Request params**
 ```
