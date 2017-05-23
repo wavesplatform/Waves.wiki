@@ -12,6 +12,7 @@ Contents
     * [Broadcast Reissue Assets](#post-assetsbroadcastreissue)
     * [Broadcast Transfer Assets](#post-assetsbroadcasttransfer)
     * [Broadcast Batch Transfer Assets](#post-assetsbroadcastbatch-transfer)
+    * [Broadcast CreateAlias Transaction](#post-aliascreate)
   * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
@@ -398,7 +399,7 @@ Creates `alias` for sender's address.
 ```
 "senderPublicKey" - Sender account's public key, Base58-encoded
 "fee" - Amount of transaction fee
-"alias" - 
+"alias" - alias for a sender's address
 "timestamp" - Transaction timestamp
 "signature" - Signature of all transaction data, Base58-encoded
 ```
@@ -415,6 +416,7 @@ Creates `alias` for sender's address.
 ```
 
 **Response JSON example**
+```
 {
  "type":10,
  "id":"9q7X84wFuVvKqRdDQeWbtBmpsHt9SXFbvPPtUuKBVxxr",
@@ -425,7 +427,7 @@ Creates `alias` for sender's address.
  "signature":"4gQyPXzJFEzMbsCd9u5n3B2WauEc4172ssyrXCL882oNa8NfNihnpKianHXrHWnZs1RzDLbQ9rcRYnSqxKWfEPJG",
  "alias":"dajzmj6gfuzmbfnhamsbuxivc"
 }
-
+```
 
 ## Private Functions
 All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
