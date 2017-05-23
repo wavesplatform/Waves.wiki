@@ -391,6 +391,28 @@ Array of JSON Objects:
 }]
 ```
 
+### POST /alias/create
+Creates `alias` for sender's address.
+
+**Request params**
+```
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"fee" - Amount of transaction fee
+"alias" - 
+"timestamp" - Transaction timestamp
+"signature" - Signature of all transaction data, Base58-encoded
+```
+
+**Request JSON example**
+```
+         {
+           "senderPublicKey": "CRxqEuxhdZBEHX42MU4FfyJxuHmbDBTaHMhM3Uki7pLw",
+           "fee": 100000,
+           "alias": "ALIAS",
+           "timestamp": 1488807184731,
+           "signature": "3aB6cL1osRNopWyqBYpJQCVCXNLibkwM58dvK85PaTK5sLV4voMhe5E8zEARM6YDHnQP5YE3WX8mxdFp3ciGwVfy"
+          }
+```
 
 ## Private Functions
 All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
