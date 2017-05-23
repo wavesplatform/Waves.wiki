@@ -16,6 +16,12 @@ Contents
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
     * [Transfer Assets](#post-assetstransfer)
+* [Alias Transaction](#alias-transactions)
+    * [Broadcast CreateAliasTransaction](#post-aliasbroadcastcreate)
+    * [Create CreateAliasTransaction](#post-aliascreate)
+    * [Get Address by Alias](#get-aliasby-aliasalias)
+    * [Get Aliases by Address](#get-aliasby-addressaddress)
+
 * [Payment Transaction](#payment-transactions)
   * [*Sign WAVES payment transaction. Deprecated*](#post-wavescreate-signed-payment)
   * [*Broadcast WAVES payment transaction. Deprecated*](#post-wavesbroadcast-signed-payment)
@@ -563,7 +569,7 @@ Creates signed alias tranasaction for sender's address.
 **Response JSON example**
 ```json
 {
-address: "address:3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
+"address": "address:3Mx2afTZ2KbRrLNbytyzTtXukZvqEB8SkW7"
 }
 ```
 
