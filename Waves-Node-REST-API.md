@@ -10,12 +10,20 @@ Contents
     * [Balance by Asset](#get-assetsbalanceaddressassetid)
     * [Broadcast Issue Assets](#post-assetsbroadcastissue)
     * [Broadcast Reissue Assets](#post-assetsbroadcastreissue)
+    * [Broadcast Burn Assets](#post-assetsbroadcastburn)
     * [Broadcast Transfer Assets](#post-assetsbroadcasttransfer)
     * [Broadcast Batch Transfer Assets](#post-assetsbroadcastbatch-transfer)
   * [Private Functions](#private-functions)
     * [Issue Assets](#post-assetsissue)
     * [Reissue Assets](#post-assetsreissue)
+    * [Burn Assets](#post-assetsburn)
     * [Transfer Assets](#post-assetstransfer)
+    * [Make Asset Name Unique](#post-assetsmake-asset-name-unique)
+* [Lease Transactions](#lease-transactions)
+    * [Create Lease](#post-leasinglease)
+    * [Cancel Lease](#post-leasingcancel)
+    * [Broadcast Create Lease](#post-leasingbroadcastlease)
+    * [Broadcast Cancel Lease](#post-leasingbroadcastcancel)
 * [Alias Transaction](#alias-transactions)
     * [Broadcast Create Alias](#post-aliasbroadcastcreate)
     * [Create Alias](#post-aliascreate)
@@ -273,6 +281,45 @@ Others the same as in [Broadcast Issue Assets]
 }
 ```
 
+### POST /assets/broadcast/burn
+Burn quantity of the Asset. Publish signed Asset burn transaction to the network.
+
+**Request params:**
+```
+"assetId" - Asset ID previously issued, Base58-encoded
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"fee" - Transaction fee for Asset issue, min = 100000
+"amount" - amount of asset'lets to burn (number of indivisible pieces of assets)
+"timestamp" - Transaction timestamp
+"signature" - Signature of all transaction data, Base58-encoded
+```
+**Request JSON example:**
+```json
+{
+  "senderPublicKey" : "EHDZiTW9uhZmpfKRyJtusHXCQ3ABwJ3t9dxZdiPp2GZC",
+  "fee" : 100000000,
+  "timestamp" : 1495623946088,
+  "signature" : "4sWPrZFpR379XC4Med1y8AK2Avmx8nVUxVAzsE4QMzEeMtQyHgjzfQsi2Y5VY7diCqMAzohy9ZSTP3yfiB3QPQMd",
+  "assetId" : "AP5dp4LsmdU7dKHDcgm6kcWmeaqzWi2pXyemrn4yTzfo",
+  "amount" : 50000
+}
+```
+
+**Response JSON example:**
+```json
+{
+  "type" : 6,
+  "id" : "AoqmyXSurAoLqH5zbcKPtksdPwadgudhE7tZ495cQDWs",
+  "sender" : "3HRUALDoUaWAmAndWRqhbiQFoqgamhAVggE",
+  "senderPublicKey" : "EHDZiTW9uhZmpfKRyJtusHXCQ3ABwJ3t9dxZdiPp2GZC",
+  "fee" : 100000000,
+  "timestamp" : 1495623946088,
+  "signature" : "4sWPrZFpR379XC4Med1y8AK2Avmx8nVUxVAzsE4QMzEeMtQyHgjzfQsi2Y5VY7diCqMAzohy9ZSTP3yfiB3QPQMd",
+  "assetId" : "AP5dp4LsmdU7dKHDcgm6kcWmeaqzWi2pXyemrn4yTzfo",
+  "amount" : 50000
+}
+```
+
 ### POST /assets/broadcast/transfer
 Publish signed Asset transfer from one address to another as a transaction to the network.
 
@@ -458,6 +505,41 @@ The same as in [Broadcast Reissue Assets]
 The same as in [Broadcast Reissue Assets]
 ```
 
+### POST /assets/burn
+Burn quantity of the Asset.
+
+**Request params:**
+```
+"assetId" - Asset ID previously issued, Base58-encoded
+"sender" - Sender address, Base58-encoded
+"fee" - Transaction fee for Asset issue, min = 100000
+"amount" - amount of asset'lets to burn (number of indivisible pieces of assets)
+```
+**Request JSON example:**
+```json
+{
+  "sender" : "EHDZiTW9uhZmpfKRyJtusHXCQ3ABwJ3t9dxZdiPp2GZC",
+  "fee" : 100000000,
+  "assetId" : "AP5dp4LsmdU7dKHDcgm6kcWmeaqzWi2pXyemrn4yTzfo",
+  "amount" : 50000
+}
+```
+
+**Response JSON example:**
+```json
+{
+  "type" : 6,
+  "id" : "AoqmyXSurAoLqH5zbcKPtksdPwadgudhE7tZ495cQDWs",
+  "sender" : "3HRUALDoUaWAmAndWRqhbiQFoqgamhAVggE",
+  "senderPublicKey" : "EHDZiTW9uhZmpfKRyJtusHXCQ3ABwJ3t9dxZdiPp2GZC",
+  "fee" : 100000000,
+  "timestamp" : 1495623946088,
+  "signature" : "4sWPrZFpR379XC4Med1y8AK2Avmx8nVUxVAzsE4QMzEeMtQyHgjzfQsi2Y5VY7diCqMAzohy9ZSTP3yfiB3QPQMd",
+  "assetId" : "AP5dp4LsmdU7dKHDcgm6kcWmeaqzWi2pXyemrn4yTzfo",
+  "amount" : 50000
+}
+```
+
 ### POST /assets/transfer
 Create transaction to transfer assets from one address to another.
 
@@ -485,6 +567,186 @@ The same as in [Broadcast Transfer Assets]
 **Response JSON example:**
 ```
 The same as in [Broadcast Transfer Assets]
+```
+
+### POST /assets/make-asset-name-unique
+Create transaction to make asset name unique.
+
+**Request params:**
+```
+"assetId" - Asset ID previously issued, Base58-encoded
+"sender" - Sender address, Base58-encoded
+"fee" - Transaction fee for Asset issue, min = 100000
+"networkByte" - network byte ('W' - 87 - mainnet, 'T' - 84 - testnet)
+```
+**Request JSON example:**
+```json
+{
+    "sender" : "3Hb3qXPdr3UikMBefgyu6dZKwG5Hjuphpc4",
+    "fee" : 1000000000,
+    "assetId" : "91MxUYbum9hrpJUcRwVe4no36ViqnQGAUaSmM8V8L8Jx",
+    "networkByte" : 73
+  }
+```
+
+**Response JSON example:**
+```
+{
+    "type" : 11,
+    "id" : "GRhSHwLLNFz2HmxabiPU521U4NAkLshk2wgqbD9EBqEA",
+    "sender" : "3Hb3qXPdr3UikMBefgyu6dZKwG5Hjuphpc4",
+    "senderPublicKey" : "8fYJWvPAyUQgVCMuSVNwpZEAgg4E4vn8gz9hRWMsRu31",
+    "fee" : 1000000000,
+    "timestamp" : 1495637586986,
+    "signature" : "2XCbkLbKhKJrcnCUg18LEBykC54cUqtxCMbVpNrzDkXHJG11ZLQB9vSz2Ha8r4hCqgFPRAvvoo4zFecv27v4DCB3",
+    "assetId" : "91MxUYbum9hrpJUcRwVe4no36ViqnQGAUaSmM8V8L8Jx",
+    "networkByte" : 73
+  }
+```
+
+## Lease Transactions
+
+### POST /leasing/lease
+Creates lease transaction.
+
+**Request params**
+```
+"sender" - Sender address, Base58-encoded
+"fee" - Amount of transaction fee
+"amount" - amount of leased waves
+```
+
+**Request JSON example**
+```
+ {
+  "sender" : "3HgqG68qfeVz5dqbyvqnxQceFaH49xmGvUS",
+  "fee" : 500000000,
+  "amount" : 500000000,
+  "recipient" : "address:3HQanDJhZSsSLbCjTCsMYpPvuj2ieGwKwQ9"
+}
+```
+
+**Response JSON example**
+```
+{
+ "type":10,
+ "id":"9q7X84wFuVvKqRdDQeWbtBmpsHt9SXFbvPPtUuKBVxxr",
+ "sender":"3MtrNP7AkTRuBhX4CBti6iT21pQpEnmHtyw",
+ "senderPublicKey":"G6h72icCSjdW2A89QWDb37hyXJoYKq3XuCUJY2joS3EU",
+ "fee":100000000,
+ "timestamp":46305781705234713,
+ "signature":"4gQyPXzJFEzMbsCd9u5n3B2WauEc4172ssyrXCL882oNa8NfNihnpKianHXrHWnZs1RzDLbQ9rcRYnSqxKWfEPJG",
+ "alias":"dajzmj6gfuzmbfnhamsbuxivc"
+}
+```
+
+### POST /leasing/cancel
+Creates lease cancel transaction.
+
+**Request params**
+```
+"sender" - Sender address, Base58-encoded
+"fee" - Amount of transaction fee
+"leaseId" - lease id for cancel
+```
+
+**Request JSON example**
+```
+{
+  "sender" : "3HgqG68qfeVz5dqbyvqnxQceFaH49xmGvUS",
+  "fee" : 500000000,
+  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+}
+```
+
+**Response JSON example**
+```
+{
+  "type" : 9,
+  "id" : "895ryYABK7KQWLvSbw8o8YSjTTXHCqRJw1yzC63j4Fgk",
+  "sender" : "3HgqG68qfeVz5dqbyvqnxQceFaH49xmGvUS",
+  "senderPublicKey" : "DddGQs63eWAA1G1ZJnJDVSrCpMS97NH4odnggwUV42kE",
+  "fee" : 500000000,
+  "timestamp" : 1495625418143,
+  "signature" : "2SUmFj4zo7NfZK7Xoqvqh7m7bhzFR8rT7eLtqe9Rrp18ugFH9SSvoTx1BtekWhU7PN1uLrnQCpJdS8JhmcBAjmb9",
+  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+}
+```
+
+### POST /leasing/broadcast/lease
+Creates signed lease transaction.
+
+**Request params**
+```
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"fee" - Amount of transaction fee
+"amount" - amount of leased waves
+"timestamp" - Transaction timestamp
+"signature" - Signature of all transaction data, Base58-encoded
+```
+
+**Request JSON example**
+```
+ {
+  "senderPublicKey" : "DddGQs63eWAA1G1ZJnJDVSrCpMS97NH4odnggwUV42kE",
+  "fee" : 500000000,
+  "timestamp" : 1495625416995,
+  "signature" : "rpvX5xpSZBxHSp8bais3MAzi4RbqiSWiCUQsgTt392ni8xEoohXv9TaHNYcXG4AsYNs8iUi8jQ5kLNokZiYDV1f",
+  "amount" : 500000000,
+  "recipient" : "address:3HQanDJhZSsSLbCjTCsMYpPvuj2ieGwKwQ9"
+}
+```
+
+**Response JSON example**
+```
+{
+  "type" : 8,
+  "id" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK",
+  "sender" : "3HgqG68qfeVz5dqbyvqnxQceFaH49xmGvUS",
+  "senderPublicKey" : "DddGQs63eWAA1G1ZJnJDVSrCpMS97NH4odnggwUV42kE",
+  "fee" : 500000000,
+  "timestamp" : 1495625416995,
+  "signature" : "rpvX5xpSZBxHSp8bais3MAzi4RbqiSWiCUQsgTt392ni8xEoohXv9TaHNYcXG4AsYNs8iUi8jQ5kLNokZiYDV1f",
+  "amount" : 500000000,
+  "recipient" : "address:3HQanDJhZSsSLbCjTCsMYpPvuj2ieGwKwQ9"
+}
+```
+
+### POST /leasing/broadcast/cancel
+Creates signed lease cancel transaction.
+
+**Request params**
+```
+"senderPublicKey" - Sender account's public key, Base58-encoded
+"fee" - Amount of transaction fee
+"leaseId" - lease id for cancel
+"timestamp" - Transaction timestamp
+"signature" - Signature of all transaction data, Base58-encoded
+```
+
+**Request JSON example**
+```
+{
+  "senderPublicKey" : "DddGQs63eWAA1G1ZJnJDVSrCpMS97NH4odnggwUV42kE",
+  "fee" : 500000000,
+  "timestamp" : 1495625418143,
+  "signature" : "2SUmFj4zo7NfZK7Xoqvqh7m7bhzFR8rT7eLtqe9Rrp18ugFH9SSvoTx1BtekWhU7PN1uLrnQCpJdS8JhmcBAjmb9",
+  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+}
+```
+
+**Response JSON example**
+```
+{
+  "type" : 9,
+  "id" : "895ryYABK7KQWLvSbw8o8YSjTTXHCqRJw1yzC63j4Fgk",
+  "sender" : "3HgqG68qfeVz5dqbyvqnxQceFaH49xmGvUS",
+  "senderPublicKey" : "DddGQs63eWAA1G1ZJnJDVSrCpMS97NH4odnggwUV42kE",
+  "fee" : 500000000,
+  "timestamp" : 1495625418143,
+  "signature" : "2SUmFj4zo7NfZK7Xoqvqh7m7bhzFR8rT7eLtqe9Rrp18ugFH9SSvoTx1BtekWhU7PN1uLrnQCpJdS8JhmcBAjmb9",
+  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+}
 ```
 
 ## Alias Transactions
