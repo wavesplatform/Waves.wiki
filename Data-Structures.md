@@ -72,6 +72,45 @@ Block's signature is calculated from the following bytes:
 | 8 + (K - 1) | Transaction #K bytes | Bytes | 121 + N - MK | MK |
 | 9 + (K - 1) | Generator's public key | Bytes | 121 + N | 32 |
 
+### Order
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Sender's public key | Bytes | 0 | 32 |
+| 2 | Matcher's public key | Bytes | 32 | 32 |
+| 3 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 64 | 1 |
+| 4 | Amount's asset ID (*if used) | Bytes | 65 | 0 (32*) |
+| 5 | Price's asset flag (0-Waves, 1-Asset) | Byte | 65 (97\*) | 1 |
+| 6 | Price's asset ID (**if used) | Bytes | 66 (98\*) | 0 (32**) |
+| 7 | Order type (0 - Buy, 1 - Sell) | Bytes | 66 (98\*) (130\**) | 1 |
+| 8 | Price | Long | 67 (99\*) (131\**) | 8 |
+| 9 | Amount | Long | 75 (107\*) (139\**) | 8 |
+| 10 | Timestamp | Long | 83 (115\*) (147\**) | 8 |
+| 11 | Expiration | Long | 91 (123\*) (155\**) | 8 |
+| 12 | Matcher fee | Long | 99 (131\*) (163\**) | 8 |
+| 13 | Signature | Bytes | 107 (139\*) (171\**) | 64 |
+
+The price listed for AssetPair.second in AssetPair.first * 10^8.
+
+Expiration is order time to live in millis, max = 30 days.
+
+The signature is calculated from the following bytes:
+
+| # | Field name | Type | Position | Length |
+| ---: | :--- | :---: | ---: | ---: |
+| 1 | Sender's public key | Bytes | 0 | 32 |
+| 2 | Matcher's public key | Bytes | 32 | 32 |
+| 3 | Amount's asset flag (0-Waves, 1-Asset) | Byte | 64 | 1 |
+| 4 | Amount's asset ID (*if used) | Bytes | 65 | 0 (32*) |
+| 5 | Price's asset flag (0-Waves, 1-Asset) | Byte | 65 (97\*) | 1 |
+| 6 | Price's asset ID (**if used) | Bytes | 66 (98\*) | 0 (32**) |
+| 7 | Order type (0 - Buy, 1 - Sell) | Bytes | 66 (98\*) (130\**) | 1 |
+| 8 | Price | Long | 67 (99\*) (131\**) | 8 |
+| 9 | Amount | Long | 75 (107\*) (139\**) | 8 |
+| 10 | Timestamp | Long | 83 (115\*) (147\**) | 8 |
+| 11 | Expiration | Long | 91 (123\*) (155\**) | 8 |
+| 12 | Matcher fee | Long | 99 (131\*) (163\**) | 8 |
+
 ### Transactions
 
 #### Genesis transaction
