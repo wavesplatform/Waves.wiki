@@ -90,9 +90,9 @@ Block's signature is calculated from the following bytes:
 | 12 | Matcher fee | Long | 99 (131\*) (163\**) | 8 |
 | 13 | Signature | Bytes | 107 (139\*) (171\**) | 64 |
 
-The price listed for AssetPair.second in AssetPair.first * 10^8.
+The price listed for amount asset in price asset * 10^8.
 
-Expiration is order time to live in millis, max = 30 days.
+Expiration is order time to live, timestamp in future, max = 30 days in future.
 
 The signature is calculated from the following bytes:
 
