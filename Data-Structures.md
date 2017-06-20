@@ -13,7 +13,7 @@
 
 Public key hash is first 20 bytes of _SecureHash_ of public key bytes.
 Checksum is first 4 bytes of _SecureHash_ of version, scheme and hash bytes.
-SecureHash is hash function Blake2b256(Keccak256(data)).
+SecureHash is hash function Keccak256(Blake2b256(data)).
 
 ### Alias
 
