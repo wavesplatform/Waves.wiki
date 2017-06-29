@@ -316,6 +316,10 @@ Using parameter `directory` it is possible to set a path to the base application
 
 ***
 
+If you want to change waves directory in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`
+
+***
+
 Note for Windows users. 
 
 Often on Windows, the HOME environment variable is not set. Please, replace `${HOME}` with `${HOMEPATH}` or `${APPDATA}` in your additional configuration file.
