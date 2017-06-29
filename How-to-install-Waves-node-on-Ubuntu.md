@@ -36,7 +36,7 @@ Upstart users can start the node with `sudo service waves start` (`waves-testnet
 
 You can find waves app logs in /var/log/upstart/ folder like that `tail -f /var/log/upstart/waves-testnet.log`. 
 
-**If you want to change waves directory (for wallet, blockchain and other node files) in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`**
+**If you want to change waves directory (for wallet, blockchain and other node files) in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`. Default waves directory is `/var/lib/waves-testnet/` is setted in run upstart script `/etc/waves-testnet/upstart.conf`.**
  
 ## Installation from Systemd deb package
 
@@ -50,7 +50,7 @@ Systemd users can start the node with `sudo systemctl start waves.service` (`wav
 
 Systemd users can find waves app logs in journald storage like that `journalctl -u waves.service -f`. You can read about journald tips [here](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs).
 
-**If you want to change waves directory (for wallet, blockchain and other node files) in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`**
+**If you want to change waves directory (for wallet, blockchain and other node files) in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`. Default waves directory is `/var/lib/waves-testnet/` is setted in run systemd start script.**
 
 # Installation for advanced users
 
