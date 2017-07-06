@@ -6,7 +6,7 @@ We've improved node's storage. After separation of single `blockchain.dat` file 
 The introduction of new internal structures improved the speed of storage and reduced the size of `blockchain.dat` and `state.dat` files.
 
 Some default settings of DEB installation have changed. Default files location now is `/var/lib/waves` (`/var/lib/waves-testnet`). Configuration file was moved to `/etc/waves/waves.conf` (`/etc/waves-testnet/waves.conf`). 
-To adjust JVM parameters (e.g. memory size used by the node) you shoud edit `/etc/waves/application.ini` (`/ets/waves-testnet/application.ini`) file.
+To adjust JVM parameters (e.g. memory size used by the node) you shoud edit `/etc/waves/application.ini` (`/etc/waves-testnet/application.ini`) file.
 
 The default location of matcher's folders `journal` and `snapshots` were moved to separate `matcher` folder inside node's folder.
 
