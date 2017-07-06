@@ -259,7 +259,7 @@ Below you can find a complete Waves Node configuration file. This is the default
         # Port to listen to REST API requests.
         port = 6869
 
-        # Hash of API key string.
+        # Hash of API key string. Default api-key-hash value is `ridethewaves!`
         api-key-hash = "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
 
         # Enable/disable CORS support.
