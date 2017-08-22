@@ -2,117 +2,134 @@
 
 The new configuration system of Waves Node uses HOCON format. HOCON stands for Human-Optimized Config Object Notation. The complete description of HOCON could be found in the [Official HOCON documentation](https://github.com/typesafehub/config/blob/master/HOCON.md). The advantages of HOCON are simple syntax and ability to use comments.
 
-## Legacy configuration file transformation
-
-It is possible to use built-in legacy configuration file transformer to transform old (pre v0.6.0) configuration file into the new one.
-Please refer the [[Legacy configuration transformer]] page how to use it.
-The transformer is called during the DEB package installation of version 0.6.
-
 ## Complete Waves Node configuration file
+
+**_This document describes configuration file format of Waves version 0.7.x_**
 
 Below you can find a complete Waves Node configuration file. This is the default configuration shipped with the application. It is possible to overwrite any parameters by providing an additional configuration file. You can pass an additional configuration file by providing the path to it as the first command line parameter then starting Waves Node application.
 
-    # Waves Node settings section.
+    # Waves node settings
     waves {
-      # Node base directory.
+      # Node base directory
       directory = ${user.home}"/waves"
 
-      # Application logging level. Could be DEBUG | INFO | WARN | ERROR. The default value is INFO.
+      # Application logging level. Could be TRACE | DEBUG | INFO | WARN | ERROR. Default value is INFO.
       logging-level = INFO
 
-      # P2P Network settings.
+      # P2P Network settings
       network {
-        # Peers and blacklist storage file.
+        # Peers and blacklist storage file
         file = ${waves.directory}"/data/peers.dat"
 
-        # Network address.
+        # String with IP address and port to send as external address during handshake. Could be set automatically if UPnP
+        # is enabled.
+        #
+        # If `declared-address` is set, which is the common scenario for nodes running in the cloud, the node will just
+        # listen to incoming connections on `bind-address:port` and broadcast its `declared-address` to its peers. UPnP
+        # is supposed to be disabled in this scenario.
+        #
+        # If declared address is not set and UPnP is not enabled, the node will not listen to incoming connections at all.
+        #
+        # If declared address is not set and UPnP is enabled, the node will attempt to connect to an IGD, retrieve its
+        # external IP address and configure the gateway to allow traffic through. If the node succeeds, the IGD's external
+        # IP address becomes the node's declared address.
+        #
+        # In some cases, you may both set `decalred-address` and enable UPnP (e.g. when IGD can't reliably determine its
+        # external IP address). In such cases the node will attempt to configure an IGD to pass traffic from external port
+        # to `bind-address:port`. Please note, however, that this setup is not recommended.
+        # declared-address = "1.2.3.4:6863"
+
+        # Network address
         bind-address = "0.0.0.0"
 
-        # Port number.
+        # Port number
         port = 6863
 
-        # Node name to send during a handshake. Comment this string out to set random node name.
-        #node-name = "some-node-name"
+        # Node name to send during handshake. Comment this string out to set random node name.
+        # node-name = "default-node-name"
 
-        # String with IP address and port to send as an external address during a handshake. Could be set automatically in case of UPnP is enabled.
-        declared-address = ""
+        # Node nonce to send during handshake. Should be different if few nodes runs on the same external IP address. Comment this out to set random nonce.
+        # nonce = 0
 
-        # A nonce to send during a handshake. Should be different if few nodes run on the same external IP address. Comment this out to set random nonce.
-        #nonce = 0
-
-        # List of IP addresses of well-known nodes.
+        # List of IP addresses of well known nodes.
         known-peers = ["52.30.47.67:6863", "52.28.66.217:6863", "52.77.111.219:6863", "52.51.92.182:6863"]
 
-        # Restricts node communication to local machine.
-        local-only = no
-
-        # How long the information about peer stays in the database after the last communication with it.
+        # How long the information about peer stays in database after the last communication with it
         peers-data-residence-time = 1d
 
-        # For how long a peer stays in the blacklist after getting in it.
-        black-list-residence-time = 10m
+        # How long peer stays in blacklist after getting in it
+        black-list-residence-time = 1m
 
-        # A number of network connections handled simultaneously.
-        max-connections = 30
+        # How many network inbound network connections can be made
+        max-inbound-connections = 30
 
-        # Timeout on network communications with peers.
+        # Number of outbound network connections
+        max-outbound-connections = 30
+
+        # Number of connections from single host
+        max-single-host-connections = 3
+
+        # Timeout on network communication with other peers
         connection-timeout = 30s
 
-        # Network buffer size.
+        # Network buffer size
         outbound-buffer-size = 16M
 
-        # The minimal ephemeral port number used to distinguish incoming connections.
-        min-ephemeral-port-number = 35368
+        # Size of circular buffer to store unverified (not properly handshaked) peers
+        max-unverified-peers = 100
 
-        # The size of a circular buffer to store unverified peers.
-        max-unverified-peers = 1000
-
-        # The period of time between broadcasts of the connected peers' list.
+        # How often connected peers list should be broadcasted
         peers-broadcast-interval = 2m
 
-        # The number of incorrect packets received from a peer to blacklist it.
-        black-list-threshold = 50
+        # When accepting connection from remote peer, this node will wait for handshake for no longer than this value. If
+        # remote peer fails to send handshake within this interval, it gets blacklisted. Likewise, when connecting to a
+        # remote peer, this node will wait for handshake response for no longer than this value. If remote peer does not
+        # respond in a timely manner, it gets blacklisted.
+        handshake-timeout = 20s
 
-        # The number of unrequested packets received from a peer to blacklist the peer.
-        unrequested-packets-threshold = 100
-
-        # UPnP settings.
         upnp {
-          # Enable or disable UPnP tunnel creation. Use this setting only if your router/gateway supports it. This is useful only if your node is running in a home network. And completely unuseful if your node is in the cloud.
+          # Enable UPnP tunnel creation only if you router/gateway supports it. Useful if your node is runnin in home
+          # network. Completely useless if you node is in cloud.
           enable = no
 
-          # UPnP timeouts.
+          # UPnP timeouts
           gateway-timeout = 7s
           discover-timeout = 3s
         }
       }
 
-      # Wallet settings.
+      # Wallet settings
       wallet {
-        # The path to wallet file.
+        # Path to wallet file
         file = ${waves.directory}"/wallet/wallet.dat"
 
-        # Password to protect wallet file.
+        # Password to protect wallet file
         password = "some string as password"
 
-        # Wallet seed as a BASE58 string.
-        seed = ""
+        # By default, the node will attempt to generate a new seed. To use a specific seed, uncomment the following line and
+        # specify your base58-encoded seed.
+        # seed = "BASE58SEED"
       }
 
-      # Blockchain settings.
+      # Blockchain settings
       blockchain {
-        # The path to blockchain file.
-        file = ${waves.directory}"/data/blockchain.dat"
+        # Path to blockchain file
+        blockchain-file = ${waves.directory}"/data/blockchain.dat"
+        state-file = ${waves.directory}"/data/state.dat"
+        checkpoint-file = ${waves.directory}"/data/checkpoint.dat"
 
-        # Blockchain type. Could be TESTNET | MAINNET | CUSTOM. The default value is TESTNET.
+        # Min buffer size. Fast rollback is possible up to this value.
+        minimum-in-memory-diff-blocks = 110
+
+        # Blockchain type. Could be TESTNET | MAINNET | CUSTOM. Default value is TESTNET.
         type = TESTNET
 
-        # The 'custom' section should be uncommented and set only in case of CUSTOM blockchain type is selected. It's impossible to overwrite predefined 'testnet' and 'mainnet' configurations.
+        # 'custom' section present only if CUSTOM blockchain type is set. It's impossible to overwrite predefined 'testnet' and 'mainnet' configurations.
         #    custom {
-        #      # Address feature character. Used to prevent mixin up addresses from different networks.
+        #      # Address feature character. Used to prevent mixing up addresses from different networks.
         #      address-scheme-character = "C"
         #
-        #      # Timestamps/heights of activation/deactivation of different funcions.
+        #      # Timestamps/heights of activation/deactivation of different functions.
         #      functionality {
         #        allow-temporary-negative-until = 0
         #        allow-invalid-payment-transactions-by-timestamp = 0
@@ -125,6 +142,7 @@ Below you can find a complete Waves Node configuration file. This is the default
         #        require-payment-unique-id-after = 0
         #        allow-exchange-transaction-after: 0
         #        allow-createalias-transaction-after: 0
+        #        allow-leased-balance-transfer-until: 0
         #      }
         #
         #      # List of genesis transactions
@@ -153,13 +171,13 @@ Below you can find a complete Waves Node configuration file. This is the default
         #    }
       }
 
-      # Checkpoints settings.
+      # Checkpoints settings
       checkpoints {
-        # The public key for checkpoints verification. The default value is the TESTNET public key.
+        # Public key for checkpoints verification, default TESTNET public key
         public-key = "4PvoqxpWi7kCA9N3UXcEB9CZx4iPPeHX9jSYdAioPhnr"
       }
 
-      # Transaction fees for different types of transactions.
+      # Transaction fees for different types of transactions
       fees {
         payment {
           WAVES = 100000
@@ -177,7 +195,7 @@ Below you can find a complete Waves Node configuration file. This is the default
           WAVES = 100000
         }
         exchange {
-          WAVES = 100000
+          WAVES = 300000
         }
         lease {
           WAVES = 100000
@@ -190,121 +208,122 @@ Below you can find a complete Waves Node configuration file. This is the default
         }
       }
 
-      # Matcher settings.
+      # Matcher settings
       matcher {
-        # Enable/disable matcher.
-        enable = yes
+        # Enable/disable matcher
+        enable = no
 
-        # Matcher's account address.
+        # Matcher's account address
         account = ""
 
-        # Matcher REST API bind address.
+        # Matcher REST API bind address
         bind-address = "127.0.0.1"
 
-        # Matcher REST API port.
+        # Matcher REST API port
         port = 6886
 
-        # Minimum allowed order fee.
-        min-order-fee = 100000
+        # Minimum allowed order fee
+        min-order-fee = 300000
 
-        # A fee of order match transaction.
-        order-match-tx-fee = 100000
+        # Fee of order match transaction
+        order-match-tx-fee = 300000
 
-        # Matcher's directories.
-        journal-directory = ${waves.directory}"/journal"
-        snapshots-directory = ${waves.directory}"/snapshots"
+        # Matcher's directories
+        matcher-directory = ${waves.directory}"/matcher"
+        journal-directory = ${waves.matcher.matcher-directory}"/journal"
+        snapshots-directory = ${waves.matcher.matcher-directory}"/snapshots"
+        order-history-file = ${waves.matcher.matcher-directory}"/orderhistory.dat"
 
-        # Snapshot creation interval.
+        # Snapshots creation interval
         snapshots-interval = 1d
 
-        # A maximum number of open orders.
+        # Maximum allowed amount of open orders
         max-open-orders = 1000
 
-        # Base assets used as price assets.
+        # Base assets used as price assets
         price-assets: []
 
-        # Predefined ordering of base assets.
+        # Predefined ordering of base assets
         predefined-pairs: []
+
+        # Maximum difference with Matcher server time
+        max-timestamp-diff = 3h
+
+        # Blacklisted assets id
+        blacklisted-assets: []
+
+        # Blacklisted assets name
+        blacklisted-names: []
       }
 
-      # New block generator settings.
+      # New blocks generator settings
       miner {
-        # Enable/disable block generation.
+        # Enable/disable block generation
         enable = yes
 
-        # Enable/disable off-line block generation.
-        offline = no
-
-        # The number of connected peers required to start block generation.
+        # Required number of connections (both incoming and outgoing) to attempt block generation. Setting this value to 0
+        # enables "off-line generation".
         quorum = 1
 
-        # New block generation interval.
-        generation-delay = 15s
-
-        # The maximum age of the last block to allow generation.
+        # Enable block generation only in the last block is not older the given period of time
         interval-after-last-block-then-generation-is-allowed = 1d
-
-        # Enable/disable TF-Like scheduling.
-        tf-like-scheduling = yes
       }
 
-      # Node's REST API settings.
+      # Node's REST API settings
       rest-api {
-        # Enable/disable REST API.
+        # Enable/disable REST API
         enable = yes
 
-        # Network address to bind.
+        # Network address to bind to
         bind-address = "127.0.0.1"
 
-        # Port to listen to REST API requests.
+        # Port to listen to REST API requests
         port = 6869
 
-        # Hash of API key string. Default api-key-hash value is `ridethewaves!`
+        # Hash of API key string
         api-key-hash = "H6nsiifwYKYEx6YzYD7woP1XCn72RVvx6tC1zjjLXqsu"
 
-        # Enable/disable CORS support.
+        # Enable/disable CORS support
         cors = yes
       }
 
-      # Nodes' synchronisation settings.
+      # Nodes synchronization settings
       synchronization {
 
-        # The number of blocks that could be rolled back in case of a fork detection. If the fork is longer than this the rollback is impossible.
+        # How many blocks could be rolled back if fork is detected. If fork is longer than this rollback is impossible.
         max-rollback = 100
 
-        # The size of temporary storage for forked blocks.
+        # I don't know
         max-chain-length = 101
 
-        # Load only entire chain from peer then requested.
+        # Load only entire chain from peer then requested
         load-entire-chain = yes
 
-        # Timeout to receive all requested blocks.
+        # Timeout to receive all requested blocks
         synchronization-timeout = 30s
 
-        # Stick to one peer while receiving requested blocks.
+        # Stick to one peer while receiving requested blocks
         pin-to-initial-peer = yes
 
-        # The number of retries of synchronisation before sending the peer to the blacklist.
+        # How many times try to perform synchronization before sending peer to blacklist
         retries-before-blacklisting = 2
 
-        # The number of retries of synchronisation operations.
+        # How many times to retry operations
         operation-retires = 3
 
-        # Score broadcast interval.
+        # Broadcast score every...
         score-broadcast-interval = 30s
 
-        # Time to live for broadcasted score.
+        # Time to live for broadcasted score
         score-ttl = 90s
       }
 
-      # Unverified transactions pool settings.
+      # Unverified transactions pool settings
       utx {
-
-        # Pool size.
-        size = 10000
-
-        # Random transaction broadcast interval.
-        broadcast-interval = 30s
+        # Pool size
+        max-size = 10000
+        # Evict transaction from UTX pool after it gets older than specified
+        max-transaction-age = 90m
       }
     }
 
@@ -312,7 +331,7 @@ Below you can find a complete Waves Node configuration file. This is the default
 
 Root configuration section `waves` holds essential application parameters and other configuration subsections.
 
-Using parameter `directory` it is possible to set a path to the base application directory. Starting from version 0.6.0 it is possible to use environment variables to set configuration parameters. For example, by default, the base directory constructed relative to the `HOME` environment variable. Please, do not enclose environment variables references in quotes, in this case, they will be handled as strings and won't be resolved. 
+Using parameter `directory` it is possible to set a path to the base application directory. Starting from version 0.6.0 it is possible to use environment variables to set configuration parameters. For example, by default, the base directory constructed relative to the user's `HOME` environment variable. Please, do not enclose environment variables references in quotes, in this case, they will be handled as strings and won't be resolved. 
 
 ***
 
@@ -335,19 +354,17 @@ In `network` section P2P network related settings could be set.
 
 Use `file` parameter to set the location of peers database. In this database node stores lists of known and blacklisted peers. By default, the path is resolved with regard to base `directory` from `waves` section. 
 
+Using `declared-address` parameter you can set the external IP address and port number of the node. It's necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the P2P network, but it won't listen to incoming connections so other nodes will not be able to connect. Other nodes are connected to your node using these data. The format of this parameter is "[ip-address]:[port]".
+
 Using parameter `bind-address` you can set the IP address of local network interface on which Waves Node will accept incoming connections. By default, node binds to "0.0.0.0" that means that it will listen on all available network adapters. 
 
 Use `port` parameter to set the network port number to which other Waves nodes will connect. Check that the port is reachable from outside otherwise, your node will connect to P2P network only using outgoing connections. If this the port is taken by other application, your node won't start. 
 
 Parameter `node-name` could be used to set the name of your node visible to other participants of the P2P network. The name transmitted during initial handshake. In the default configuration, this parameter is commented out, which leads to random name generation. 
 
-Using `declared-address` parameter you can set the external IP address and port number of the node. It's necessary to work behind NAT in most cloud hosting, where the machine does not interface directly with the external address. If you do not specify it, then your node connects to the P2P network, but other nodes will not be storing it locally to reconnect later. Other nodes are connected to your node using these data. The format of this parameter is "[ip-address]:[port]".
-
 Parameter `nonce` is sent during a handshake. By default, it's not set and nonce will be generated randomly. This value is used to distinguish nodes connected from one IP address. 
 
 The `known-peers` parameter stores the list of bootstrap nodes to which your node will establish outgoing connections while initializing. 
-
-By using `local-only` option you can restrict communication of your node to local machine only. This parameter is useful for testing.
 
 The `peers-data-residence-time` parameter could be used to set the period of time during which the node stores information about external peer since last communication session with it.
 
@@ -367,21 +384,21 @@ For usage examples see the default configuration file above.
 
 Parameter `black-list-residence-time` could be used to set the period of time for which information about external peer stays in the blacklist. 
 
-Use `max-connections` parameter to set the maximum number of simultaneous connections handled by the node.
+Use `max-inbound-connections` parameter to set the maximum number of simultaneous inbound connections handled by the node.
+
+Use `max-outbound-connections` parameter to limit the number of outgoing network connections.
+
+Using `max-single-host-connections` parameter you can specify the allowed number of network connections made from single IP address.
 
 Parameter `connection-timeout` could be used to change the network communication timeout. 
 
 Parameter `outbound-buffer-size` is used to set the network buffer size. Better leave the default value, incorrect buffer size could lead to node malfunction.
 
-Parameter `min-ephemeral-port-number` could be used to distinguish incoming connections. For additional information please refer the [Ephemeral port](https://en.wikipedia.org/wiki/Ephemeral_port) article.
-
 Parameter `max-unverified-peers` could be used to change the maximum size of the buffer to store information about peers during handshake process.
 
 Use `peers-broadcast-interval` parameter to set the period of time between broadcasts of known peers list to other nodes. 
 
-Using `black-list-threshold` parameter it could be set the number of incorrect packets received from a peer before sending it to the blacklist.
-
-Parameter `unrequested-packets-threshold` could be used to set the number of unrequested packets received from a peer before blacklisting it.
+Using `handshake-timeout` parameter it is possible to set time period to wait for reply during handshake. In case of no reply the peer will be blacklisted.
 
 In `upnp` section you can set the UPnP settings. Actually, those settings are useful only if you ran your Waves node on the home network where the node could ask your router to establish a tunnel. By default, this functionality is disabled. Use `enable` parameter of `upnp` to enable this functionality.
 
@@ -393,7 +410,7 @@ Use `file` parameter to set the path to the wallet file. By default, the path to
 
 Parameter `password` could be used to set the password string to protect the wallet file.
 
-Using `seed` parameter you could recreate an existing walled on a new node. Provide the BASE58 string of your seed here. If you don't have any existing wallet leave this parameter empty and start the node. During the first run, the application will create a new wallet with a random seed for you. In this case, the seed will be displayed in the application log. If you miss it or if you don't want to check the log files, it will also be available in REST API using the wallet/seed method.
+Using `seed` parameter you could recreate an existing walled on a new node. Provide the BASE58 string of your seed here. If you don't have any existing wallet comment out this parameter and start the node. During the first run, the application will create a new wallet with a random seed for you. In this case, the seed will be displayed in the application log. If you miss it or if you don't want to check the log files, it will also be available in REST API using the wallet/seed method.
 
 ***
 Attention!
@@ -408,7 +425,13 @@ It's recommended to remove the seed from the configuration file immediately afte
 
 Here you can select the blockchain type or create your own blockchain.
 
-Use `file` parameter to set the location of blockchain data. 
+Use `blockchain-file` parameter to set the location of the file in which blocks are stored.
+
+Parameter `state-file` used to set the location of the file in which accounts are stored.
+
+In `checkpoint-file` parameter stored a location of file with received checkpoints.
+
+You can change the number of blocks stored in memory using parameter `minimum-in-memory-diff-blocks`. 
 
 Using `type` parameter you can select the blockchain type. Three choices are available: TESTNET, MAINNET and CUSTOM. 
 For TESTNET or MAINNET types, parameters of blockchain are built in the application so you don't have to configure them. But if you select CUSTOM blockchain type you have to provide the `custom` configuration section (which is commented out in the example). 
@@ -439,7 +462,7 @@ In this section, you can configure the public key for checkpoints verification s
 
 ### Fees settings
 
-In `fees` section you can configure the forging (mining) fees for your node. Every incoming unverified transaction is checked against the fees settings. And if the fee in the transaction is less than the fee in settings this transaction won't be processed by the node. So, using this setting you can reject unwanted transactions or try to maximise your forging income. 
+In `fees` section you can configure the forging (mining) fees for your node. Every incoming unverified transaction is checked against the fees settings. And if the fee in the transaction is less than the fee in settings this transaction won't be processed by the node. So, using this setting you can reject unwanted transactions or try to maximize your forging income. 
 
 It's possible to pay a fee for transactions processing not only in WAVES but also in different assets. But if you want to pay a fee in an asset you have to convince node owners to receive the fee in this asset. In turn, the node owner can configure the node to accept a fee in the asset. 
 
@@ -469,7 +492,9 @@ Using `min-order-fee` parameter it's possible to set the minimum required fee to
 
 Use `order-match-tx-fee` parameter to set the transaction fee of order match transactions created by the matcher. 
 
-In `journal-directory` and `snapshots-directory` parameters, you can set the location of matcher's data. 
+Parameter `matcher-direcotory` could be used to set the location of matcher's files.
+
+In `journal-directory`, `snapshots-directory` and `order-history-file` parameters, you can set the location of matcher's data. 
 
 Use `snapshots-interval` parameter to change the period of time between snapshots of matcher's state. 
 
@@ -504,22 +529,20 @@ Below you can find an example of setting assets pairs.
          {amountAsset = "2xnE3EdpqXtFgCP156qt1AbyjpqdZ5jGjWo3CwTawcux", priceAsset = "HyFJ3rrq5m7FxdkWtQXkZrDat1F7LjVVGfpSkUuEXQHj"}
        ]
 
+Parameter `max-timestamp-diff` is used to set the maximum allowed time difference between order and local matcher's time.
+
+Parameters `blacklisted-assets` and `blacklisted-names` could be used to blacklist assets from DEX.
+
 ### Miner settings
 
 In section `miner` it is possible to configure parameters of the new blocks generator.
 
 Use `enable` parameter to enable or disable block generation on the node. By default, it's enabled, but if you disable it your node won't try to generate new blocks (won't mine). 
 
-Parameter `offline` could be used to enable mining on the disconnected node. Generally, it's a bad idea to enable it, but it could be useful on custom blockchains with a limited number of nodes.
+Use `quorum` parameter to set the minimum required number of connected peers to enable and start mining of new blocks. It defaults to 1, so your node will start mining as soon as it connects to the first peer in the P2P network. Setting this parameter to 0 will enable off-line generation.
 
-Use `quorum` parameter to set the minimum required number of connected peers to enable and start mining of new blocks. It defaults to 1, so your node will start mining as soon as it connects to the first peer in the P2P network.
-
-Parameter `generation-delay` could be used to set the delay between attempts to mine a new block. Setting this delay small won't give you faster block generation, but increase the CPU consumption in unsuccessful attempts to mine a block.
-
-Using `interval-after-last-block-then-generation-is-allowed` parameter you tune your node's blocks download and generation behaviour. 
+Using `interval-after-last-block-then-generation-is-allowed` parameter you tune your node's blocks download and generation behavior. 
 By default, it set to 1 day, which means that your node won't start block generation until it has the last block in the local blockchain not older than 1 day. So, using this parameter you order you node to actualize the blockchain before starting to generate new blocks. Actually, it works only after long node shutdowns. 
-
-Parameter `tf-like-scheduling` should be set to "yes" because it's the only correct way of mining. 
 
 ### REST API settings
 
@@ -561,13 +584,13 @@ Parameter `max-chain-length` is used to set the size of the buffer that stores b
 
 If parameter `load-entire-chain` is set, the node will try to download entire requested chain of blocks. 
 
-If you want your node to download blocks only from peer it requested, set parameter `pin-to-initial-peer`. In this case, the node will discard blocks incoming from other peers if it already requested them from one. 
-
 Parameter `synchronization-timeout` could be used to set the timeout on block download operation.
+
+If you want your node to download blocks only from peer it requested, set parameter `pin-to-initial-peer`. In this case, the node will discard blocks incoming from other peers if it already requested them from one. 
 
 Use `retries-before-blacklisting` parameter to set the number of attempts to download blocks from peer before sending this peer to blacklist if it fails. 
 
-Parmeter `operation-retires` could be used to set the number of attempts to perform on other synchronization operations.
+Parameter `operation-retires` could be used to set the number of attempts to perform on other synchronization operations.
 
 Use parameter `score-broadcast-interval` to set the interval between score broadcasts to the P2P network.
 
@@ -575,4 +598,4 @@ Use parameter `score-ttl` to set the time-to-live interval of broadcasted score 
 
 ### UTX pool settings
 
-In this section, you can change the size of unconfirmed transactions pool (`size` parameter) and time interval between broadcasts of a random unconfirmed transaction from the pool to the P2P network (`broadcast-interval` parameter).
+In this section, you can change the size of unconfirmed transactions pool (`max-size` parameter) and maximum age of transactions allowed to UTX (`max-transaction-age`).
