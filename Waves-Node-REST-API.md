@@ -38,9 +38,10 @@ Contents
   * [Account transactions](#get-transactionsaddressaddresslimitlimit)
   * [Unconfirmed transactions](#get-transactionsunconfirmed)
 * [Peers](#peers)
-  * [Connected peers](#connected-peers)
-  * [Blacklisted peers](#blacklisted-peers)
-  * [All known peers](#all-known-peers)
+  * [Connect](#post-peersconnect)
+  * [Connected peers](#get-peersconnected)
+  * [Blacklisted peers](#get-peersblacklisted)
+  * [All known peers](#get-peersall)
 * [Blocks](#blocks)
   * [Current blockchain height](#get-blocksheight)
   * [Last block](#get-blockslast)
@@ -1005,7 +1006,18 @@ Return a list of unconfirmed transactions in the node pool.
 ```
 
 ## Peers
-### Connected peers
+### POST /peers/connect
+Connect to peer.
+
+**Request:**
+```json
+{
+	"host":"127.0.0.1",
+	"port":"9084"
+}
+```
+
+### GET /peers/connected
 Returns list of all currently connected peers to the node.
 
 **Response JSON example:**
@@ -1028,10 +1040,10 @@ Returns list of all currently connected peers to the node.
 }
 ```
 
-### Blacklisted peers
+### GET /peers/blacklisted
 Returns list of all currently blacklisted peers to the node.
 
-### All known peers
+### GET /peers/all
 Returns list of all ever known not blacklisted peers with publicly available declared address.
 
 ## Blocks   
