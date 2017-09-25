@@ -60,7 +60,7 @@ Below you can find a complete Waves Node configuration file. This is the default
         # How long peer stays in blacklist after getting in it
         black-list-residence-time = 1m
 
-        # How many network inbound network connections can be made
+        # Number of inbound network connections
         max-inbound-connections = 30
 
         # Number of outbound network connections
@@ -265,7 +265,7 @@ Below you can find a complete Waves Node configuration file. This is the default
         # enables "off-line generation".
         quorum = 1
 
-        # Enable block generation only in the last block is not older the given period of time
+        # Enable block generation only in the last block if not older the given period of time
         interval-after-last-block-then-generation-is-allowed = 1d
       }
 
