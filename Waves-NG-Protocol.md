@@ -7,8 +7,8 @@ Blockchain Systems can process transactions and the maximum rate of these transa
 
 # Waves-NG Solution
 
-Waves addresses this issue by allowing miner to continuosly farm a block during his time of mining.
-This continuosly increasing block is called *liquid block*, which becomes immutable when next block refecrencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The proccess of creating *liquid block* goes as follows:
+Waves addresses this issue by allowing miner to continuously farm a block during time of mining.
+This continuously increasing block is called *liquid block*, which becomes immutable when next block refecrencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The proccess of creating *liquid block* goes as follows:
  - When miner node observes it has the right to create a block, it creates and sends *keyBlock*, which is regularly just an empty block. 
  - After that, it creates and sends *microblock*s every 3 seconds. *Microblock* is very similar to regular block: it's a non-empty pack of transactions, which references its parent: previous *microblock* or *keyblock*. 
  - *Microblocks* are continously mined and propogated to network until a new *keyblock*, referencing current *liquidBlock* appears.
