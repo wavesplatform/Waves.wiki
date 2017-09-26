@@ -927,7 +927,7 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 }
 ```
 
-##Transactions
+## Transactions
 ### GET /transactions/info/{id}
 Return transaction data by transaction ID.
 
