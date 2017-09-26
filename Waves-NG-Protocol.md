@@ -9,7 +9,7 @@ Blockchain Systems can process transactions and the maximum rate of these transa
 
 Waves addresses this issue by allowing miner to continuosly farm a block during his time of mining.
 This continuosly increasing block is called *liquid block*, which becomes immutable when next block refecrencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The proccess of creating *liquid block* goes as follows:
- - When miner node observes it has the right to create a block, it now creates and sends *keyBlock*, which is regularly just an empty block. 
+ - When miner node observes it has the right to create a block, it creates and sends *keyBlock*, which is regularly just an empty block. 
  - After that, it creates and sends *microblock*s every 3 seconds. *Microblock* is very similar to regular block: it's a non-empty pack of transactions, which references its parent: previous *microblock* or *keyblock*. 
  - *Microblocks* are continously mined and propogated to network until a new *keyblock*, referencing current *liquidBlock* appears.
 
@@ -38,7 +38,7 @@ Next miner can reference **ANY** of these ids in its *keyBlock*.
 
 # Economy
 
-For a miner, it might seem a good idea to reference `KEYBLOCK` from previous example and pack all txs from microblocks to its own (micro)block(s). In order to make 'stealing' transactions less profitable than referencing the best known version of liquid block(= the last known microblock), we change the mechanics of fees: Upon activating NG, miner will recieve 40% of fees from the block it creates and 60% of fees from the block he references.
+For a miner, it might seem a good idea to reference `KEYBLOCK` from previous example and pack all txs from microblocks to its own (micro)block(s). In order to make 'stealing' transactions less profitable than referencing the best known version of liquid block(= the last known microblock), we change the mechanics of fees: After activating NG, miner will recieve 40% of fees from the block it creates and 60% of fees from the block he references.
 
 # Related Protocol Changes
 
@@ -54,3 +54,4 @@ liquid block in the resulting blockchain):
  - Microblock mining interval(`microBlockInterval`, default = 3s). 
  - Max amount of transactions per microblock(`maxTransactionsInMicroBlock`, default = 200).
  - Miner will try to reference the best known microblock with at least `minMicroBlockAge` age(default = 3s). This is required in order for miner to reference already-propogated block so its keyblock doesn't get orphaned.
+ - Microblock synchronization mechanism can be tuned with `waitResponseTimeout`(default = 2s) ,`processedMicroBlocksCacheTimeout`(default = 10s), `invCacheTimeout`(default = 10s) whcich are basically time of awaiting a microblock and times to cache a processed microblock ids and a list of nodes which have a microblock(by id).
