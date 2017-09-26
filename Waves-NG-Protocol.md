@@ -55,3 +55,9 @@ liquid block in the resulting blockchain):
  - Max amount of transactions per microblock(`maxTransactionsInMicroBlock`, default = 200).
  - Miner will try to reference the best known microblock with at least `minMicroBlockAge` age(default = 3s). This is required in order for miner to reference already-propogated block so its keyblock doesn't get orphaned.
  - Microblock synchronization mechanism can be tuned with `waitResponseTimeout`(default = 2s) ,`processedMicroBlocksCacheTimeout`(default = 10s), `invCacheTimeout`(default = 10s) whcich are basically time of awaiting a microblock and times to cache a processed microblock ids and a list of nodes which have a microblock(by id).
+
+# API changes
+
+- Upon applying every microblock, last block gets changed, which means `/blocks/last` and `/blocks/at/...` will reflect that.
+- `/peers/blacklisted` now expose ban reason, one can clear a node's blacklist via `/peers/clearblacklist`
+- `/debug/` and `/consensus/` section are expanded, *stateHash* doesn't take *liquid block* into consideration.
