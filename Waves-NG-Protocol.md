@@ -44,4 +44,13 @@ For a miner, it might seem a good idea to reference `KEYBLOCK` from previous exa
 
 - New block version(=3) which can contain up tp 65535 transactions.
 - By default miners will first create an empty keyblock. It's a regular block, propogated by `BlockForged` message, but it now gets broadcasted if it's empty.
-- Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`). It later can be requested via `MicroBlockRequest` and recieved back within `MicroBlockResponse`.
+- Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`). It later can be requested via `MicroBlockRequest` and recieved back within `MicroBlockResponse`. Microblocks will be re-requested from other node which has it if a node doesn't respond.
+
+# Configuration
+
+The following miner parameters can be tuned(though it's best not to change them in order to maximize final version of your 
+liquid block in the resulting blockchain):
+ - KeyBlock size(`maxTransactionsInKeyBlock`, default = 0). If changed, it won't be rebroadcasted and the usual extension-requesting mechanics will be used.
+ - Microblock mining interval(`microBlockInterval`, default = 3s). 
+ - Max amount of transactions per microblock(`maxTransactionsInMicroBlock`, default = 200).
+ - Miner will try to reference the best known microblock with at least `minMicroBlockAge` age(default = 3s). This is required in order for miner to reference already-propogated block so its keyblock doesn't get orphaned.
