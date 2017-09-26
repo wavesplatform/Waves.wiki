@@ -929,11 +929,11 @@ Publish signed payment (created via `/waves/create-signed-payment`) to the netwo
 
 ##Transactions
 ### GET /transactions/info/{id}
-Return transaction data by transaction ID (signature or hash).
+Return transaction data by transaction ID.
 
 **Request params:**
 ```
-"signature" - Transaction ID
+"id" - Transaction ID
 ```
 
 **Response JSON example:**
