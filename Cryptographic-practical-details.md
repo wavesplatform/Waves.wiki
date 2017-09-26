@@ -20,7 +20,7 @@ In fact, seed can be any array of bytes, but for ease of memorization lite walle
 
 For example, seed string `manage manual recall harvest series desert melt police rose hollow moral pledge kitten position add` after reading as UTF-8 bytes and encoding them to Base58 string are coded as `xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q`.
 
-A seed string is involved with the creation of private keys. To create private key, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `blake2b256(keccak256(bytes))`.  This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. 
+A seed string is involved with the creation of private keys. To create private key, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `keccak256(blake2b256(bytes))`.  This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. 
 
 Then this bytes hash passed in the method of creating a pair of public and private key of `Curve25519` algorithm. 
 
