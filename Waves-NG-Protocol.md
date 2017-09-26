@@ -10,7 +10,7 @@ Blockchain Systems can process transactions and the maximum rate of these transa
 Waves addresses this issue by allowing miner to continuosly farm a block during his time of mining.
 This continuosly increasing block is called *liquid block*, which becomes immutable when next block refecrencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The proccess of creating *liquid block* goes as follows:
  - When miner node observes it has the right to create a block, it now creates and sends *keyBlock*, which is regularly just an empty block. 
- - After that, it creates and sends *microblock*s every 3 seconds. *Microblock* is very similar to regular block: it's a pack of transactions, which references its parent: previous *microblock* or *keyblock*. 
+ - After that, it creates and sends *microblock*s every 3 seconds. *Microblock* is very similar to regular block: it's a non-empty pack of transactions, which references its parent: previous *microblock* or *keyblock*. 
  - *Microblocks* are continously mined and propogated to network until a new *keyblock*, referencing current *liquidBlock* appears.
 
 # Microblock Structure
@@ -33,3 +33,15 @@ We have 4 versions of last block:
 | `MICRO1.totalResBlockSig` | tx1,tx2 |
 | `MICRO2.totalResBlockSig` | tx1,tx2,tx3,tx4 |
 | `MICRO3.totalResBlockSig` | tx1,tx2,tx3,tx4,tx5,tx6 |
+
+Next miner can reference **ANY** of these ids in its *keyBlock*.
+
+# Economy
+
+For a miner, it might seem a good idea to reference `KEYBLOCK` from previous example and pack all txs from microblocks to its own (micro)block(s). In order to make 'stealing' transactions less profitable than referencing the best known version of liquid block(= the last known microblock), we change the mechanics of fees: Upon activating NG, miner will recieve 40% of fees from the block it creates and 60% of fees from the block he references.
+
+# Related Protocol Changes
+
+- New block version(=3) which can contain up tp 65535 transactions.
+- By default miners will first create an empty keyblock. It's a regular block, propogated by `BlockForged` message, but it now gets broadcasted if it's empty.
+- Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`). It later can be requested via `MicroBlockRequest` and recieved back within `MicroBlockResponse`.
