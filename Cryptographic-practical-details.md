@@ -43,7 +43,7 @@ Account seed bytes before apply hash function
 
 Account seed
 ```
-68pUDh8ZUts2WAyc4ia9SwBEfphVxrUYtGkbLu1NJdtb
+H4do9ZcPUASvtFJHvESapnxfmQ8tjBXMU7NtUARk9Jrf
 ```
 
 Created private key
