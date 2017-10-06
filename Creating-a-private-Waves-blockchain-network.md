@@ -6,7 +6,7 @@
 genesis-generator {
   network-type: "L" # your custom network identifier byte
 
-  initial-balance: 10000000000000000 # initial balance in waveslets
+  initial-balance: 10000000000000000 # initial balance in wavelets
   base-target: 153722867 # the initial complexity parameter
   average-block-delay: 60s # average block delay
   timestamp: 1500635421931 # comment this to use the current time
