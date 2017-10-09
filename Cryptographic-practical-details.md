@@ -39,7 +39,12 @@ Account seed bytes before apply hash function
 1111xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q
 ```
 
-Account seed
+blake2b256(bytes)
+```
+6sKMMHVLyCQN7Juih2e9tbSmeE5Hu7L8XtBRgowJQvU7
+```
+
+Account seed ( keccak256(blake2b256(account seed)) )
 ```
 H4do9ZcPUASvtFJHvESapnxfmQ8tjBXMU7NtUARk9Jrf
 ```
