@@ -45,7 +45,7 @@ When a new `Order` is submitted to the Matcher all its fields are validated:
 1. `maxTimestamp` should be > now and < than 30 days in the future
 1. `signature` should be valid with regards to sender's public key
 
-\* `MaxAmount = 10^16`
+\* `MaxAmount = 10^18`
 
 Additionally, the `Order` is validated based on internal **Matcher** state:
 
