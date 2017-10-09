@@ -29,12 +29,12 @@ Brainwallet seed string
 manage manual recall harvest series desert melt police rose hollow moral pledge kitten position add
 ```
 
-As UTF-8 bytes encoded in Base58
+As UTF-8 bytes encoded
 ```
 xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q
 ```
 
-Account seed bytes before apply hash function
+Account seed bytes with nonce 0 before apply hash function in Base58
 ```
 1111xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q
 ```
