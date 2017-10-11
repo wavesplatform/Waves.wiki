@@ -44,7 +44,7 @@ For a miner, it might seem a good idea to reference `KEYBLOCK` from previous exa
 
 - New block version(=3) which can contain up tp 65535 transactions and doesn't require transaction sorting.
 - By default miners will first create an empty keyblock. It's a regular block, propogated by `BlockForged` message, but it now gets broadcasted if it's empty.
-- Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`) `MicroBlockInv` contains verifiable signature to prevent node from being flooded. It later can be requested via `MicroBlockRequest` and recieved back within `MicroBlockResponse`. Microblocks will be re-requested from other node which has it if a node doesn't respond.
+- Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`) `MicroBlockInv` contains verifiable signature to prevent node from being flooded. Microblock will be requested afterwards via `MicroBlockRequest` and recieved back within `MicroBlockResponse`. Microblocks will be re-requested from other node which has it if a node doesn't respond.
 
 # Configuration
 
