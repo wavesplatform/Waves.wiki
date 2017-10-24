@@ -445,10 +445,8 @@ Array of JSON Objects:
 }]
 ```
 
-
 ## Private Functions
-All private functions bellow require API Key to be provided in every HTTP request as `api_key` header.
-That key should correspond with `apiKeyHash` setting in the .json configuration file.  
+All private functions bellow require API Key to be provided in every HTTP request as `api_key` header. The default value is `ridethewaves!`. Securely hashed header value is stored in `rest-api.api-key-hash` setting in the waves.conf configuration file. See [/utils/hash/secure](#post-utilshashsecure) for more information on how to obtain a secure hash.
 
 ### POST /assets/issue
 Issue a new Asset for an address that exists in the node's wallet.
