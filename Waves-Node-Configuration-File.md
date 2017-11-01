@@ -237,6 +237,9 @@ Below you can find a complete Waves Node configuration file. This is the default
         # Snapshots creation interval
         snapshots-interval = 1d
 
+        # Invalid/Expired orders cleanup interval
+        order-cleanup-interval = 5m
+
         # Maximum allowed amount of open orders
         max-open-orders = 1000
 
@@ -497,6 +500,8 @@ Parameter `matcher-direcotory` could be used to set the location of matcher's fi
 In `journal-directory`, `snapshots-directory` and `order-history-file` parameters, you can set the location of matcher's data. 
 
 Use `snapshots-interval` parameter to change the period of time between snapshots of matcher's state. 
+
+Use `order-cleanup-interval` parameter to adjust how often clean up of expired orders occurs. 
 
 Using `max-open-orders` parameter you can limit the number of unmatched orders stored in the matcher.
 
