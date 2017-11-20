@@ -346,7 +346,7 @@ The transaction's signature is calculated from the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x10) | Byte | 0 | 1 |
+| 1 | Transaction type (0x0a) | Byte | 0 | 1 |
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Alias object length (N) | Short | 33 | 2 |
 | 4 | Alias object bytes | Bytes | 35 | N |
@@ -358,7 +358,7 @@ The transaction's signature is calculated from the following bytes:
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x10) | Byte | 0 | 1 |
+| 1 | Transaction type (0x0a) | Byte | 0 | 1 |
 | 2 | Sender's public key | Bytes | 1 | 32 |
 | 3 | Alias object length (N) | Short | 33 | 2 |
 | 4 | Alias object bytes | Bytes | 35 | N |
