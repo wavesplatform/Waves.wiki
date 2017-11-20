@@ -718,7 +718,7 @@ Creates signed lease cancel transaction.
 ```
 "senderPublicKey" - Sender account's public key, Base58-encoded
 "fee" - Amount of transaction fee
-"leaseId" - lease id for cancel
+"txId" - lease id for cancel
 "timestamp" - Transaction timestamp
 "signature" - Signature of all transaction data, Base58-encoded
 ```
@@ -730,7 +730,7 @@ Creates signed lease cancel transaction.
   "fee" : 500000000,
   "timestamp" : 1495625418143,
   "signature" : "2SUmFj4zo7NfZK7Xoqvqh7m7bhzFR8rT7eLtqe9Rrp18ugFH9SSvoTx1BtekWhU7PN1uLrnQCpJdS8JhmcBAjmb9",
-  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+  "txId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
 }
 ```
 
@@ -744,7 +744,7 @@ Creates signed lease cancel transaction.
   "fee" : 500000000,
   "timestamp" : 1495625418143,
   "signature" : "2SUmFj4zo7NfZK7Xoqvqh7m7bhzFR8rT7eLtqe9Rrp18ugFH9SSvoTx1BtekWhU7PN1uLrnQCpJdS8JhmcBAjmb9",
-  "leaseId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
+  "txId" : "CYPYhYe9M94t958Nsa3DcYNBZTURwcFgQ3ojyjwEeZiK"
 }
 ```
 
