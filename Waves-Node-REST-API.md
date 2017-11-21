@@ -290,7 +290,7 @@ Burn quantity of the Asset. Publish signed Asset burn transaction to the network
 "assetId" - Asset ID previously issued, Base58-encoded
 "senderPublicKey" - Sender account's public key, Base58-encoded
 "fee" - Transaction fee for Asset issue, min = 100000
-"amount" - amount of asset'lets to burn (number of indivisible pieces of assets)
+"quantity" - amount of asset'lets to burn (number of indivisible pieces of assets)
 "timestamp" - Transaction timestamp
 "signature" - Signature of all transaction data, Base58-encoded
 ```
