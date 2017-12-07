@@ -2,8 +2,6 @@
 = Waves Features Activation Protocol
 
 
-IMPORTANT: This is work in progress
-
 NOTE: This feature is available since version 0.8.0
 
 
@@ -30,11 +28,11 @@ After a defined period (number of blocks) approved feature became __Activated__.
 == Voting
 
 Voting is performed by miners. If miner supports some feature and wants to vote "yes" it has to put its number (ID) in the list of supported features in the configuration file. From now on every block forged by this miner will contain the IDs of supported features.
-Every 10000 blocks (this number may differ on other blockchains) the node sums up the number of blocks with support for a feature. If a feature was supported in more than 90% of blocks during the last calculation period it became __Approved__. Otherwise, the voting continues and could take another voting period (10k blocks for Mainnet) or more.
+Every 5000 blocks (this number may differ on other blockchains) the node sums up the number of blocks with support for a feature. If a feature was supported in more than 80% of blocks during the last calculation period it became __Approved__. Otherwise, the voting continues and could take another voting period (5k blocks for Mainnet) or more.
 
 If the node sees that a new feature was approved, but the node does not implement it, it will log the warning message about the upcoming activation of an unsupported feature.
 
-Before an approved feature become  __Activated__ another 10000 blocks have to pass. This period intended for the update of non-mining nodes to a new version.
+Before an approved feature become  __Activated__ another 5000 blocks have to pass. This period intended for the update of non-mining nodes to a new version.
 
 If a new feature was activated but the node was not updated to support it, the node will shutdown itself (default behavior) and log the error about activation of the unsupported feature.
 
@@ -67,8 +65,8 @@ In response, the JSON that describes the current state of features will be retur
 ----
 {
     "height": 678929,
-    "approvalInterval": 10000,
-    "approvalThreshold": 9000,
+    "approvalInterval": 5000,
+    "approvalThreshold": 4000,
     "nextCheck": 680000,
     "features": [
         {
@@ -85,13 +83,13 @@ In response, the JSON that describes the current state of features will be retur
             "id": 3,
             "blockchainStatus": "VOTING",
             "nodeStatus": "SUPPORTED",
-            "supportBlocks": 7892,
+            "supportBlocks": 2892,
         },
         {
             "id": 4,
             "blockchainStatus": "VOTING",
             "nodeStatus": "UNSUPPORTED",
-            "supportBlocks": 7892
+            "supportBlocks": 2892
         }
     ]
 }
@@ -115,8 +113,8 @@ In version 1.0.0 a new cool feature was introduced. It has ID 123.
 
 Mining pool 'SuperMiners' with a total stake of 40% supports the feature. Administrator of 'SuperMiners' updates the node from version 0.9.9 to 1.0.0. And adds 123 to the list of supported features in the configuration file. 'SuperMiners' node starts to put ID 123 into each mined block since height 1228765. But no other miners supported the feature but some of them updated their nodes to version 1.0.0.
 
-At block number 1230000 nodes calculated that only 50% of blocks contains support for feature 123. So, the status of feature stays unchanged, the voting was unsuccessful for the period and it continues.
+At block number 1235000 nodes calculated that only 50% of blocks contains support for feature 123. So, the status of feature stays unchanged, the voting was unsuccessful for the period and it continues.
 
-During the next 10000 blocks 'SuperMiners' convinced few smaller miners to support the feature. On block 1240000 it turns out that the feature is supported in 9102 of last 10000 blocks. That means 91%. So, the status of the feature changed to approved. At this moment nodes that run on version 0.9.9 and earlier warn their owners about the approval of an unsupported feature.
+During the next 5000 blocks 'SuperMiners' convinced few smaller miners to support the feature. On block 1240000 it turns out that the feature is supported in 4102 of last 5000 blocks. That means 91%. So, the status of the feature changed to approved. At this moment nodes that run on version 0.9.9 and earlier warn their owners about the approval of an unsupported feature.
 
-At block 1250000 the feature number 123 will be activated and nodes version 1.0.0 and above start use it. Nodes on earlier versions will stop working.
+At block 1245000 the feature number 123 will be activated and nodes version 1.0.0 and above start use it. Nodes on earlier versions will stop working.
