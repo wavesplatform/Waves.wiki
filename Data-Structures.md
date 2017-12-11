@@ -123,29 +123,6 @@ The signature is calculated from the following bytes:
 | 3 | Recipient's address | Bytes | 20 | 26 |
 | 4 | Amount | Long | 12 | 8 |
 
-#### Payment transaction
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (2) | Byte | 0 | 1 |
-| 2 | Timestamp | Long | 1 | 8 |
-| 3 | Sender's public key | Bytes | 9 | 32 |
-| 4 | Recipient's address | Bytes | 41 | 26 |
-| 5 | Amount | Long | 67 | 8 |
-| 6 | Fee | Long | 75 | 8 |
-| 7 | Signature | Bytes | 83 | 64 |
-
-The signature is calculated from the following bytes:
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (2) | Int | 0 | 4 |
-| 2 | Timestamp | Long | 4 | 8 |
-| 3 | Sender's public key | Bytes | 12 | 32 |
-| 4 | Recipient's address | Bytes | 44 | 26 |
-| 5 | Amount | Long | 70 | 8 |
-| 6 | Fee | Long | 78 | 8 |
-
 #### Issue transaction
 
 | # | Field name | Type | Position | Length |
