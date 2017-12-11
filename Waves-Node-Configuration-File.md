@@ -335,7 +335,7 @@ Using parameter `directory` it is possible to set a path to the base application
 
 ***
 
-If you want to change waves directory in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini`
+If you want to change waves directory in ubuntu packages you should change it using `-J-Dwaves.directory=path` in `/etc/waves/application.ini` and `/lib/systemd/system/waves.service`. You can override any JVM start parameter in `waves.service`, it has priority.
 
 ***
 
