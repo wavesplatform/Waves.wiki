@@ -44,16 +44,6 @@ Reissue transaction is valid then:
 1. Transaction's fee is positive, in other case _InsufficienFee_ result will be returned.
 1. Transaction's signature is valid, otherwise _InvalidSignature_ validation result is returned.
 
-## Payment transaction
-
-Payment transaction is valid then:
-
-1. Recipient's address is valid. Otherwise _InvalidAddress_ validation result is returned.
-1. Amount is positive, otherwise _NegativeAmount_ validation result is returned.
-1. Transaction's fee is positive, in other case _InsufficientFee_ validation result is returned.
-1. Adding fee to amount does not lead to Long overflow. In case of Long overflow _OverflowError_ validation result will be returned.
-1. Transaction's signature is valid. If not, _InvalidSignature_ is returned.
-
 # Block validations
 
 Block is valid then:
@@ -87,7 +77,6 @@ Block's transactions are valid then:
 Transactions are valid then:
 
 1. Transaction is valid by transaction validation rules.
-1. If transaction type is PaymentTransaction transaction creation time should be more then creation time of the last transaction of the same type on payer's account. This rule works only after 1477958400000 on Testnet and after 1479168000000 on Mainnet. This rule works only for PaymentTransactions.
 1. Transaction creation time more then block's creation time no more then on _MaxTimeForUnconfirmed_ (90 minutes). This limitation works always on Testnet and only after 1479168000000 on Mainnet.
 1. Application of transaction to accounts should not lead to temporary negative balance. This rule works after 1479168000000 on Mainnet and after 1477958400000 on Testnet.
 1. Changes made by transaction should be sorted by their amount. This rule works on both Mainnet and Testnet after 1479416400000.
