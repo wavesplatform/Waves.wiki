@@ -179,9 +179,6 @@ Below you can find a complete Waves Node configuration file. This is the default
 
       # Transaction fees for different types of transactions
       fees {
-        payment {
-          WAVES = 100000
-        }
         issue {
           WAVES = 100000000
         }
