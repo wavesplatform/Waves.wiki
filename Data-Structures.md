@@ -342,29 +342,6 @@ The transaction's signature is calculated from the following bytes:
 | 5 | Fee | Long | 35 + N | 8 |
 | 6 | Timestamp | Long | 43 + N | 8 |
 
-#### Make asset name unique transaction
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x11) | Byte | 0 | 1 |
-| 2 | Network byte | Byte | 1 | 1 |
-| 3 | Sender's public key | Bytes | 2 | 32 |
-| 4 | Asset ID | Bytes | 34 | 32 |
-| 5 | Fee | Long | 66 | 8 |
-| 6 | Timestamp | Long | 74 | 8 |
-| 7 | Signature | Bytes | 82 | 32 |
-
-The transaction's signature is calculated from the following bytes:
-
-| # | Field name | Type | Position | Length |
-| ---: | :--- | :---: | ---: | ---: |
-| 1 | Transaction type (0x11) | Byte | 0 | 1 |
-| 2 | Network byte | Byte | 1 | 1 |
-| 3 | Sender's public key | Bytes | 2 | 32 |
-| 4 | Asset ID | Bytes | 34 | 32 |
-| 5 | Fee | Long | 66 | 8 |
-| 6 | Timestamp | Long | 74 | 8 |
-
 ## Network messages
 
 ### Network message structure
