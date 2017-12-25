@@ -34,6 +34,8 @@ Contents
   * [Transaction Info](#get-transactionsinfoid)
   * [Account transactions](#get-transactionsaddressaddresslimitlimit)
   * [Unconfirmed transactions](#get-transactionsunconfirmed)
+  * [Sign transaction](#post-transactionssign)
+  * [Broadcast transaction](#post-transactionsbroadcast)
 * [Peers](#peers)
   * [Connect](#post-peersconnect)
   * [Connected peers](#get-peersconnected)
