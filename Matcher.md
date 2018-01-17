@@ -117,7 +117,7 @@ It contains the following fields:
 
 ## Order Book
 ```http
-GET /matcher/orderBook
+GET /matcher/orderBook/{{asset1}}/{{asset2}}
 ```
 
 Get Order Book for a given Asset Pair.
@@ -126,8 +126,8 @@ Get Order Book for a given Asset Pair.
 
 | Field name | Type | Description |
 | :--- | :--- | :--- |
-| asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair that is not WAVES|
-| asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair or empty if it is WAVES|
+| asset1 | Array[Byte] Base58-encoded   | One of the asset in Asset Pair, or empty if it is WAVES|
+| asset2 | Array[Byte] Base58-encoded (*optional*)  | Another asset in Asset Pair, or empty if it is WAVES|
 | depth | Int (*optional*)  | Limit the number of bid/ask levels returned. MaxDepth = 50 |
 
 
@@ -213,4 +213,3 @@ POST /matcher/orders/cancel
 | fee | Long | Fee for Asset transaction, min = 100000 (WAVElets) |
 | timestamp | Long | UNIX timestamp in millisec |
 | signature | Array[Byte] | Signature of all transaction data |
-
