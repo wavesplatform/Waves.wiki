@@ -346,7 +346,7 @@ The transaction's signature is calculated from the following bytes:
 
 ### Network message structure
 
-All network messages shares the same structure except the Handshake.
+All network messages shares the same structure except the [Handshake](#handshake-message).
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
@@ -367,18 +367,17 @@ Handshake is used to start communication between two nodes.
 
 | # | Field name | Type | Position | Length |
 | ---: | :--- | :---: | ---: | ---: |
-| 1 | Packet length (BigEndian) | Int | 0 | 4 |
-| 2 | Application name length (N) | Byte | 4 | 1 |
-| 3 | Application name (UTF-8 encoded bytes) | Bytes | 5 | N |
-| 4 | Application version major | Int | 5 + N | 4 |
-| 5 | Application version minor | Int | 9 + N | 4 |
-| 6 | Application version patch | Int | 13 + N | 4 |
-| 7 | Node name length (M) | Byte | 17 + N | 1 |
-| 8 | Node name (UTF-8 encoded bytes) | Bytes | 18 + N | M |
-| 9 | Node nonce | Long | 18 + N + M | 8 |
-| 10 | Declared address length (K) or 0 if no declared address was set | Int | 26 + N + M | 4 |
-| 11 | Declared address bytes (if length is not 0) | Bytes | 30 + N + M | K |
-| 12 | Timestamp | Long | 30 + N + M + K | 8 |
+| 1 | Application name length (N) | Byte | 0 | 1 |
+| 2 | Application name (UTF-8 encoded bytes) | Bytes | 1 | N |
+| 3 | Application version major | Int | 1 + N | 4 |
+| 4 | Application version minor | Int | 5 + N | 4 |
+| 5 | Application version patch | Int | 9 + N | 4 |
+| 6 | Node name length (M) | Byte | 13 + N | 1 |
+| 7 | Node name (UTF-8 encoded bytes) | Bytes | 14 + N | M |
+| 8 | Node nonce | Long | 14 + N + M | 8 |
+| 9 | Declared address length (K) or 0 if no declared address was set | Int | 22 + N + M | 4 |
+| 10 | Declared address bytes (if length is not 0) | Bytes | 26 + N + M | K |
+| 11 | Timestamp | Long | 26 + N + M + K | 8 |
 
 ### GetPeers message
 
