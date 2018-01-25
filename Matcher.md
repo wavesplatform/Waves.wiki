@@ -18,7 +18,7 @@ A user initiates his willingness to buy or sell assets by creating, signing and 
 | receiveAssetId| Option[Array[Byte]]| Asset Id that creator wants to receive after exchange. Empty receiveAssetId means **WAVES** |
 | price         | Long               | Price for `Asset2` in `Asset1` * 10^8 |
 | amount        | Long               | Amount in `Asset1` |
-| maxTimestamp  | Long               | Max time of open order to live before execution. Currently, max is 1 month |
+| expiration    | Long               | Max time of open order to live before execution. Currently, max is 1 month |
 | matcherFee    | Long               | Fee which goes to Matcher for order matching (execution)
 | signature     | Array[Byte]        | Signature of all order data created by private key of sender
 
