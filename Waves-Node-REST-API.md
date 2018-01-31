@@ -959,6 +959,17 @@ and all the other parameters appropriate for a transaction of the given type.
  "alias": "ALIAS",
 }
 ```
+or
+```
+{
+  "type": 4,
+  "sender": "3MtrNP7AkTRuBhX4CBti6iT21pQpEnmHtyw",
+  "recipient": "3P8JYPHrnXSfsWP1LVXySdzU1P83FE1ssDa",
+  "amount": 1317209272,
+  "fee": 100000,
+  "attachment": "string"
+}
+```
 
 **Response JSON example**
 ```
