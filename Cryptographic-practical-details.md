@@ -4,7 +4,7 @@ This document describes how the algorithms used in the project to create private
 
 Briefly: in the project to create a cryptographic hashes used `Blake2b256` and` Keccak256` algorithms (in the form of hash chain and separately). `Curve25519` scheme applied to create and verify signatures. `Base58` is used to create the string form of bytes. If you want to create an application, you should find the implementation of these algorithms on your programming language.
 
-There are valid Curve25519 realization for different languages:
+There are valid Curve25519 realizations for different languages:
 - Java: https://github.com/signalapp/curve25519-java/
 - C: https://github.com/signalapp/curve25519-java/tree/master/android/jni
 - Python: https://github.com/tgalal/python-axolotl-curve25519
