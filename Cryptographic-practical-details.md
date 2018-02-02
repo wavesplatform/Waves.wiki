@@ -4,6 +4,12 @@ This document describes how the algorithms used in the project to create private
 
 Briefly: in the project to create a cryptographic hashes used `Blake2b256` and` Keccak256` algorithms (in the form of hash chain and separately). `Curve25519` scheme applied to create and verify signatures. `Base58` is used to create the string form of bytes. If you want to create an application, you should find the implementation of these algorithms on your programming language.
 
+There are valid Curve25519 realization for different languages:
+- Java: https://github.com/signalapp/curve25519-java/
+- C: https://github.com/signalapp/curve25519-java/tree/master/android/jni
+- Python: https://github.com/tgalal/python-axolotl-curve25519
+- JS: https://github.com/wavesplatform/curve25519-js
+
 # Bytes encoding Base58
 
 In order to ease human readable, all arrays of bytes in the project are encoded by Base58 algorithm with Bitcoin alphabet.
@@ -16,11 +22,11 @@ The bytes `[1, 2, 3, 4, 5]` are coded into the string `7bWpTW`.
 
 A seed string is a representation of entropy, from which you can re-create deterministically all the private keys for one wallet. It should be long enough so that the probability of selection was a unrealistic negligible.
 
-In fact, seed can be any array of bytes, but for ease of memorization lite wallet uses [Brainwallet](https://en.bitcoin.it/wiki/Brainwallet), to ensure that the seed is made up of words, that is easy to write down or remember. The app takes the UTF-8 bytes of the string and uses them to create keys and addresses.
+In fact, seed should be a array of bytes, but for ease of memorization lite wallet uses [Brainwallet](https://en.bitcoin.it/wiki/Brainwallet), to ensure that the seed is made up of words, that is easy to write down or remember. The app takes the UTF-8 bytes of the string and uses them to create keys and addresses.
 
 For example, seed string `manage manual recall harvest series desert melt police rose hollow moral pledge kitten position add` after reading as UTF-8 bytes and encoding them to Base58 string are coded as `xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q`.
 
-A seed string is involved with the creation of private keys. To create private key, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `keccak256(blake2b256(bytes))`. This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. Then this bytes hash passed in the method of creating a pair of public and private key of `Curve25519` algorithm. Some `Curve25519` libraries (as the one used in our project) have the `Sha256` hashing integrated, some not (such as most of c/c++/python libraries), so you may need to apply it manually.
+A seed string is involved with the creation of private keys. To create private key, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `keccak256(blake2b256(bytes))`. This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. Then this bytes hash passed in the method of creating a pair of public and private key of `Curve25519` algorithm. Some `Curve25519` libraries (as the one used in our project) have the `Sha256` hashing integrated, some not (such as most of c/c++/python libraries), so you may need to apply it manually. Note that private key is clamped, so not any random 32 bytes can be a valid private key.
 
 ## Example
 
