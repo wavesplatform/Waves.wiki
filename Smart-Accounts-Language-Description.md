@@ -13,7 +13,8 @@ Operations and constructs available are:
  - Calls to predefined functions via `(` `)`
 
 Avaliable data types are
- - `Int` 
+ - `Long` 
+ - `String`
  - `Boolean`
  - `ByteArray`
  - `Option[T]`
