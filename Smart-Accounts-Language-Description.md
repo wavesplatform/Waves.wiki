@@ -18,7 +18,7 @@ Avaliable data types are
  - Predefined non-recursive data structure like `Transaction`, `Block` etc
  - `Nothing` - "bottom type", no instance of this type can exist
 
-# Option[T]
+### Option[T]
 
 `Option[T]` can be represented as 
  - `Some(t)` for any `t` of type `T` 
