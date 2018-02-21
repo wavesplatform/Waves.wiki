@@ -49,7 +49,7 @@ It is higher-kind data type indicating a possibility of absence of value of inne
 * `timestamp` : `Long` 
 * `height` : `Long`
 
-In every script, available instances are `tx` : `Transaction` and `block` : `Block`
+In every script, available instances are `tx` : `Transaction` and `prevBlock` : `Block`
 
 
 # Predefined functions
