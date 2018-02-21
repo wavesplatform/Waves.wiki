@@ -78,9 +78,9 @@ let alicePubKey  = base58'B1Yz7fH1bJ2gVDjyJnuyKNTdMFARkKEpV'
 let bobPubKey    = base58'7hghYeWtiekfebgAcuCg9ai2NXbRreNzc'
 let cooperPubKey = base58'BVqYXrapgJP9atQccdBPAgJPwHDKkh6A8'
 
-let aliceSigned  = if(checkSig(tx.bodyBytes, tx.proof1, alicePubKey  )) then 1 else 0
+let aliceSigned  = if(checkSig(tx.bodyBytes, tx.proof0, alicePubKey  )) then 1 else 0
 let bobSigned    = if(checkSig(tx.bodyBytes, tx.proof1, bobPubKey    )) then 1 else 0
-let cooperSigned = if(checkSig(tx.bodyBytes, tx.proof1, cooperPubKey )) then 1 else 0
+let cooperSigned = if(checkSig(tx.bodyBytes, tx.proof2, cooperPubKey )) then 1 else 0
 
 aliceSigned + bobSigned + cooperSigned >= 2
 `
