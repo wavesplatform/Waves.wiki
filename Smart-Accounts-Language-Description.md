@@ -1,4 +1,4 @@
-_Disclaimer: WavesContracts are in early development phase at the moment. This is an incomplete list of not completely implemented features of WavesContracts. Features may be changed, added, removed, become outdated._
+_Disclaimer: WavesContracts are in early development phase at the moment. This is an incomplete list of not completely implemented features of WavesContracts. Features may be changed, added, removed and become outdated._
 
 # Introduction
 
