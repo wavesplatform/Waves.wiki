@@ -64,6 +64,8 @@ In every script, available instances are `tx` : `Transaction` and `block` : `Blo
   - `lastTransaction` : `(accountAddress: ByteArray) => Option[Transaction]`
   - `accountBalance`, `accountAssetBalance` provide balance info for any account
   - etc
+
+
  `DataTransaction` can set/overwrite a typed primitive value for a key on account of sender. These fields can be accessed from WavesContracts via 
  - `getLong`: `(accountAddress: ByteArray, key: String) => Option[Long]
  - `getBoolean`: `(accountAddress: ByteArray, key: String) => Option[Boolean]
