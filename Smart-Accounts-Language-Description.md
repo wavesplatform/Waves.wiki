@@ -1,0 +1,25 @@
+WavesContracts language is 
+ - lazy 
+ - strong typed
+ - statically typed 
+ - expression-based.
+
+Avaliable data types are
+ - `Int` 
+ - `Boolean`
+ - `ByteString`
+ - `Option[T]`
+ - Predefined non-recursive data structure like `Transaction`, `Block` etc
+
+`Option[T]` can be represented as 
+ - `Some(t)` for any `t` of type `T` 
+ -  `None`
+
+It is higher-kind data type indicating a possibility of absence of value of inner type. This rather popular construct from functional programming languages(Haskell, Scala, Clojure) get included in majority of standard libraries for languages like Java, C#, etc.
+
+Operations and constructs available are:
+ - Constants declaration via `let`
+ - Binary operations: `>=`, `>`, `<`, `<=`, `+`, `&&`, `||`
+ - Accessing field of sctructure instance via `.`
+ - Calls to predefined functions via `(` `)`
+
