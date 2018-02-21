@@ -69,3 +69,5 @@ In every script, available instances are `tx` : `Transaction` and `block` : `Blo
  - `getBoolean`: `(accountAddress: ByteArray, key: String) => Option[Boolean]
  - `getByteArray`: `(accountAddress: ByteArray, key: String) => Option[ByteArray]
  - etc
+
+_Stay tuned!_
