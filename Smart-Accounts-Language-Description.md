@@ -29,7 +29,7 @@ Avaliable data types are
  - `Some(t)` for any `t` of type `T` 
  -  `None`
 
-It is higher-kind data type indicating a possibility of absence of value of inner type. This rather popular construct from functional programming languages(Haskell, Scala, Clojure) get included in majority of standard libraries for languages like Java, C#, etc.
+It is higher-kind data type indicating a possibility of absence of value of inner type. This rather popular construct from functional programming languages(Haskell, Scala, Clojure) nowdays gets included in majority of standard libraries for many popular languages like Java, C#, etc.
 
 # Predefined data structures
 
