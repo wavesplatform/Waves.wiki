@@ -70,4 +70,20 @@ In every script, available instances are `tx` : `Transaction` and `block` : `Blo
  - `getByteArray`: `(accountAddress: ByteArray, key: String) => Option[ByteArray]
  - etc
 
+# Examples
+
+Here's a sample multisig 2 of 3 example. Keep in mind all variables could be inlined.
+`
+let alicePubKey  = base58'B1Yz7fH1bJ2gVDjyJnuyKNTdMFARkKEpV'
+let bobPubKey    = base58'7hghYeWtiekfebgAcuCg9ai2NXbRreNzc'
+let cooperPubKey = base58'BVqYXrapgJP9atQccdBPAgJPwHDKkh6A8'
+
+let aliceSigned  = if(checkSig(tx.bodyBytes, tx.proof1, alicePubKey  )) then 1 else 0
+let bobSigned    = if(checkSig(tx.bodyBytes, tx.proof1, bobPubKey    )) then 1 else 0
+let cooperSigned = if(checkSig(tx.bodyBytes, tx.proof1, cooperPubKey )) then 1 else 0
+
+aliceSigned + bobSigned + cooperSigned >= 2
+`
+
+
 _Stay tuned!_
