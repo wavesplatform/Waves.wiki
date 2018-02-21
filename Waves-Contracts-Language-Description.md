@@ -9,8 +9,9 @@ WavesContracts language is
  - expression-based.
 
 Operations and constructs available are:
- - Constants declaration via `let`
  - Binary operations: `>=`, `>`, `<`, `<=`, `+`, `&&`, `||`
+ - Constants declaration via `let`
+ - `if-then-else` clause
  - Accessing fields of any of instances of predifined sctructures via `.`
  - Calls to predefined functions via `(` `)`
 
