@@ -31,13 +31,13 @@ It is higher-kind data type indicating a possibility of absence of value of inne
 
 # Predefined data structures
  - `Transaction` contains all possible transaction fields like 
-  - `sender` : `ByteArray`
-  - `recipient` : `ByteArray`
-  - `assetId` : `ByteArray`
-  - `alias` : `String`
-  - `id` : `ByteArray`
-  - `amount` : `Long`
-  - etc
+*   `sender` : `ByteArray`
+*   `recipient` : `ByteArray`
+*   `assetId` : `ByteArray`
+*   `alias` : `String`
+*   `id` : `ByteArray`
+*   `amount` : `Long`
+*   etc
 
  - `LastBlock` data type contains `timestamp` and `height
 
