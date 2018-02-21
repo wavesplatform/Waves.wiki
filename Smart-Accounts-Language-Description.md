@@ -1,3 +1,5 @@
+_Disclaimer: WavesContracts are in early development phase at the moment. This is an incomplete list of not completely implemented features of WavesContracts. Features may be changed, added, removed, become outdated._
+
 # Introduction
 
 WavesContracts language is 
@@ -30,14 +32,40 @@ Avaliable data types are
 It is higher-kind data type indicating a possibility of absence of value of inner type. This rather popular construct from functional programming languages(Haskell, Scala, Clojure) get included in majority of standard libraries for languages like Java, C#, etc.
 
 # Predefined data structures
- - `Transaction` contains all possible transaction fields like 
+
+1.  `Transaction` contains all possible transaction fields like 
 *   `sender` : `ByteArray`
 *   `recipient` : `ByteArray`
 *   `assetId` : `ByteArray`
 *   `alias` : `String`
 *   `id` : `ByteArray`
 *   `amount` : `Long`
+*   `proof0` : `ByteArray`
+*   `proof1` : `ByteArray`
+*   `proof2` : `ByteArray`
 *   etc
 
- - `LastBlock` data type contains `timestamp` and `height
+2. `Block` data type contains
+* `timestamp` : `Long` 
+* `height` : `Long`
 
+In every script, available instances are `tx` : `Transaction` and `block` : `Block`
+
+
+# Predefined functions
+ WavesContracts standard librarty not only contains predefined data types and instances, but also predefined functions that can be called. Some of them are pure, others can access blockchain state.
+ - `sigVerify` : `(body: ByteArray, pubKey: ByteArray, signature: ByteArray) => Boolean`
+ - `keccack`, `blake2b` and other hashing algorithms: `ByteArray => ByteArray`
+ - `extract` : `Option[T] => T`, `isDefined` : `Option[T] => Boolean` defined over `Option[_]`
+ - etc
+
+### Accessing blockchain state and Oracle data
+ WavesContracts can access last transacion for a given account address. Note last transaction may or may no exist:
+  - `lastTransaction` : `(accountAddress: ByteArray) => Option[Transaction]`
+  - `accountBalance`, `accountAssetBalance` provide balance info for any account
+  - etc
+ `DataTransaction` can set/overwrite a typed primitive value for a key on account of sender. These fields can be accessed from WavesContracts via 
+ - `getLong`: `(accountAddress: ByteArray, key: String) => Option[Long]
+ - `getBoolean`: `(accountAddress: ByteArray, key: String) => Option[Boolean]
+ - `getByteArray`: `(accountAddress: ByteArray, key: String) => Option[ByteArray]
+ - etc
