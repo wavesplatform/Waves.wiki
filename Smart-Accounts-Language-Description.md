@@ -1,3 +1,5 @@
+# Introduction
+
 WavesContracts language is 
  - lazy 
  - strong typed
@@ -13,7 +15,7 @@ Operations and constructs available are:
 Avaliable data types are
  - `Int` 
  - `Boolean`
- - `ByteString`
+ - `ByteArray`
  - `Option[T]`
  - Predefined non-recursive data structure like `Transaction`, `Block` etc
  - `Nothing` - "bottom type", no instance of this type can exist
@@ -26,5 +28,15 @@ Avaliable data types are
 
 It is higher-kind data type indicating a possibility of absence of value of inner type. This rather popular construct from functional programming languages(Haskell, Scala, Clojure) get included in majority of standard libraries for languages like Java, C#, etc.
 
+# Predefined data structures
+ - `Transaction` contains all possible transaction fields like 
+  - `sender` : `ByteArray`
+  - `recipient` : `ByteArray`
+  - `assetId` : `ByteArray`
+  - `alias` : `String`
+  - `id` : `ByteArray`
+  - `amount` : `Long`
+  - etc
 
+ - `LastBlock` data type contains `timestamp` and `height
 
