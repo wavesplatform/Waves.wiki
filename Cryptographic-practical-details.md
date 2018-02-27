@@ -2,13 +2,7 @@
 
 This document describes how the algorithms used in the project to create private and public keys from seed, addresses from public key, blocks and transactions signing. There are all the details of the use of cryptographic algorithms in the project area.
 
-Briefly: in the project to create a cryptographic hashes used `Blake2b256` and` Keccak256` algorithms (in the form of hash chain and separately). `Curve25519` scheme applied to create and verify signatures. `Base58` is used to create the string form of bytes. If you want to create an application, you should find the implementation of these algorithms on your programming language.
-
-There are valid Curve25519 realizations for different languages:
-- Java: https://github.com/signalapp/curve25519-java/
-- C: https://github.com/signalapp/curve25519-java/tree/master/android/jni
-- Python: https://github.com/tgalal/python-axolotl-curve25519
-- JS: https://github.com/wavesplatform/curve25519-js
+Briefly: in the project to create a cryptographic hashes used `Blake2b256` and` Keccak256` algorithms (in the form of hash chain and separately). `Curve25519` (ED25519 with X25519 keys) scheme applied to create and verify signatures. `Base58` is used to create the string form of bytes. If you want to create an application, you should find the implementation of these algorithms on your programming language.
 
 # Bytes encoding Base58
 
@@ -26,7 +20,19 @@ In fact, seed should be a array of bytes, but for ease of memorization lite wall
 
 For example, seed string `manage manual recall harvest series desert melt police rose hollow moral pledge kitten position add` after reading as UTF-8 bytes and encoding them to Base58 string are coded as `xrv7ffrv2A9g5pKSxt7gHGrPYJgRnsEMDyc4G7srbia6PhXYLDKVsDxnqsEqhAVbbko7N1tDyaSrWCZBoMyvdwaFNjWNPjKdcoZTKbKr2Vw9vu53Uf4dYpyWCyvfPbRskHfgt9q`.
 
-A seed string is involved with the creation of private keys. To create private key, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `keccak256(blake2b256(bytes))`. This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. Then this bytes hash passed in the method of creating a pair of public and private key of `Curve25519` algorithm. Some `Curve25519` libraries (as the one used in our project) have the `Sha256` hashing integrated, some not (such as most of c/c++/python libraries), so you may need to apply it manually. Note that private key is clamped, so not any random 32 bytes can be a valid private key.
+A seed string is involved with the creation of private keys. To create private key using the official web wallet or the node, to 4 bytes of int 'nonce' field (big-endian representation), which initially has a value of 0 and increases every time you create the new address, should be prepended to seed bytes. Then we use this array of bytes for calculate hash `keccak256(blake2b256(bytes))`. This resulting array of bytes we call `account seed`, from it you can definitely generate one private and public key pair. Then this bytes hash passed in the method of creating a pair of public and private key of `Curve25519` algorithm.
+
+Waves uses `Curve25519` - `ED25519` signature with X25519 keys (Montgomery form), but most of embedded cryptography devices and libraries don't support X25519 keys. But [there're the libraries with conversion functions from ED25519 keys to X25519 (Curve25519) crypto_sign_ed25519_pk_to_curve25519(curve25519_pk, ed25519_pk) for public key and crypto_sign_ed25519_sk_to_curve25519(curve25519_sk, ed25519_skpk) for private key](https://download.libsodium.org/doc/advanced/ed25519-curve25519.html). For example, I use the ED25519 keys and the signature inside the Ledger application, then it need to convert the keys from the device to X25519 format using that function on the client side. [There're an example of convertion libsodium ED25519 keys and signature to Curve25519](https://gist.github.com/Tolsi/d64fcb09db4ead75e5eeeab445284c93). 
+
+**NOTE: Not all random 32 bytes can be used as private keys (but any bytes of any size can be a seed). The signature scheme for the ED25519 introduces restrictions on the keys, so create the keys only through the methods of the Curve25519 libraries and be sure to make a test of the ability to sign data with a private key and then check it with a public key, however obvious this test might seem.**
+
+There are valid Curve25519 realizations for different languages:
+- [Java](https://github.com/signalapp/curve25519-java/)
+- [C](https://github.com/signalapp/curve25519-java/tree/master/android/jni)
+- [Python](https://github.com/tgalal/python-axolotl-curve25519)
+- [JS](https://github.com/wavesplatform/curve25519-js)
+
+ Also some `Curve25519` libraries (as the one used in our project) have the `Sha256` hashing integrated, some not (such as most of c/c++/python libraries), so you may need to apply it manually. Note that private key is clamped, so not any random 32 bytes can be a valid private key.
 
 ## Example
 
