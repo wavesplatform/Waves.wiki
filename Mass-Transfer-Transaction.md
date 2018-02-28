@@ -13,7 +13,7 @@ The new transaction has a type value of 11. Below is a sample Mass Transfer tran
   "senderPublicKey" : "7eAkEXtFGRPQ9pxjhtcQtbH889n8xSPWuswKfW2v3iK4",
   "fee" : 200000,
   "timestamp" : 1518091313964,
-  "signature" : "4Ph6RpcPFfBhU2fx6JgcHLwBuYSpnEzfHvuAHaVVi8mPjn9D69LX7UaCtBEGjtaTJ7uBwhF38nc7wMEZDL4rYLDV",
+  "proofs" : [ "4Ph6RpcPFfBhU2fx6JgcHLwBuYSpn..." ],   // see Proofs below
   "assetId" : null,
   "attachment" : "59QuUcqP6p",
   "transfers" : [ {
@@ -35,6 +35,18 @@ It's easy to see how compact this transaction is compared to several Transfer tr
 The maximum number of recipients in a single transaction is 100. There is no minimum recipient number. You can create a transaction with one or even zero recipients. In addition, restrictions that apply to Transfers apply here as well, such as you cannot send negative amount and cannot send more than you have on your account.
 
 Other than that, we've decided not to put any restrictions on transactions that are harmless, even if they may seem against common sense. For example, transfers to self are allowed, as well as zero valued transfers. In the recipients list, a recipient can occur several times, this is not considered an error.
+
+## Proofs
+
+In order to prepare for the upcoming Smart Accounts feature, Mass Transfer transaction has the signature field replaced with an array of so called "proofs". Proofs are an alternative way to authorize the transaction that is more flexible than signatures and enables smart contracts such as multisig and atomic swap. Each proof is a Base58 encoded byte string and can be a signature, a secret, or anything else – the semantics of a proof is dictated by the smart contract that interprets it. There can be up to 8 proofs at most 64 bytes each.
+
+Now until smart accounts are implemented and activated, the only proof that is actually used is the transaction signature. It should be the very first element in the proofs array, while all the other elements are currently ignored. If you post signed Mass Transfer transactions using REST API, you can specify either signature or proofs, so both
+
+`   "signature": "21jgWvYq6XZuke2bLE8bQEbdXJEk..."` and
+
+`   "proofs": [ "21jgWvYq6XZuke2bLE8bQEbdXJEk..." ]`
+
+are accepted.
 
 ## Fees
 
