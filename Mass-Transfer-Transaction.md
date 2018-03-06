@@ -40,13 +40,13 @@ Other than that, we've decided not to put any restrictions on transactions that 
 
 In order to prepare for the upcoming Smart Accounts feature, Mass Transfer transaction has the signature field replaced with an array of so called "proofs". Proofs are an alternative way to authorize the transaction that is more flexible than signatures and enables smart contracts such as multisig and atomic swap. Each proof is a Base58 encoded byte string and can be a signature, a secret, or anything else – the semantics of a proof is dictated by the smart contract that interprets it. There can be up to 8 proofs at most 64 bytes each.
 
-Now until smart accounts are implemented and activated, the only proof that is actually used is the transaction signature. It should be the very first element in the proofs array, while all the other elements are currently ignored. If you post signed Mass Transfer transactions using REST API, you can specify either signature or proofs, so both
+Now until smart accounts are implemented and activated, the only proof that is actually used is the transaction signature. It should be the very first element in the proofs array, while all the other elements are currently ignored. If you post signed Mass Transfer transactions using REST API, instead of
 
-`   "signature": "21jgWvYq6XZuke2bLE8bQEbdXJEk..."` and
+`   "signature": "21jgWvYq6XZuke2bLE8bQEbdXJEk..."`
+
+your JSON should include
 
 `   "proofs": [ "21jgWvYq6XZuke2bLE8bQEbdXJEk..." ]`
-
-are accepted.
 
 ## Fees
 
