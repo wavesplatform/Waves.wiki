@@ -23,14 +23,17 @@ This is a python library for integrating the wallet and a test utility for commu
 
 So the `trezor-*` modules will be included into `trezor-mcu` (for old Trezor wallet) or `trezor-core` (for new Trezor T) as git modules.
 
-
 ## A custom firmware for the device
 
 It's into the [trezor-mcu](https://github.com/Tolsi/trezor-mcu/tree/waves-integration) repo. The firmware can be [compiled this commands](https://github.com/trezor/trezor-mcu#how-to-build-trezor-firmware).
 
+Check the `build-firmware.sh` script for more details. For the development all the production ledger repos was changed to my forked repos.
+
 ## Application protocol
 
 At this moment (the application is in development), there are 2 commands: obtaining an address (public key will be added), the signature of the passed transactions (you can sign it as message right now) and just the signature of the passed message (as `utf-8 bytes`).
+
+You can build the protob files for `python-trezor` using the `python-trezor/tools/build_protobuf` script. You need to run it from `python-trezor/tools` folder and has `python-common` package cloned in `../../python-common` (the same folder as python-trezor).
 
 ## Cryptography protocol
 
