@@ -42,7 +42,7 @@ It uses [the same method like a Ledger Nano S app (ED25519 with the signature an
 # Integration
 
 The device uses a binary [Google Protocol Buffers](https://developers.google.com/protocol-buffers/) protocol. Messages for communicating with the device have been implemented, you can find them [here](https://github.com/Tolsi/trezor-common/blob/waves-integration/protob/messages.proto#L102).
-An example of integration on python can be found in (the modified trezorztl util)[https://github.com/Tolsi/python-trezor/blob/waves-integration/trezorlib/client.py#L532].
+An example of integration on python can be found in [the modified trezorztl util](https://github.com/Tolsi/python-trezor/blob/waves-integration/trezorlib/client.py#L532).
 
 ## Getting a public key
 
