@@ -8,7 +8,7 @@ WavesContracts language is
  - expression-based.
 
 Operations and constructs available are:
- - Binary operations: `>=`, `>`, `<`, `<=`, `+`, `&&`, `||`, '=='
+ - Binary operations: `>=`, `>`, `<`, `<=`, `+`, `&&`, `||`, `==`
  - Lazy onstants declaration via `let`
  - `if-then-else` clause
  - Accessing fields of any of instances of predifined sctructures via `.`
@@ -93,8 +93,8 @@ In every script, available instances are
 ### Accessing blockchain state and Oracle data
  WavesContracts can access last transacion for a given account address. Note last transaction may or may no exist:
   - `getTransactionById` provides tx in blockchain by id, `ByteArray => Option[Transaction]`
-  -[NOT IMPLEMENTED]  `accountBalance`, `accountAssetBalance` provide balance info for any account, `Address => Long`
-  -[NOT IMPLEMENTED]  `transactionHeight` provides height of tx in blockchain by id, `ByteArray => Option[Long]`
+  - [NOT IMPLEMENTED]  `accountBalance`, `accountAssetBalance` provide balance info for any account, `Address => Long`
+  - [NOT IMPLEMENTED]  `transactionHeight` provides height of tx in blockchain by id, `ByteArray => Option[Long]`
 
 
 
