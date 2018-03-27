@@ -1,5 +1,6 @@
-# Waves Smart Contracts
- Waves Contracts are simple predicates, answering a question whether a given transaction is allowed. There're 2 places to restict a transcation: AccountScript and AssetScript.
+Waves Smart Contracts Waves Contracts are simple predicates, answering a question whether a given transaction is allowed.
+
+There're 2 places to restict a transcation: AccountScript and AssetScript.
 
 ## Account Script
 An account can be restricted of any outgoing transaction based on signature(s) and other supplied data, named proofs, other transaction fields, current blockchain height and an arbitrary data existing in a blockchain, like data from Oracles, which post the data via `DataTransaction`.
