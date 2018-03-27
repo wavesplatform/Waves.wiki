@@ -37,3 +37,5 @@ The following actions age denied with `ScriptedAsset`s:
  - they can't be used as fees
 
 The goal of these restrictions is to keep the system simple yet perserve the new invariant that noone must have a way  transfer a token unless it's allowed by script. 
+
+For language description, capablilities and avalable in-script API, please refer to [Smart Contracts Language Description page](https://github.com/wavesplatform/Waves/wiki/Waves-Contracts-Language-Description).
