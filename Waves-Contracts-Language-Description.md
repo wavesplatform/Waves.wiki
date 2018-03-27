@@ -119,5 +119,4 @@ let cooperSigned = if(checkSig(tx.bodyBytes, tx.proof2, cooperPubKey )) then 1 e
 aliceSigned + bobSigned + cooperSigned >= 2
 ```
 
-
-_Stay tuned!_
+For general information on how scripts operate within waves blockchain, please refer to [Waves Smart Contracts page](https://github.com/wavesplatform/Waves/wiki/Waves-Smart-Contracts)
