@@ -11,7 +11,7 @@ To setup an `AccountScript`, account needs to issue `SetScriptTransaction` which
 checkSig(tx.bodyBytes, tx.proof0, tx.senderPk)
 ```
 
-Some actions are denied for ScriptedAccounts:
+Some actions are denied for `ScriptedAccount`s:
  - Mining, since supporting multisignature blocks looks like  unneccessary complication
  - Trading on DEX, since that would require multisignature orders, which is a lot of work and, most importantly, unclear usability scenario
 
@@ -33,8 +33,8 @@ The same set of rules apply to `BurnTransaction` and `ReissueTransaction`. Keep 
 
 The following actions age denied with `ScriptedAsset`s:
 
- - they can't be traded on DEX
- - they can't be used as fees
+ - Tranding on DEX
+ - Useing as fees
 
 The goal of these restrictions is to keep the system simple yet perserve the new invariant that noone must have a way  transfer a token unless it's allowed by script. 
 
