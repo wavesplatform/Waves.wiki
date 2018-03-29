@@ -1,4 +1,4 @@
-Waves Smart Contracts Waves Contracts are simple predicates, answering a question whether a given transaction is allowed.
+Waves Contracts are simple predicates, answering a question whether a given transaction is allowed.
 
 There're 2 places to restict a transcation: AccountScript and AssetScript.
 
