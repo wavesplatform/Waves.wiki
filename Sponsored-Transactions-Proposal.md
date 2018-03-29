@@ -20,9 +20,9 @@ We suggest solution called Sponsored Transactions. In order to feet problem (1) 
  
 Sponsor also should put some amount of waves to his account.
 
-After this transaction is confirmed, it becomes possible to use this asset as a fee (automatically for all miners). When transaction with fee in sponsored fee asset appears any miner just puts it to forged block. Instead of just getting fee asset to miner's balance blockchain does a bit more complex thing: It automatically moves fee asset to sponsor's (issuer's) account and transfers standard transaction cost in waves from sponsor's to miner's accounts. In fact two miners will receive these waves because of NG 40/60 fee distributions.
+After this transaction is confirmed, it becomes possible to use this asset as a fee (automatically for all miners). When transaction with fee in sponsored fee asset appears any miner just puts it to forged block. Instead of just transferring fee asset to miner's balance blockchain does a bit different thing: It automatically moves fee asset to sponsor's (issuer's) account and transfers standard transaction cost in waves from sponsor's to miner's accounts. In fact two miners will receive these waves because of NG 40/60 fee distributions.
 
-Sponsor also can create another Sponsored Transactions to change fee size or cancel sponsorship.
+Sponsor also can create another `SponsoredFeeAssetTransaction` to change fee size or cancel sponsorship.
 
 ## Example
 
