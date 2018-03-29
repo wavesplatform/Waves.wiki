@@ -13,3 +13,11 @@
 [Data Structures](Data-Structures)
 
 [Validation rules](Validation-rules)
+
+## Smart Contracts
+
+[Approach and Capabilities](Waves-Smart-Contracts)
+
+[Language and Standard Library Documentation](Waves-Contracts-Language-Description)
+
+[Syntax Processor and Executor Implementation Details](Waves-Contracts-Implementation-Details)
