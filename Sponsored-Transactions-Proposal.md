@@ -36,3 +36,6 @@ With the introduction of Sponsored Transactions we can switch off current asset 
 
 As a result of this change all node will know which asset is accepted as a fee and how much transactions cost, so no need for extra configuration. Since fees are same for all nodes and known to everyone we'll be able to support custom asset fee in official wallets and other applications.
 
+## Open Questions
+
+Should we give an ability to sponsor only transactions transferring specific asset. For example, I issued super coin and I want users to be able to use super coin as a fee only when they transferring super coins. So they should't be able to use it when transferring other assets. Or maybe I want to allow to transfer not only super coins, but some other assets (some limited number).
