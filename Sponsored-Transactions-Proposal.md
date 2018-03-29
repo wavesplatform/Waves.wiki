@@ -10,7 +10,7 @@
 
 ## Proposed solution
 
-We suggest solution called Sponsored Transactions. In order to feet problem (1) we introduce ability for assets - Sponsored Fee Asset. Issuer of any asset can create `SponsoredFeeAssetTransaction` with following fields: 
+We suggest solution called Sponsored Transactions. In order to feet problem (1) we introduce new ability for assets - Sponsored Fee Asset. Issuer of any asset can create `SponsoredFeeAssetTransaction` with following fields: 
 
 * Asset Id
 * Sponsored or not (true/false)
