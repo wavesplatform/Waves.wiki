@@ -6,3 +6,9 @@ While the user writes WavesContracts code in high-level language, Waves Contract
 * Evaluating: Evaluator recursively(but in stack-safe way!) traverses low-level typed AST, produced at previous step, returning either exectution result or execution error.
 
 At the moment, Typechecking & Compiling are done in a single recursive traversal phase, but that will probably change when evolving.
+
+## Syntax and Parser Description
+
+## TypeChecker and Compiler
+
+## Evaluator
