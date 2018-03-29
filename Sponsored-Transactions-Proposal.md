@@ -4,7 +4,7 @@ This is new feature proposal posted here to discuss, it is not something that is
 
 ## Problems we want to solve
 
-1. Some projects want their users to be able to operate with their tokens without using Waves token at all. Often it makes much sense since these assets have a value.  Currently it's impossible to ensure all the miners accept particular asset as a fee. It means that for these transactions users cannot have Waves NG experience - almost guarantied transaction confirmation in 5 seconds. Also custom fees aren't support in official wallets and other apps.
+1. Some projects want their users to be able to operate with their tokens without using Waves token at all. Often it makes much sense since these assets have a value.  Currently it's impossible to ensure all the miners accept particular asset as a fee. It means that for these transactions users cannot have Waves NG experience - almost guaranteed transaction confirmation in 5 seconds. Also custom fees aren't support in official wallets and other apps.
 
 2. In fact current asset fee schema is used to create free transactions, although waves transactions are very cheap by default. We want them to be very cheap, but not free. We want miners and leasers to get more waves.
 
