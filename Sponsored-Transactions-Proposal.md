@@ -1,4 +1,6 @@
-# Sponsored transactions approach to address asset fee issue
+# Sponsored transactions approach to address asset fee issues
+
+This is new feature proposal posted here to discuss, it is not something that is already implemented.
 
 ## Problems we want to solve
 
