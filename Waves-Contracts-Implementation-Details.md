@@ -56,11 +56,11 @@ An expression operates `BLOCK`, which consists of `EXPR`s.
 
 Each `EXPR` has a type and is one of: 
 
-  * `LET(name, expr)`, to define a variable
+  * `LET(name, block)`, to define a variable
   * `REF(name, resultType)` to access its value
   * `GETTER(expr, fieldName, resultTtype)` to access field of structure
-  * `FUNCTION_CALL(name, argExprs, resultType)` to invoke a predefined function within context
-  * `IF(clause, ifTrue, ifFalse, resultType)` for lazy branching
+  * `FUNCTION_CALL(name, argBlocks, resultType)` to invoke a predefined function within context
+  * `IF(clause, ifTrueBlock, ifFalseBlock, resultType)` for lazy branching
   * leafs: `CONST_LONG(long)`, `CONST_BYTEVECTOR(byteVector)`, `CONST_STRING(string)`
 
 These are very similar to those in previous step, but they are typed(for example, Untyped `REF` is enriched with type, derived from right-side expression). This set doesn't include `BINARY_OP` as well, it gets translated to `FUNCTION_CALL`.
