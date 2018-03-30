@@ -38,4 +38,6 @@ As a result of this change all node will know which asset is accepted as a fee a
 
 ## Open Questions
 
-Should we give an ability to sponsor only transactions transferring specific asset. For example, I issued super coin and I want users to be able to use super coin as a fee only when they transferring super coins. So they should't be able to use it when transferring other assets. Or maybe I want to allow to transfer not only super coins, but some other assets (some limited number).
+1. Should we give an ability to sponsor only transactions transferring specific asset? For example, I issued super coin and I want users to be able to use super coin as a fee only when they transferring super coins. So they should't be able to use it when transferring other assets. Or maybe I want to allow to transfer not only super coins, but some other assets (some limited number).
+
+2. Should only asset issuer to be able to sponsor transactions or any other participant? Theoretically one can say that he will sponsor transactions paid in USD, for example, when someone pays fee in USD he will pay miners in waves. Moreover there can be several people wanting to do it, in this case system should automatically choose sponsor with lowest fee. This  makes sense, but also makes system more complicated.
