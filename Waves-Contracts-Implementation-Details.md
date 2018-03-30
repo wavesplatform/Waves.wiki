@@ -42,7 +42,7 @@ Parser generated AST is based on the following constructs:
   * `FUNCTION_CALL(name, argExprs)` to invoke a predefined function within context
   * `IF(clause, ifTrue, ifFalse)` for lazy branching
   * leafs: `CONST_LONG(long)`, `CONST_BYTEVECTOR(byteVector)`, `CONST_STRING(string)`
-  * BINARY_OP(EXPR,OP_KINF,EXPR)
+  * `BINARY_OP(EXPR,OP_KINF,EXPR)`
 
 The last one, `BINARY_OP`, is used exclusively for ease of parsing.
 
