@@ -7,8 +7,26 @@ While the user writes WavesContracts code in high-level language, Waves Contract
 
 At the moment, Typechecking & Compiling are done in a single recursive traversal phase, but that will probably change when evolving.
 
+## Evaluator
+
+Evaluator operates a typed expression tree within a context. `Context` contains:
+
+ - a map of predefined functions with signatures
+ - predefined types, e.g. structures
+ - predefined lazy values
+ - lazy values that can be calculated upon calls within given tree path
+
+Lazy vals are calculated maximum once.
+
+Base types avalable are: 
+
+ * Bottom type: `NOTHING`
+ * Primitive types: `UNIT`, `LONG`, `BYTEVECTOR`, `BOOLEAN`, `STRING`, 
+ * Complex types: `TYPEREF(typename)` and `Option(Type)`
+
+
+
 ## Syntax and Parser Description
 
 ## TypeChecker and Compiler
 
-## Evaluator
