@@ -33,8 +33,7 @@ It operates within a context of type definitions, types of defined values and pr
 
 For instance, `3 + false` is valid syntaxically, but typechecker won't compile it, because `+` function requires two arguments of type `Long`. Along with typing, untyped AST is reduced to smaller set of typed operations, which Executor can operate with(see below).
 
-The output of this stage is exaclty what is put to blockchain. One can malform it so blockchain will contain un-evaluatable script, but since evaluation error results in `false`, effectively denying any related transaction.
-
+The output of this stage is exaclty what is put to blockchain.
 ## Evaluator
 
 Evaluator operates a typed expression tree within a context. It traverses low-level typed AST recursively(but in stack-safe way!), produced at previous step, returning either exectution result or execution error.
@@ -64,3 +63,4 @@ Each `EXPR` has a type and is one of:
   * `IF(clause, ifTrue, ifFalse, resultType)` for lazy branching
   * leafs: `CONST_LONG(long)`, `CONST_BYTEVECTOR(byteVector)`, `CONST_STRING(string)`
 
+If evaluator results in exception(for instance, Long Overflow), result of script evaluation is `false`.
