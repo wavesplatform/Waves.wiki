@@ -2,6 +2,8 @@
 
 This is new feature proposal posted here to discuss, it is not something that is already implemented.
 
+Alternative name for this feature is **Autonomous Assets**, since end users don't need any other assets for fees to operate with them.
+
 ## Problems we want to solve
 
 1. Some projects want their users to be able to operate with their tokens without using Waves token at all. Often it makes much sense since these assets have a value.  Currently it's impossible to ensure all the miners accept particular asset as a fee. It means that for these transactions users cannot have Waves NG experience - almost guaranteed transaction confirmation in 5 seconds. Also custom fees aren't support in official wallets and other apps.
