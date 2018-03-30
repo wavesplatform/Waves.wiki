@@ -24,7 +24,8 @@ ref = varName
 getter = ref , "." , varName
 functionCall = varName , "(" , expr* , ")"
 braces = "(" , block , ")"
-atom = if | functionCall | byteVector | string | number | braces | getter | ref
+curlyBraces = "{" , block , "}"
+atom = if | functionCall | byteVector | string | number | braces | curlyBraces | getter | ref
 ```
 All types available are:
 
