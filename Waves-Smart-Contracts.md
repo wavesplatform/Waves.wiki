@@ -28,9 +28,9 @@ For example, In a scenario when both sender account and token are scripted, a `T
 
  - tx is allowed by current `AccountScript`
  - tx is allowed by current `AssetScript`
- - tx doesn't break any Waves consensus rules are not broken(for example: Noone can own negative amount of assets)
+ - Waves consensus rules are not broken(for example: Noone can own negative amount of assets)
 
-The same set of rules apply to `BurnTransaction` and `ReissueTransaction`. Keep in mind that for `ReissueTransaction` there's an additional invariant: `reissuable` flag must be set to `true`.
+The same set of rules apply to `BurnTransaction` and `ReissueTransaction`. Keep in mind that for `ReissueTransaction` there's an additional invariant: asset can be only be reissued if `reissuable` flag must be set to `true`.
 
 The following actions age denied with `ScriptedAsset`s:
 
