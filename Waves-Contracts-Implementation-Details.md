@@ -13,6 +13,7 @@ The full description goes as follows:
 number = [+-]?['0'-'9']+
 string = """, [1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-]*, """
 byteVector = "base58'", [123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]* , "'"
+binaryOp = expr , ("||" | "&&" | "==" | ">=" | ">" | "+") , expr 
 expresssion = binaryOp | atom
 varName = {alphanumeric string strating with char, excluding keywords}
 let = "let " , varName , "=" , block
@@ -21,7 +22,7 @@ if = "if" , "(" , block , ")" , "then" , block , "else" , block
 ref = varName
 getter = ref , "." , varName
 functionCall = varName , "(" , expr* , ")"
-braces = varName , "(" , block , ")"
+braces = "(" , block , ")"
 atom = if | functionCall | byteVector | string | number | braces | getter | ref
 ```
 
