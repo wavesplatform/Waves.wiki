@@ -7,6 +7,7 @@ While the user writes WavesContracts code in high-level language, Waves Contract
 ## Syntax and Parser Description
 
 Parser builds untyped AST from script text. It produces structures similar to ones that `Evaluator` operate with, but with some extra helpers like `BINARY_OP`, and they are untyped. Only syntax rules are checked at this phase, like correct variable names, function invocation with `()` and so on. 
+
 The syntax doesn't require line breaks(`\n`) or `;`.
 The full description goes as follows:
 ```
@@ -15,7 +16,7 @@ string = """, [1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-]*
 byteVector = "base58'", [123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]* , "'"
 binaryOp = expr , ("||" | "&&" | "==" | ">=" | ">" | "+") , expr 
 expresssion = binaryOp | atom
-varName = {alphanumeric string strating with char, excluding keywords}
+varName = {latin-numeric string strating with char, excluding keywords}
 let = "let " , varName , "=" , block
 block = let? , expr
 if = "if" , "(" , block , ")" , "then" , block , "else" , block
