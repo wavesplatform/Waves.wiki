@@ -20,6 +20,7 @@ Some actions are denied for `ScriptedAccount`s:
 One can issue a new token and restrict its transfer. The script is invoked upon the following operations with an asset:
 
  - `TransferTransaction`
+ - `MassTransferTransaction`
  - `ReissueTransaction`
  - `BurnTransaction`
 
