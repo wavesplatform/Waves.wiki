@@ -1,4 +1,4 @@
-While the user writes WavesContracts code in high-level language, Waves Contracts execution engine is a straightforward evaluator of low-level expression tree. In order to achieve that, there're several stages which make text script produce an an execution result. These are:
+While the user writes WavesContracts code in high-level language, Waves Contracts execution engine is a straightforward evaluator of low-level expression tree within context. In order to achieve that, there're several stages which make text script produce an an execution result. These are:
 
 * Parsing
 * Typechecking & Compiling 
@@ -6,10 +6,32 @@ While the user writes WavesContracts code in high-level language, Waves Contract
 
 ## Syntax and Parser Description
 
-Parser builds untyped AST from script text. It operates similar structures as `Evaluator` with some extra helpers like `BINARY_OP`, but they are untyped. Only syntax rules are checked at this phase, like correct variable names, function invocation with `()` and so on.
+Parser builds untyped AST from script text. It produces structures similar to ones that `Evaluator` operate with, but with some extra helpers like `BINARY_OP`, and they are untyped. Only syntax rules are checked at this phase, like correct variable names, function invocation with `()` and so on. 
+The syntax doesn't require line breaks(`\n`) or `;`.
+The full description goes as follows:
+```
+number = [+-]?['0'-'9']+
+string = """, [1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-]*, """
+byteVector = "base58'", [123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]* , "'"
+expresssion = binaryOp | atom
+varName = {alphanumeric string strating with char, excluding keywords}
+let = "let " , varName , "=" , block
+block = let? , expr
+if = "if" , "(" , block , ")" , "then" , block , "else" , block
+ref = varName
+getter = ref , "." , varName
+functionCall = varName , "(" , expr* , ")"
+braces = varName , "(" , block , ")"
+atom = if | functionCall | byteVector | string | number | braces | getter | ref
+```
 
 ## TypeChecker and Compiler
- Untyped AST is enriched with types, types are checked, according to function signatures. For instance, `3 + false` is valid syntaxically, but typechecker won't compile it, because `+` function requires two arguments of type `Long`. Then typed AST is reduced to smaller set of typed operations, which Executor can operate with.
+Untyped AST is enriched with types, types are checked, according to function signatures. 
+It operates within a context of type definitions, types of defined values and predefined function signatures. 
+
+For instance, `3 + false` is valid syntaxically, but typechecker won't compile it, because `+` function requires two arguments of type `Long`. Along with typing, untyped AST is reduced to smaller set of typed operations, which Executor can operate with(see below).
+
+The output of this stage is exaclty what is put to blockchain. One can malform it so blockchain will contain un-evaluatable script, but since evaluation error results in `false`, effectively denying any related transaction.
 
 ## Evaluator
 
@@ -17,9 +39,8 @@ Evaluator operates a typed expression tree within a context. It traverses low-le
 
 `Context` contains:
 
- - a map of predefined functions with signatures
+ - a map of predefined functions with implementation
  - predefined types, e.g. structures
- - predefined lazy values
  - lazy values that can be calculated upon calls within given tree path. They cannot be re-defined.
 
 Lazy vals are calculated maximum once.
@@ -40,3 +61,4 @@ Each `EXPR` has a type and is one of:
   * `FUNCTION_CALL(name, argExprs, resultType)` to invoke a predefined function within context
   * `IF(clause, ifTrue, ifFalse, resultType)` for lazy branching
   * leafs: `CONST_LONG(long)`, `CONST_BYTEVECTOR(byteVector)`, `CONST_STRING(string)`
+
