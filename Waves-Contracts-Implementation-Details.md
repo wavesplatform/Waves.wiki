@@ -6,7 +6,7 @@ While the user writes WavesContracts code in high-level language, Waves Contract
 
 ## Syntax and Parser Description
 
-Parser builds untyped Abstract Syntax Tree(AST) from script text. It produces structures similar to ones that `Evaluator` operate with, but with some extra helpers like `BINARY_OP`, and they are untyped. Only syntax rules are checked at this phase, like correct variable names, function invocation with `()` and so on. 
+Parser builds untyped Abstract Syntax Tree(AST) from script text. Only syntax rules are checked at this phase, like correct variable names, function invocation with `()` and so on. 
 
 The syntax doesn't require line breaks(`\n`) or `;`.
 The full description goes as follows:
