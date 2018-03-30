@@ -43,15 +43,14 @@ Parser generated AST is based on the following constructs:
   * `FUNCTION_CALL(name, argExprs)` to invoke a predefined function within context
   * `IF(clause, ifTrue, ifFalse)` for lazy branching
   * leafs: `CONST_LONG(long)`, `CONST_BYTEVECTOR(byteVector)`, `CONST_STRING(string)`
-  * `BINARY_OP(EXPR,OP_KINF,EXPR)`
+  * `BINARY_OP(EXPR, OP_KIND, EXPR)`
 
 The last one, `BINARY_OP`, is used exclusively for ease of parsing.
 
 ## TypeChecker and Compiler
+
 Untyped AST is enriched with types, types are checked, according to function signatures. 
 It operates within a context of type definitions, types of defined values and predefined function signatures. 
-
-
 
 An expression operates `BLOCK`, which consists of `EXPR`s. 
 
