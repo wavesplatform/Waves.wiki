@@ -9,7 +9,7 @@ WavesContracts language is
 
 Operations and constructs available are:
  - Binary operations: `>=`, `>`, `<`, `<=`, `+`, `&&`, `||`, `==`
- - Lazy onstants declaration via `let`
+ - Lazy сonstants declaration via `let`
  - `if-then-else` clause
  - Accessing fields of any of instances of predifined sctructures via `.`
  - Calls to predefined functions via `(` `)`
