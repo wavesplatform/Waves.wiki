@@ -3,12 +3,12 @@
 Maximum rate of transactions in blockchain systems is limited by the choice of two parameters: block size and block interval.
 
  - The block interval defines the average amount of time that passes between the creation of two blocks. If we reduce this time, forks will appear more frequently, which will lead to either non-resolved forks or to decreased throughput since considerable amount of time would be spent on resolving these forks.
- - Larger blocks lead to huge network usage spikes during block propogation, which in turn will lead to throughput problems and huge forks.
+ - Larger blocks lead to huge network usage spikes during block propagation, which in turn will lead to throughput problems and huge forks.
 
 # Waves-NG Solution
 
 Waves addresses this issue by allowing miner to continuously farm a block during time of mining.
-This continuously increasing block is called *liquid block*, which becomes immutable when next block refecrencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The proccess of creating *liquid block* goes as follows:
+This continuously increasing block is called *liquid block*, which becomes immutable when next block referencing it is built and appended. *Liquid block* consists of *keyblock* and chain of *microblock*s. The process of creating *liquid block* goes as follows:
  - When miner node observes it has the right to create a block, it creates and sends *keyBlock*, which is regularly just an empty block. 
  - After that, it creates and sends *microblock*s every 3 seconds. *Microblock* is very similar to regular block: it's a non-empty pack of transactions, which references its parent: previous *microblock* or *keyblock*. 
  - *Microblocks* are continously mined and propogated to network until a new *keyblock*, referencing current *liquidBlock* appears.
@@ -42,7 +42,7 @@ For a miner, it might seem a good idea to reference `KEYBLOCK` from previous exa
 
 # Related Protocol Changes
 
-- New block version(=3) which can contain up tp 65535 transactions and doesn't require transaction sorting.
+- New block version(=3) which can contain up to 65535 transactions and doesn't require transaction sorting.
 - By default miners will first create an empty keyblock. It's a regular block, propogated by `BlockForged` message, but it now gets broadcasted if it's empty.
 - Microblocks are propogated by broadcasting its header for every node which applied it(`MicroBlockInv`) `MicroBlockInv` contains verifiable signature to prevent node from being flooded. Microblock will be requested afterwards via `MicroBlockRequest` and recieved back within `MicroBlockResponse`. Microblocks will be re-requested from other node which has it if a node doesn't respond.
 
