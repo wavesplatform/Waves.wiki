@@ -1,1 +1,1 @@
-[Cryptographic practical details](https://docs.wavesplatform.com/technical-details/cryptographic-practical-details.html)
+See [Cryptographic practical details](https://docs.wavesplatform.com/technical-details/cryptographic-practical-details.html) on new official Waves docs site.
