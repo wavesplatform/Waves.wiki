@@ -1,1 +1,1 @@
-See [Waves Node REST API](https://docs.wavesplatform.com/development-and-api/waves-node-rest-api.html) on new official Waves docs site.
+See [**Waves Node REST API**](https://docs.wavesplatform.com/development-and-api/waves-node-rest-api.html) on new official Waves docs site.
