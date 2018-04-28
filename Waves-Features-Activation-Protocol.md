@@ -1,1 +1,1 @@
-See [Waves Features Activation Protocol](https://docs.wavesplatform.com/platform-features/activation-protocol.html) on new official Waves docs site.
+See [**Waves Features Activation Protocol**](https://docs.wavesplatform.com/platform-features/activation-protocol.html) on new official Waves docs site.
