@@ -1,1 +1,1 @@
-See [Mass Transfer Transaction](https://docs.wavesplatform.com/technical-details/mass-transfer-transaction.html) on new official Waves docs site.
+See [**Mass Transfer Transaction**](https://docs.wavesplatform.com/technical-details/mass-transfer-transaction.html) on new official Waves docs site.
