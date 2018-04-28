@@ -1,1 +1,1 @@
-See [Creating a private Waves blockchain network](https://docs.wavesplatform.com/technical-details/creating-a-private-waves-blockchain-network.html) on new official Waves docs site.
+See [**Creating a private Waves blockchain network**](https://docs.wavesplatform.com/technical-details/creating-a-private-waves-blockchain-network.html) on new official Waves docs site.
