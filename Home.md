@@ -1,1 +1,1 @@
-Waves official docs moved to [docs.wavesplatform.com](https://docs.wavesplatform.com/)
+Waves official docs moved to [**docs.wavesplatform.com**](https://docs.wavesplatform.com/)
