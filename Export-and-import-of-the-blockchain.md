@@ -1,1 +1,1 @@
-See [Export and import of the blockchain](https://docs.wavesplatform.com/waves-full-node/export-and-import-from-the-blockchain.html) on new official Waves docs site.
+See [**Export and import of the blockchain**](https://docs.wavesplatform.com/waves-full-node/export-and-import-from-the-blockchain.html) on new official Waves docs site.
