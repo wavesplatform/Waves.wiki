@@ -1,1 +1,1 @@
-See [Data Structures](https://docs.wavesplatform.com/technical-details/data-structures.html) on new official Waves docs site.
+See [**Data Structures**](https://docs.wavesplatform.com/technical-details/data-structures.html) on new official Waves docs site.
