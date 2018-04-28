@@ -1,1 +1,1 @@
-See [How to install Waves node](https://docs.wavesplatform.com/waves-full-node/how-to-install-a-node/how-to-install-a-node.html) on new official Waves docs site.
+See [**How to install Waves node**](https://docs.wavesplatform.com/waves-full-node/how-to-install-a-node/how-to-install-a-node.html) on new official Waves docs site.
