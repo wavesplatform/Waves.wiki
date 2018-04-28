@@ -1,1 +1,1 @@
-See [How to install Waves node on Mac OS X](https://docs.wavesplatform.com/waves-full-node/how-to-install-a-node/on-mac.html) on new official Waves docs site.
+See [**How to install Waves node on Mac OS X**](https://docs.wavesplatform.com/waves-full-node/how-to-install-a-node/on-mac.html) on new official Waves docs site.
