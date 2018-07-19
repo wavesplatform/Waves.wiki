@@ -1,1 +1,1 @@
-See [**Matcher**](https://docs.wavesplatform.com/development-and-api/dex-api/matcher.html) on new official Waves docs site.
+See [**Matcher**](https://docs.wavesplatform.com/en/development-and-api/dex-api/matcher.html) on new official Waves docs site.
