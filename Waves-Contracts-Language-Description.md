@@ -1,1 +1,1 @@
-See [**Waves Contracts Language Description**](https://docs.wavesplatform.com/technical-details/waves-contracts-language-description/language-description.html) on new official Waves docs site.
+See [**Waves Contracts Language Description**](https://docs.wavesplatform.com/en/technical-details/waves-contracts-language-description/language-description.html) on new official Waves docs site.
