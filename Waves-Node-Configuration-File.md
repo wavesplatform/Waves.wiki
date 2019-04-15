@@ -1,1 +1,0 @@
-See [**Waves Node Configuration File**](https://docs.wavesplatform.com/en/waves-full-node/configuration-parameters.html) on new official Waves docs site.
