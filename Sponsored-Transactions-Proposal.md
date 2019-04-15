@@ -1,1 +1,0 @@
-See [**Sponsored Transactions Proposal**](https://docs.wavesplatform.com/en/proposals/sponsored-transactions.html) on new official Waves docs site.
