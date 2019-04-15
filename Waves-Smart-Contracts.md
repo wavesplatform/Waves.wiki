@@ -1,1 +1,0 @@
-See [**Waves Smart Contracts**](https://docs.wavesplatform.com/en/smart-contracts/waves-smart-contracts-overview.html) on new official Waves docs site.
