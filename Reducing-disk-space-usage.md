@@ -1,1 +1,0 @@
-See [**Reducing disk space usage**](https://docs.wavesplatform.com/en/waves-full-node/reducing-disk-space-usage.html) on new official Waves docs site.
