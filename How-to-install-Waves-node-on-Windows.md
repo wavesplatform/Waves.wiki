@@ -1,1 +1,0 @@
-See [**How to install Waves node on Windows**](https://docs.wavesplatform.com/en/waves-full-node/how-to-install-a-node/on-windows.html) on new official Waves docs site.
