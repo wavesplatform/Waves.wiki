@@ -1,1 +1,0 @@
-See [**Trezor hardware wallet integration specification**](https://docs.wavesplatform.com/en/proposals/trezor-hardware-wallet-integration-specification.html) on new official Waves docs site.
