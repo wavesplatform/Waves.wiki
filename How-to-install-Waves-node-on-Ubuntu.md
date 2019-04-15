@@ -1,1 +1,0 @@
-See [**How to install Waves node on Ubuntu**](https://docs.wavesplatform.com/en/waves-full-node/how-to-install-a-node/on-ubuntu.html) on new official Waves docs site.
