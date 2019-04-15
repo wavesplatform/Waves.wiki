@@ -1,1 +1,0 @@
-See [**Validation rules**](https://docs.wavesplatform.com/en/waves-environment/waves-protocol/validation-rules.html) on new official Waves docs site.
