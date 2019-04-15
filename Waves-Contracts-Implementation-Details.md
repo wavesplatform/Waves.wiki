@@ -1,1 +1,1 @@
-See [**Waves Contracts Implementation Details**](https://docs.wavesplatform.com/en/technical-details/waves-contracts-language-description/implementation-details.html) on new official Waves docs site.
+See [**Waves Contracts Implementation Details**](https://docs.wavesplatform.com/en/smart-contracts/ride-language/implementation-details.html) on new official Waves docs site.
