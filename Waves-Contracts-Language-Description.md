@@ -1,1 +1,0 @@
-See [**Waves Contracts Language Description**](https://docs.wavesplatform.com/en/smart-contracts/ride-language/language-description.html) on new official Waves docs site.
