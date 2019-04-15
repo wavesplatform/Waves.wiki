@@ -1,1 +1,0 @@
-See [**Data Structures**](https://docs.wavesplatform.com/en/waves-environment/waves-protocol/data-structures.html) on new official Waves docs site.
