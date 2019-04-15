@@ -1,1 +1,0 @@
-See [**Mass Transfer Transaction**](https://docs.wavesplatform.com/en/waves-environment/waves-protocol/mass-transfer-transaction.html) on new official Waves docs site.
