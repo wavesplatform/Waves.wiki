@@ -1,1 +1,0 @@
-See [**Waves NG Protocol**](https://docs.wavesplatform.com/en/waves-environment/waves-protocol/waves-ng-protocol.html) on new official Waves docs site.
